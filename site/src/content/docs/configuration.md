@@ -364,10 +364,20 @@ the pane grid. Waiting-pane visibility is configured under **Agents**, below.
 - **Follow terminal titles** — pane headers show the title the running program
   reports (OSC 0/2) rather than the shell name. Default on. A title you set by
   hand always wins.
+- **Terminal engine** — what draws a terminal and reads what programs send it.
+  **xterm.js** is the default. **Ghostty (preview)** runs libghostty, the
+  terminal core of the Ghostty terminal, under TermHQ's own renderer. The
+  choice applies to terminals opened from then on; the ones already open keep
+  their engine until the window is next opened, so the two can sit side by
+  side. Both give the same columns and rows for the same font, and a key sends
+  your shell the same thing from either. In the preview, find in a Ghostty
+  terminal is plain text in any letter case, and there is no screen-reader
+  support yet.
 - **GPU terminal rendering** — draws the terminal on the graphics card, so box
   art and block characters land exactly in their cells.
   Default on; the escape hatch if the renderer runs out of memory on a very long
-  agent session. Applies to newly opened panes.
+  agent session. Applies to newly opened panes, and to xterm.js terminals only:
+  a Ghostty terminal draws with its own renderer.
 - **Scrollback lines** — lines retained per terminal, 1,000 to 20,000, default
   8,000. Memory scales with this times the number of open panes.
 

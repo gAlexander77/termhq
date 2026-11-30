@@ -10,6 +10,42 @@ versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Nothing yet.
 
+## 0.3.4 — 2026-11-30
+
+### Added
+
+- **A second terminal engine, as a preview.** **Settings → Terminal → Terminal
+  engine** now offers **Ghostty (preview)** beside **xterm.js**, which stays
+  the default. It runs libghostty, the terminal core of the Ghostty terminal,
+  drawn by TermHQ's own renderer. The choice applies to terminals you open
+  from then on. The ones already open keep their engine until the window is
+  next opened, so the two can sit side by side.
+- **The two engines are meant to be told apart only by what they do
+  differently inside.** The same font gives the same columns and rows, a key
+  sends your shell the same thing from either, and paste, selection, links
+  and the right-click menu work as before. Behind a background picture, text
+  is kept as readable in one as in the other.
+- **What the preview leaves out:** find in a Ghostty terminal is plain text
+  in any letter case, with no whole-word or regular-expression search.
+  **GPU terminal rendering** doesn't apply to it. It has no screen-reader
+  support yet.
+
+### Changed
+
+- **A terminal's scrollbar runs the full height of its pane.** It used to
+  stop short of the pane's top and bottom, by a different amount in every
+  pane. Drag the thumb, click above or below it to move a page, or turn the
+  wheel over it.
+
+### Fixed
+
+- **Find reopened with its last search in the box but not selected,** so
+  typing a new search added to the end of the old one. It's selected again,
+  and typing replaces it.
+- **A row of W's could show over a terminal's first line** on a system whose
+  web view is too old to measure text off screen, such as macOS with a Safari
+  older than 16.4.
+
 ## 0.3.3 — 2026-11-19
 
 ### Added

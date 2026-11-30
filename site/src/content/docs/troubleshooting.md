@@ -170,6 +170,23 @@ with an unusual prompt can still be confused by it.
 Pressing <kbd>Enter</kbd> to redraw the prompt fixes the display. `clear` fixes
 it thoroughly.
 
+## Something is off in a Ghostty terminal
+
+The Ghostty engine is a preview. If a terminal on it draws or behaves in a way
+an xterm.js one does not, set **Settings → Terminal → Terminal engine** back
+to **xterm.js** and open a new terminal. The ones already open keep the engine
+they started with until the window is next opened.
+
+The preview's known limits: find is plain text only, **GPU terminal
+rendering** does not apply to it, and it has no screen-reader support. Keys
+are not one of them: a key sends your shell the same thing from either engine.
+The exception is a program that asks for the Kitty keyboard protocol, which a
+Ghostty terminal answers and an xterm.js one does not; on Windows no program
+can ask.
+
+If you hit something else, [report it](#reporting-a-bug) with the program you
+were running.
+
 ## A link in a terminal does not open
 
 A plain click only focuses the pane. <kbd>Ctrl</kbd>+click a link

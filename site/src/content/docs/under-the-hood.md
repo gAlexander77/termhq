@@ -17,7 +17,9 @@ why the installer is measured in megabytes rather than hundreds of them, why
 there is no runtime to install first, and why memory goes to your shells
 instead of to a second copy of Chromium. The interface itself is React, with the
 terminals rendered by [xterm.js](https://xtermjs.org/) — the same emulator VS
-Code trusts — with GPU rendering and modern Unicode widths on top.
+Code trusts — with GPU rendering and modern Unicode widths on top. A second
+engine, the terminal core of [Ghostty](https://ghostty.org/), can be chosen in
+**Settings → Terminal** as a preview.
 
 ## Two processes
 

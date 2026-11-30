@@ -170,7 +170,8 @@ A few things you do not have to theme:
 - **The terminal's scrollbar** is the same slim, rounded thumb as the rest of
   the app, drawn in `terminal.foreground` — faint at rest, stronger under the
   pointer — so it shows in any terminal palette, even one themed apart from the
-  app. It stays in view whenever there is scrollback to reach.
+  app. It stays in view whenever there is scrollback to reach, and runs the
+  full height of the pane.
 
 `accent` marks the active parts of the interface. When a theme supplies more
 specific colors, focus rings, buttons, selected rows, links, and Git states use

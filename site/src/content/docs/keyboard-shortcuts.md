@@ -178,7 +178,10 @@ Shortcuts**. See [Source Control](/docs/source-control/).
 A plain click on a link only focuses the pane or starts a selection; hover one
 and a hint says how to open it. On macOS the find bar's toggles are
 <kbd>Option</kbd>+<kbd>C</kbd>, <kbd>W</kbd> and <kbd>R</kbd>. <kbd>Ctrl</kbd>+<kbd>F</kbd>
-on a pane whose find bar is already open puts the keyboard back in it.
+on a pane whose find bar is already open puts the keyboard back in it. The bar
+opens with your last search selected, so typing replaces it. In a terminal on
+the Ghostty engine the three toggles are unavailable: find there is plain text
+in any letter case.
 
 On a terminal, a right-click on the header opens the pane's menu instead —
 Rename…, Copy path, Reveal in File Explorer (Finder on macOS), the header's
