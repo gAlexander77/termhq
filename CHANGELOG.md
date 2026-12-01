@@ -10,6 +10,78 @@ versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Nothing yet.
 
+## 0.3.5 — 2026-12-01
+
+### Added
+
+- **Settings → About.** A new page, last in Settings, shows the version you
+  are running and your system, with **Copy details** for a bug report. The
+  update status, **Check now** and the automatic check live here now, with
+  **What's new**, the documentation, and **Report a problem**, which opens a
+  new issue with those details filled in. Nothing is sent until you submit it.
+- **A strip of themes in Settings → Appearance.** Every look is a small tile
+  drawn in its own colors. Arrow along the strip to try one on the whole
+  window; Enter or a click keeps it, and leaving the strip puts yours back.
+  The last tile, **Browse more…**, opens the Marketplace.
+- **Choose whose workspaces show.** With a computer paired, the workspace
+  picker has a strip under its search: **All**, this computer, and each
+  paired computer with its count of workspaces.
+- **The Kitty keyboard protocol for xterm.js terminals.** **Settings →
+  Terminal → Kitty keyboard protocol**, off by default, lets a program that
+  asks for it tell Shift+Enter from Enter, as Ghostty terminals already do.
+  It has no effect for shells running on Windows. On a Mac, Cmd shortcuts
+  stay TermHQ's while a program has it on.
+- **A terminal names its engine when it differs from Settings.** A small tag
+  in its header reads xterm.js or Ghostty, so after changing the setting you
+  can tell which terminals still run the other one.
+
+### Changed
+
+- **An update waits in the status bar.** A new version shows as a chip
+  there, like a download. Its card opens once when the version is found;
+  after that it stays behind the chip until you install it. The toast at the
+  bottom left, and its **Later**, are gone.
+- **A failed update says what happened and what to do,** with the system's
+  own message folded underneath. A dropped download offers **Try again**.
+- **From the next update on,** the first window on the new version says
+  which version you came from, for a few seconds.
+- **The Marketplace is redrawn.** Browse lists theme packs beside the one
+  you picked, with **Install pack**, or **Update pack** and **Remove pack**
+  once it's installed. Installed shows each pack's themes as tiles you can
+  narrow to dark or light. Press <kbd>/</kbd> to search. When you're offline,
+  nothing matches, or nothing is installed yet, it says so and offers the
+  next step.
+- **Settings → Remote is reorganized.** Sharing is three cards: **Sharing**,
+  **Keep it reachable** and **Bring a computer in**. Each of this computer's
+  addresses copies itself when you press it. The pairing sheet draws both
+  computers and the connection between them. Paired computers have a menu,
+  and a computer you connect to opens into its details, each ready to copy.
+  **Add a computer** labels its fields, formats the code as you type, and
+  shows a failure under the field it's about.
+- **A server workspace shows its panes while it opens.** The window draws a
+  place for each pane while the other computer is asked, and the panes fill
+  one after another as their shells connect. The server's card in the title
+  bar leads with what you can do.
+- **A download from a server workspace fills its own row** as it goes, and a
+  failed one has **Retry**.
+- **Questions that close or remove things list what will happen,** with the
+  count on the button: closing stashed panes, quitting with unsaved files,
+  deleting or closing a workspace, removing a theme pack or a computer.
+- **Speech models are one list** in Settings → Voice, and a model's row fills
+  as it downloads.
+- **Settings always says whether your changes are saved:** Saved, Saving or
+  Not saved, in its header, instead of a strip that pushed the page down.
+- **Pressing in a terminal scrollbar's track moves the thumb there** and
+  holds it, so you can keep dragging. In 0.3.4 it moved a page toward the
+  press.
+
+### Fixed
+
+- **A Ghostty terminal whose engine failed to load was a blank pane** over a
+  running shell. It now says so, and how to switch back to xterm.js.
+- **Settings' update section showed its buttons as bare text** and its
+  release notes as raw Markdown. About replaces it.
+
 ## 0.3.4 — 2026-11-30
 
 ### Added

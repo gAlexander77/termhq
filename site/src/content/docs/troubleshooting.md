@@ -156,9 +156,10 @@ agents and shortcuts are in that copy, not lost.
 3. Fix what the error points to and save the corrected file as `config.json`.
 4. Start TermHQ again.
 
-**Dismiss** only hides the notice. A different message, **Settings weren't
-saved** with **Retry**, means a write failed rather than a read: your change is
-active in the window, and **Retry** saves it. See
+**Dismiss** only hides the notice. **Not saved** in Settings' header, or
+**Settings weren't saved** in the status bar once Settings is closed, means a
+write failed rather than a read: your change is active in the window. Press
+**Not saved** for the reason; **Retry** saves it. See
 [Configuration](/docs/configuration/#an-unreadable-file-is-kept).
 
 ## Output looks mangled after resuming
@@ -175,14 +176,20 @@ it thoroughly.
 The Ghostty engine is a preview. If a terminal on it draws or behaves in a way
 an xterm.js one does not, set **Settings → Terminal → Terminal engine** back
 to **xterm.js** and open a new terminal. The ones already open keep the engine
-they started with until the window is next opened.
+they started with until the window is next opened. While a terminal runs a
+different engine from the one the setting names, its header carries a small
+tag with that engine's name.
+
+If a Ghostty terminal shows only a note that the Ghostty engine could not
+start, its shell is still running behind it. Choose **xterm.js** as the
+terminal engine, as above, and open a new terminal.
 
 The preview's known limits: find is plain text only, **GPU terminal
 rendering** does not apply to it, and it has no screen-reader support. Keys
 are not one of them: a key sends your shell the same thing from either engine.
-The exception is a program that asks for the Kitty keyboard protocol, which a
-Ghostty terminal answers and an xterm.js one does not; on Windows no program
-can ask.
+The exception is a program that asks for the Kitty keyboard protocol: a Ghostty
+terminal always answers, and an xterm.js one does only while **Settings →
+Terminal → Kitty keyboard protocol** is on. On Windows no program can ask.
 
 If you hit something else, [report it](#reporting-a-bug) with the program you
 were running.
@@ -534,9 +541,11 @@ you use it or dismiss it.
 
 ## An update cannot finish
 
-Open **Settings → General → Updates** to read the result and use **Check now**
-or retry **Update and restart**. Automatic checks stay quiet when you are
-offline; a manual check reports the connection problem.
+Open the update chip in the status bar, or **Settings → About**, to read what
+happened. Each failure says what it cost, if anything, and names the one thing
+to do, such as **Try again** or **Download again**; **What the system said**
+holds the error text for a bug report. Automatic checks stay quiet when
+you are offline; **Check now** reports the connection problem.
 
 A failed download or signature check leaves your running session in place.
 If another TermHQ window is still open, switch to it and answer any unsaved-file
@@ -564,6 +573,11 @@ host if you are chasing something that happened in a previous run.
 Open an issue on [GitHub](https://github.com/gAlexander77/termhq/issues) with:
 
 - your operating system and version
-- your TermHQ version (**Settings → General → Updates** shows it)
+- your TermHQ version (**Settings → About** shows it with the system it runs
+  on, and **Copy details** copies both)
 - what you expected, and what happened instead
 - `pty-host.log`, if it involves terminals not behaving
+
+**Report a problem** in **Settings → About** opens a new issue with the version
+and system details already filled in. Nothing is sent until you submit it on
+GitHub.

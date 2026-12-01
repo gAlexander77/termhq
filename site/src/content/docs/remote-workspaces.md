@@ -43,10 +43,13 @@ works on a local network only; see [What it can't do yet](#what-it-cant-do-yet).
 ## Sharing a computer
 
 On the computer whose workspaces you want to reach, open **Settings → Remote**.
-It has two tabs, **Share this computer** and **Connect to others**; on the
-first, switch on **Let other computers connect (Preview)**. That starts a small
-sharing process with no window, which paired computers connect to. You keep
-using the computer as usual; its own windows are not affected.
+It has two tabs, **Share this computer** and **Connect to others**. The first
+is three cards, one for each job: **Sharing**, **Keep it reachable** and
+**Bring a computer in**. In **Sharing**, switch on **Let other computers
+connect (Preview)**. That starts a small sharing process with no window, which
+paired computers connect to. You keep using the computer as usual; its own
+windows are not affected. **Bring a computer in**, with this computer's
+addresses and **Pair a computer**, stays dimmed until sharing is on.
 
 The line under the switch says what sharing is doing, and reads *Sharing as
 DESK-PC on port 47120* — with your computer's name — once it is ready.
@@ -65,7 +68,9 @@ Allow it on **Private networks**.
 
 Windows blocks incoming connections on a network it calls Public. If the other
 computer cannot connect, set this network to Private in **Windows Settings →
-Network & internet**, and allow TermHQ when Windows asks.
+Network & internet**, and allow TermHQ when Windows asks. Settings → Remote
+keeps the same advice behind **Can't connect?**, beside **Reach this computer
+at**, while sharing is on.
 
 ### On macOS
 
@@ -88,26 +93,35 @@ it.
 1. On the sharing computer, click **Pair a computer** in Settings → Remote. A
    sheet opens with everything the other computer needs, large enough to read
    across a desk: this computer's address, its port when it isn't the
-   default, and a 12-character code such as `7KQ2-M9XH-D4PF`. The code works
+   default, and a 12-character code such as `7KQ2-M9XH-D4PF`. Above them it
+   draws the two computers and the line between them: dots travel along the
+   line while the code waits, a badge counts the tries left after a wrong one,
+   and a check sits on a solid line once the two are paired. The code works
    once, for 5 minutes: a line under it drains as the time runs out, and five
    dots fill with wrong tries, the fifth of which cancels it. **New code**
    replaces it; **Cancel code**, or closing the sheet, stops it working.
 2. On the other computer, open **Settings → Remote → Connect to others** and
-   find **Add a computer**. Type the sharing computer's name or address, as
-   the sheet shows it (or as listed under **Reach this computer at** on that
-   computer, where each address has a copy button), then the code. Fill in
-   the port only when the sheet shows one. Click **Pair**.
+   find **Add a computer**. Type the sharing computer's name or address in
+   **Name or address**, as the sheet shows it (or as listed under **Reach
+   this computer at** on that computer, where pressing an address copies it),
+   then the code in **Code**. The code turns to capitals and puts in its own
+   dashes as you type, and counts its characters up to 12. Fill in **Port**
+   only when the sheet shows one. <kbd>Enter</kbd> moves from the address to
+   the code, and from the code it pairs; or click **Pair**.
 
 When the code is used, the sheet turns into a receipt: *Paired with*, followed
 by the other computer's name, and **Done**. The second computer confirms with
-*Paired with* too, and the sharing computer's workspaces appear in its
-workspace picker. A code that runs out or is canceled says so on the sheet,
-with **New code** to try again.
+*Paired with* too, and the new computer's row lights up in its list. The
+receipt's **Workspaces** button opens the workspace picker, where the sharing
+computer's workspaces now appear. A code that runs out or is canceled says so
+on the sheet, with **New code** to try again.
 
 A pairing that fails says what happened and the one thing to do about it,
-marks the field at fault and keeps what you typed: nothing sharing at that
+under the field at fault, and keeps what you typed: nothing sharing at that
 address, no answer, no computer by that name, or a code that expired, was wrong
-(with the tries left) or was canceled after too many wrong tries.
+(with the tries left) or was canceled after too many wrong tries. A wrong code
+shakes its field. When the system or the other computer gave its own reason, a
+link after the message shows it.
 
 **Pair a computer** needs **Let other computers connect** to be on, since the
 sharing process is what checks the code. To work in both directions, pair again
@@ -117,8 +131,9 @@ the first.
 The code never crosses the network: each side proves to the other that it knows
 it. After pairing, every connection checks both computers' certificates, and
 there are no passwords to type. Settings → Remote shows this computer's
-fingerprint under its name, and the computers that connect to it list the same
-fingerprint beside it, so you can check that you paired the computer you meant.
+fingerprint under its name, and a computer that connects to it shows the same
+fingerprint when you open its row under **Connect to others**, so you can check
+that you paired the computer you meant.
 
 ## Opening a workspace
 
@@ -130,6 +145,15 @@ address, and a green dot with its number of workspaces. Its workspaces are
 listed in the same rows as yours, found by the same search and reached by the
 same keys, followed by **New workspace on** that computer. A search that
 matches nothing offers **New workspace named "…" on** that computer too.
+
+With a computer paired, a strip under the picker's search chooses whose
+workspaces show: **All**, the default, then this computer (*This PC*, or *This
+Mac* on a Mac) and each paired computer. Each says how many workspaces it has,
+or, for a computer that can't be reached, what kept it away. Picking one
+computer lists only its workspaces, with no headers to read past; if its list
+couldn't be had, the middle of the list says what happened and offers the fix
+from the table below. The left and right arrow keys move along the strip, and
+the up and down arrow keys go back to the list.
 
 While a computer's list loads, its header says *Looking…*. One whose list
 can't be had says what kind of trouble it is, why in a few words (hover it for
@@ -157,15 +181,23 @@ A badge on each of the other computer's workspaces says where it is:
 | **open here** | Already open in a window on this computer |
 
 A workspace from another computer opens in a window of its own, called a
-server workspace. Its title bar takes a faint tint of your theme's accent, and
+server workspace. Opened from the picker, the window first shows as many
+placeholder panes as the workspace has, each marked *Attaching*, while the
+other computer is asked. Then the real panes come in, and each one fills in as
+its own shell answers, so a slow shell shows which one it is.
+
+A server workspace's title bar takes a faint tint of your theme's accent, and
 the other computer's name sits in it as a chip: a steady green dot while
 connected, a ring while it connects or the computer is away. Click the chip for
-a card about that computer: its system, address and port, its TermHQ version,
-since when this window is connected and when the two paired, what runs on
-each computer, and **Copy address**, **Copy fingerprint** and **Open Settings →
-Remote**. A tag in the status bar names the computer too; hover it for its
-address. On macOS each server workspace runs as a process of its own, with its
-own Dock icon, unlike local workspaces, which share one.
+a card about that computer. It leads with whether this window is connected and
+since when, then the computer's system, TermHQ version and pairing date, then
+what you can do: **Workspaces on** that computer opens the workspace picker,
+**Copy address** and **Copy fingerprint** each show what they copy, and
+**Settings → Remote** opens those settings. What runs on each computer is
+folded under **What runs where**. The arrow keys walk the card, and
+<kbd>Esc</kbd> closes it. A tag in the status bar names the computer too; hover
+it for its address. On macOS each server workspace runs as a process of its
+own, with its own Dock icon, unlike local workspaces, which share one.
 
 Inside a server workspace, everything that reads files or runs a program does
 so on the other computer:
@@ -220,9 +252,10 @@ the same keys and buttons as this computer's own (see
   any computer, can't be renamed from here; its pencil says where it is open.
 - **Delete** one with its **×**. It waits under the same **Undo** chip as a
   local delete, named with its computer. One that is open in a window asks
-  first, closes that window wherever it is, then deletes the workspace. If that
-  window stays open to ask about unsaved editor work, the workspace is kept and
-  the status bar says why.
+  first on its row, listing what goes: its window, wherever it is, the shells
+  still running in it, and its panes and saved layout. **Delete** closes that
+  window, then deletes the workspace. If that window stays open to ask about
+  unsaved editor work, the workspace is kept and the status bar says why.
 - **Close its window** with the picker's close key, wherever that window is.
   Its shells keep running on that computer, and its badge turns from open to
   **running**.
@@ -245,10 +278,14 @@ before they clear.
 
 Downloads queue, one running at a time. A transfers item in the status bar
 shows the current file and its percentage from any tab, even with the sidebar
-hidden. Click it for the list: each download has **Cancel** while it waits or
-runs, **Show** once it is saved, or the reason it failed, and the foot has
-**Cancel all** and **Clear finished**. While the other computer is away,
-waiting downloads hold, and start once it is back.
+hidden. Click it for the list. A running download's row fills behind the file
+as it comes down, with its percentage, speed and time left, and **Cancel**,
+which a waiting one has too. A saved one shows a check, the folder it went to
+and **Show**. A failed one says why in a few words (hover for the whole
+sentence) and offers **Retry**, which downloads the same file to the same place
+again. A canceled one folds away by itself. The foot has **Cancel all** and
+**Clear finished**. While the other computer is away, the list says so once,
+and waiting downloads hold, then start once it is back.
 
 A download arrives whole or not at all. The copy is written beside its
 destination under a temporary name and renamed only at the end, so a cancel, a
@@ -307,14 +344,16 @@ from its saved layout, with fresh shells on the other computer.
 
 ## Keeping a computer reachable
 
-A computer shares only while it is awake and you are signed in. Two settings
-under **Settings → Remote** help with that:
+A computer shares only while it is awake and you are signed in. Two tiles in
+the **Keep it reachable** card of **Settings → Remote** help with that. Each
+tile is a switch as a whole, and says in a few words what it is doing:
 
-- **Start at sign-in, without a window** *(default off)* — starts sharing when
-  you sign in, before any TermHQ window opens. A locked screen is fine; signed
-  out is not. It takes effect at your next sign-in, on Windows and macOS.
-- **Keep this computer awake while sharing** *(default on)* — asks the system
-  not to sleep while sharing is on. The display may still turn off.
+- **Start at sign-in** *(default off)* — starts sharing when you sign in,
+  without a window, before any TermHQ window opens. A locked screen is fine;
+  signed out is not. It takes effect at your next sign-in, on Windows and
+  macOS.
+- **Keep awake while sharing** *(default on)* — asks the system not to sleep
+  while sharing is on. The display may still turn off.
 
 Without **Start at sign-in**, sharing resumes the next time TermHQ opens on
 that computer. Turning **Let other computers connect** off ends sharing within
@@ -324,21 +363,31 @@ shells keep running.
 ## Disconnecting and removing a computer
 
 On the sharing computer, **Paired computers** lists every computer allowed to
-connect. One with a window open on this computer's workspaces shows a green
-dot, and its second line says since when, from which address and which
-workspaces it has open; the others say when they last connected.
-**Disconnect** closes the windows it has open here and keeps the pairing:
-their shells keep running, and it can open them again later. If one of those
-windows stays open because it is asking about unsaved editor work, the list
-says so. **Remove** also forgets the computer: whatever it has open is cut off
-within a few seconds, and it has to pair again to come back.
+connect. One with a window open on this computer's workspaces shows a
+**Connected** chip, and its second line says since when, from which address
+and which workspaces it has open; the others say when they last connected.
+Each row has a menu:
 
-On the computer you connect from, each computer under **Connect to others** has
-a menu. **Rename on this computer…** gives it a name of your own, used in
-Settings, the picker and the title bar, while its row still says what it calls
-itself. **Copy address** and **Copy fingerprint** copy those. **Remove…**
-forgets the other computer on this one only; the sharing computer lists it
-under **Paired computers** until it is removed there as well.
+- **Disconnect**, while it has something open, closes the windows it has open
+  here and keeps the pairing: their shells keep running, and it can open them
+  again later. If one of those windows stays open because it is asking about
+  unsaved editor work, the list says so.
+- **Copy fingerprint** copies its fingerprint.
+- **Remove…** forgets the computer. It asks first, listing what that
+  costs: the computer has to pair again with a new code to come back, and
+  whatever it has open here closes, though the shells in it keep running.
+  Once removed, it is cut off within a few seconds.
+
+On the computer you connect from, **Connect to others** lists each computer
+with its address and system. Its chevron, or <kbd>Enter</kbd> on the row,
+opens its details: **Address**, **Port**, **System**, when it was **Paired**,
+its **Fingerprint**, and the name it **Shares as**, with a copy button beside
+the address and the fingerprint. <kbd>F2</kbd> or the row's pencil gives it a
+name of your own on this computer, used in Settings, the picker and the title
+bar, while its row still says what it calls itself. <kbd>Delete</kbd>, or
+**Remove…** under its details, asks before forgetting the other computer on
+this one only; the sharing computer lists it under **Paired computers** until
+it is removed there as well.
 
 ## Whose settings apply
 

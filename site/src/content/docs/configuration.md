@@ -24,8 +24,8 @@ found too, and a shortcut can be found by its chord as well as its name. If
 nothing matches, the list says so.
 
 The categories run General, Workspaces, Appearance, Terminal, Browser, SSH,
-Remote, Editor, Agents, MCP, Git, Voice, Files and Shortcuts — the order this
-page follows.
+Remote, Editor, Agents, MCP, Git, Voice, Files, Shortcuts and About — the order
+this page follows.
 Each one groups its settings into cards, and on/off settings are switches.
 
 Settings are written to a JSON file you can also edit by hand.
@@ -111,9 +111,11 @@ time TermHQ starts, and a key you edit by hand while it runs is overwritten if
 you then change the same setting in the app. Closing TermHQ first is still the
 simple way to edit it.
 
-If a save fails, the change stays active in the window and TermHQ says
-**Settings weren't saved**, with **Retry** — at the top of Settings, and in the
-status bar once Settings is closed.
+Settings' header always says where saving stands: **Saved**, **Saving…** while
+a change is written, or **Not saved** when a write failed. A change that was
+not saved stays active in the window, and the row you changed is marked; press
+**Not saved** for the reason and **Retry**. Once Settings is closed, the status
+bar says **Settings weren't saved**, with **Retry**.
 
 Keys are camelCase.
 
@@ -177,13 +179,6 @@ Keys are camelCase.
   number — so there is never a second ordering to keep in sync. Favorites are
   stored shell-agnostically: opening one spawns whatever your default shell is
   at the time you click, not the one that starred it.
-- **Check for updates automatically** — under **Updates**, on by default.
-  Checks shortly after launch and every six hours while the app runs. **Check
-  now** checks on demand, including when automatic checks are off. An available
-  release offers **Update and restart**; installation requires your click and
-  stops running commands and agents. The same card shows the **Version** you are
-  running, the one to quote in a bug report. See
-  [Updating](/docs/installation/#updating).
 - **Send startup reports** — under **Privacy**, on by default. Each start sends
   one anonymous report naming only the operating system and the app's
   version, which is how launches are counted. Off sends nothing, cancels a report still on its way, and stays
@@ -248,9 +243,14 @@ in, and it is not synced to windows already open.
   keeps them together and leads its list. Both lists start with the built-in
   themes, **Default** first, then each installed pack. Both are searchable;
   see [Theming](/docs/theming/) for
-  previews and theme-pack variants. **Manage themes → Marketplace & installed…**
-  opens the Marketplace, a page inside Settings for theme packs from Open VSX;
-  Back or <kbd>Esc</kbd> returns to Appearance.
+  previews and theme-pack variants. Under the Theme picker, a strip shows
+  every look as a small tile drawn in its own colors: arrow along it to try
+  one on the whole window, and <kbd>Enter</kbd> or a click keeps it;
+  <kbd>Esc</kbd> or leaving the strip puts back the theme you had. Its last
+  tile, **Browse more…**, opens the Marketplace, and so does **Manage themes →
+  Marketplace & installed…**: a page inside Settings for theme packs from Open
+  VSX. The **Appearance** link at its top, or <kbd>Esc</kbd>, returns to
+  Appearance.
 - **Background** — a picture, a GIF or a looping video behind your terminals.
   The card shows your backgrounds as tiles: **None**, each one you have added,
   and **Add…**, which copies a file into your `backgrounds/` folder and applies
@@ -364,12 +364,23 @@ the pane grid. Waiting-pane visibility is configured under **Agents**, below.
 - **Follow terminal titles** — pane headers show the title the running program
   reports (OSC 0/2) rather than the shell name. Default on. A title you set by
   hand always wins.
+- **Kitty keyboard protocol** — default off. On, an xterm.js terminal answers a
+  program that asks for the Kitty keyboard protocol, so the program can tell
+  apart keys that otherwise send the same thing, such as
+  <kbd>Shift</kbd>+<kbd>Enter</kbd> and <kbd>Enter</kbd>, which agents read as a
+  new line. Nothing changes for a program that does not ask, and a program has
+  to be started again to ask. A Ghostty terminal always answers, whatever this
+  says. On macOS, <kbd>⌘</kbd> chords stay TermHQ's while a program has the
+  protocol on. The Windows console does not pass the request on, so nothing
+  changes for a shell that runs on Windows.
 - **Terminal engine** — what draws a terminal and reads what programs send it.
   **xterm.js** is the default. **Ghostty (preview)** runs libghostty, the
   terminal core of the Ghostty terminal, under TermHQ's own renderer. The
   choice applies to terminals opened from then on; the ones already open keep
   their engine until the window is next opened, so the two can sit side by
-  side. Both give the same columns and rows for the same font, and a key sends
+  side; a terminal whose engine is not the one chosen here carries a small tag
+  in its header with its engine's name. Both give the same columns and rows for
+  the same font, and a key sends
   your shell the same thing from either. In the preview, find in a Ghostty
   terminal is plain text in any letter case, and there is no screen-reader
   support yet.
@@ -444,7 +455,8 @@ Settings for [remote workspaces](/docs/remote-workspaces/), a preview, on two
 tabs: **Share this computer** and **Connect to others**. Settings search finds
 rows on either one.
 
-On **Share this computer**:
+On **Share this computer**, the cards go by what you came to do. Under
+**Sharing**:
 
 - **Let other computers connect (Preview)** — default off. On starts a sharing
   process with no window that computers you pair can connect to. They open this
@@ -452,27 +464,43 @@ On **Share this computer**:
   files in them run here, as your user.
 - **This computer's name** — what other computers call this one in their
   workspace picker. Empty uses the computer's own name.
-- **Start at sign-in, without a window** — default off, on Windows and macOS.
-  Starts sharing when you sign in, before any TermHQ window opens.
-- **Keep this computer awake while sharing** — default on. The display may
-  still turn off.
+
+Under **Keep it reachable**, two tiles, each a switch as a whole:
+
+- **Start at sign-in** — default off, on Windows and macOS. Starts sharing when
+  you sign in, before any TermHQ window opens.
+- **Keep awake while sharing** — default on. The display may still turn off.
+
+Under **Bring a computer in**, which stays dimmed while sharing is off:
+
+- **Reach this computer at** — this computer's addresses, each a chip you
+  press to copy; a port that isn't the default is a chip of its own, since the
+  other computer types it too. On Windows, **Can't connect?** opens a note on
+  the firewall.
 - **Pair a computer** — opens a sheet with this computer's address and a
   one-time code, good for 5 minutes, for the other computer to type under
   **Add a computer**. Once the code is used, the sheet names the computer that
   paired.
+
+Below those cards:
+
 - **Sharing port** *(advanced)* — the port sharing listens on, from 1024 to
   65535. Empty uses 47120.
 - **Paired computers** — the computers allowed to connect. One with a window
-  open here shows a green dot, since when, from where and which workspaces,
-  with **Disconnect**, which closes those windows and keeps the pairing; the
-  others say when they last connected. Each has a remove button, which also
-  forgets it.
+  open here shows **Connected**, since when, from where and which workspaces;
+  the others say when they last connected. Each row's menu has **Disconnect**
+  while it has a window open here, which closes those windows and keeps the
+  pairing, **Copy fingerprint**, and **Remove…**, which asks first and forgets
+  it.
 
 On **Connect to others**:
 
 - **Computers you connect to** — the computers whose workspaces this one
-  opens. Each row's menu has **Rename on this computer…** for a name of your
-  own, **Copy address**, **Copy fingerprint** and **Remove…**.
+  opens. A row opens into its details: address, port, system, when it paired,
+  fingerprint and the name it shares as, with a copy button beside the address
+  and the fingerprint. <kbd>F2</kbd> or the pencil (**Rename on this
+  computer**) gives it a name of your own, and **Remove…** asks first, then
+  forgets it.
 - **Add a computer** — pairs with another computer, by its name or address,
   its port when it isn't the default, and the code it shows.
 
@@ -711,11 +739,17 @@ and create worktrees. These settings tune its defaults:
 - **Test microphone** — record a few seconds and play them back through the
   exact capture path dictation uses, with a verdict on the level — so "is my
   mic working?" gets answered before any words are spent on it.
-- **Speech model** — the model manager: download with live progress and
-  cancel, switch between downloaded models, delete them, or import your own
-  file. Every row shows its size and language coverage, every downloaded
-  model records where it came from and when, and the panel links its sources
-  so you can verify them yourself.
+- **Speech model** — the models as one list, each row saying what its model is
+  good for, with its size and language coverage. **Download** fills that row
+  with how much is done and the time left; <kbd>Esc</kbd> or the row's × cancels
+  it, and a finished download becomes the model dictation runs. Click a
+  downloaded model to use it, or move with the arrows and press
+  <kbd>Enter</kbd>, which also downloads a model that isn't here yet; a click
+  on such a row does nothing, so a stray click never starts a download.
+  Deleting a model asks in its row, saying how much space it frees. **Import…**
+  brings in a file of your own. Every downloaded model records where it came
+  from and when, and the panel links its sources so you can verify them
+  yourself.
 - **Hold to talk** — default off. Hold the key below in a terminal for a moment
   to start dictating; let go to transcribe. A character key types on the press;
   holding it takes the character back when recording starts. Off by default
@@ -779,3 +813,31 @@ defaults, **Reset all shortcuts** puts them all back, after asking.
 - **Show shortcuts on screen** — default off. Shows each chord you press along
   with what the app did with it, for demos, screen recordings, and working out
   why a chord seems to do nothing.
+
+### About
+
+The last category: what this copy of TermHQ is, and its updates.
+
+- The version you are running, with the system it runs on: the operating
+  system, the webview's version and the terminal engine. **Copy details**
+  copies them as one line for a bug report.
+- **Updates** — the update status in one line: up to date and when it last
+  checked, a version waiting, a check or a download under way, or what went
+  wrong and the one thing to do. **Update and restart** appears while a version
+  is waiting, with its changes listed under it, grouped as Added, Changed and
+  Fixed, when its release notes carry them, or a link to the
+  [changelog](/changelog/) when they do not. **Check now** checks on demand,
+  including when automatic checks are off. Installation requires your click
+  and stops running commands and agents. See
+  [Updating](/docs/installation/#updating).
+- **Check for updates automatically** — on by default. Checks shortly after
+  launch and every six hours while the app runs. Only the check is automatic.
+- **What's new** — the changes in the version you are running, grouped, when
+  it arrived through the updater with notes that list them; otherwise the
+  changelog on termhq.dev.
+- **Documentation** — opens these docs.
+- **Report a problem** — opens a new issue on GitHub with the version and
+  system details filled in. Nothing is sent until you submit it there.
+
+In a [server workspace](/docs/remote-workspaces/) window, About says updates
+belong to this computer's own windows, and offers none.

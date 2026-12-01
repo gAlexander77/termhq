@@ -95,6 +95,10 @@ terminal, a globe for a browser, a page for an editor. It lights on the focused
 pane and pulses in the attention color when a run goes quiet. The focused pane
 keeps its header buttons in view; the others show theirs when you hover.
 
+A terminal keeps the engine it was opened with. While that differs from the one
+**Settings → Terminal → Terminal engine** names, its header carries a small tag
+saying which it runs, *xterm.js* or *Ghostty*; hover it for what that means.
+
 A terminal's header shows its whole working directory. When the path does not
 fit, the start gives way first and the folder's own name stays. Hover the path
 to read all of it, and click its text to copy it.
@@ -394,9 +398,12 @@ highlighted row wraps instead.
   than one pane is parked, and on the count's right-click menu (or
   <kbd>Shift</kbd>+<kbd>F10</kbd> with the count focused). Restore asks first
   only when the panes in the grid plus the ones on the shelf would exceed
-  nine, and close always asks, saying what closing means under your Undo close
-  setting. Both are in the command palette too, as **Restore all stashed
-  panes** and **Close all stashed panes**, with no default shortcut.
+  nine. Close always asks, with a list of what happens to each kind under your
+  Undo close setting — terminals that can come back, or end for good; browser
+  panes that close for good; an editor with unsaved changes asking first — and
+  the count in its button. Both are in the command palette too, as **Restore
+  all stashed panes** and **Close all stashed panes**, with no default
+  shortcut.
 
 A parked pane that went quiet while you were elsewhere moves to the top under
 **Waiting on you**, with the time it went quiet, and its row glows in the

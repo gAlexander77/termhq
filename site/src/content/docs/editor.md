@@ -195,8 +195,12 @@ Three guards, at three scales:
 2. **Closing a pane** asks once about every unsaved file about to lose its last
    view — *Save all and close*, *Discard and close*, or *Cancel*. A file still
    open in another pane needs no question — it is not going anywhere.
-3. **Closing the window** with unsaved work anywhere stops and offers *Save all
-   & quit*, *Quit without saving*, or *Cancel*.
+3. **Closing the window** with unsaved work anywhere stops, lists each unsaved
+   file with its folder, and offers *Save & quit* (with the count, *Save 3 &
+   quit*, for several files), *Quit without saving*, or *Cancel*. While it
+   saves, each file checks off and the button counts along (*Saving 2 of 3*).
+   A file that can't be written keeps the question open and says why, and the
+   button becomes *Try again* for what is left.
 
 Deleting the workspace you are in, from the
 [workspace picker](/docs/workspaces/), is the exception: the window closes

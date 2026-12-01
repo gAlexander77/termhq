@@ -105,7 +105,8 @@ between Grid and Columns** flips the layout and keeps the panes in the order you
 read them, **Reset pane sizes** puts every dragged row and column back to an even
 share, and **Restore all stashed panes** and **Close all stashed panes** act on
 the whole shelf — restoring asks first when it would leave every pane very small,
-and closing always asks.
+and closing always asks, listing what Undo close can bring back and what closes
+for good.
 
 ## Navigation
 
@@ -553,7 +554,9 @@ filter's editing keys stay with it.
 
 A confirmation question, such as the update's "restart now?", is stricter: while
 it is open no shortcut runs, not even a launcher. <kbd>Esc</kbd> answers the
-question and leaves the view under it open.
+question and leaves the view under it open; the button it stands for shows the
+key. <kbd>←</kbd> and <kbd>→</kbd> move between the buttons, as in a system
+dialog.
 
 A terminal's input and an editor's are not text fields in this sense. They keep
 their keys by the rules on the rest of this page.

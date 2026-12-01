@@ -88,7 +88,9 @@ it stays in place and says why when you hover it.
 
 With [remote workspaces](/docs/remote-workspaces/), each paired computer's
 workspaces follow yours under a header with its name, and the same keys and
-buttons open, rename, delete and close them there.
+buttons open, rename, delete and close them there. A strip under the search
+then chooses whose workspaces show: **All**, this computer's, or one paired
+computer's.
 
 ## Naming a workspace
 
@@ -172,8 +174,11 @@ With **Settings → Workspaces → Keep shells running after close** on (the
 default), its shells continue in the background and its row becomes
 **running**. Opening it again reconnects to those shells.
 
-Closing the window you are using asks first in its row. <kbd>Enter</kbd>,
-or the close key again, confirms; <kbd>Esc</kbd> backs out. <kbd>Tab</kbd>
+Closing the window you are using asks first in its row, with a list of what
+happens: its shells keep running in the background and it stays in the list,
+ready to open again, or, with keeping shells running off, its shells end with
+it. <kbd>Enter</kbd>, or the close key again, confirms; <kbd>Esc</kbd> backs
+out. <kbd>Tab</kbd>
 and the left/right arrow keys move between the answers. **Settings →
 Workspaces → Ask before closing this window from the picker** turns this
 question off. Unsaved editor files still have their usual save/discard
@@ -232,8 +237,9 @@ at once. Deleting removes the workspace's saved state and ends any shells still
 parked for it.
 
 A workspace open in another window still asks first, since its window has to
-close: the row names the workspace, counts its panes, and says its shells will
-end if it is still running. Cancel has focus, so <kbd>Enter</kbd> answers the
+close: the row names the workspace and lists what goes — its window, the
+shells still running in it, and its panes and saved layout, which can't be
+undone. Cancel has focus, so <kbd>Enter</kbd> answers the
 safe way, and <kbd>Esc</kbd> cancels the question rather than closing the
 picker. On **Delete**, that window closes the way its own close button would,
 then the workspace is deleted. If that window has unsaved editor work, it comes

@@ -23,9 +23,16 @@ sizes; **Test microphone** in the same panel plays a few seconds back through
 the exact capture path dictation uses, so a silent microphone is found before
 any words are spent on it.
 
+The speech models are one list. Choose a downloaded one to use it; on one that
+isn't here yet, press <kbd>Enter</kbd> or its **Download** button, and its own
+row fills as it downloads, saying how much is done and how long is left. A
+model you download becomes the one dictation uses. <kbd>Delete</kbd>, or a
+row's delete button, asks in the row, saying how much space it frees.
+
 Keep Settings open while a model downloads: closing it cancels the download.
 Press <kbd>Esc</kbd>, click its close button or click outside it mid-download and
-TermHQ asks first — **Keep downloading**, or **Close and cancel it**.
+TermHQ asks first — **Keep downloading**, or **Close and cancel it**. With the
+keyboard in the model list, <kbd>Esc</kbd> cancels the download itself.
 
 Linux support is pending.
 

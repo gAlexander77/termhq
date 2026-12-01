@@ -102,7 +102,7 @@ sources the interface names. Three things reach the network without a
 separate request, and each has a switch:
 
 - **The update check** runs shortly after launch and every six hours.
-  **Settings → General → Updates** turns it off.
+  **Settings → About → Check for updates automatically** turns it off.
 - **A startup report.** Each time the app starts, it sends one request to
   `api.termhq.dev` saying it started, on which operating system (`windows`,
   `macos` or `linux`), and which version of TermHQ it is, such as `0.2.10`.

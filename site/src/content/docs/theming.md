@@ -41,6 +41,12 @@ puts back where you were. Nothing is written to disk until you keep something, s
 looking at thirty themes costs zero saves. A theme you keep applies to every
 open window at once.
 
+Under the picker, a strip shows every theme drawn small in its own colors — a
+title bar, a sidebar and a few lines of code. Arrow along it to try each look
+on the whole window; <kbd>Enter</kbd> or a click keeps one, and <kbd>Esc</kbd>,
+or leaving the strip without keeping one, puts back what you had. Its last tile,
+**Browse more…**, opens the [Marketplace](#importing-vs-code-themes).
+
 The same applies to other saved shared settings, including your terminal
 theme, favorites and shortcuts. Previewing a theme stays in the window where
 you are choosing it; keeping it updates the other open workspaces without
@@ -171,7 +177,8 @@ A few things you do not have to theme:
   the app, drawn in `terminal.foreground` — faint at rest, stronger under the
   pointer — so it shows in any terminal palette, even one themed apart from the
   app. It stays in view whenever there is scrollback to reach, and runs the
-  full height of the pane.
+  full height of the pane. Press anywhere in its lane and the thumb comes to
+  that spot and stays in hand, so moving on drags it.
 
 `accent` marks the active parts of the interface. When a theme supplies more
 specific colors, focus rings, buttons, selected rows, links, and Git states use
@@ -197,8 +204,9 @@ whose name starts with `_`. That prefix is also how you park a theme you do not
 want listed.
 
 Themes you add yourself are listed under **Custom themes** in the Marketplace's
-**Installed** view, where **Remove** deletes one. Built-in themes are compiled
-into the app and have no file to remove.
+**Installed** view, each as a tile; the tile's trash button, or
+<kbd>Delete</kbd> on the tile, asks before deleting its file. Built-in themes
+are compiled into the app and have no file to remove.
 
 ## The editor follows the theme
 
@@ -215,31 +223,47 @@ an optional `editor` section. Most themes do not need it.
 
 ## Importing VS Code themes
 
-**Settings → Appearance → Manage themes → Marketplace & installed…** opens the
-Marketplace, a page inside Settings for [Open VSX](https://open-vsx.org/), a
-vendor-neutral extension registry. Its **Themes** tab has a most-downloaded
-shelf by default, live search, infinite scroll, and an **Installed** view of
-everything you already have. Back or <kbd>Esc</kbd> returns to Appearance.
+**Settings → Appearance → Manage themes → Marketplace & installed…**, or
+**Browse more…** at the end of the theme strip, opens the Marketplace, a page
+inside Settings for [Open VSX](https://open-vsx.org/), a vendor-neutral
+extension registry. Its header does one job per row: a crumb back to
+Appearance, a **Themes** / **Icon packs** switch, the **Browse** and
+**Installed** tabs (Installed with its count), and a search that
+<kbd>/</kbd> reaches from anywhere on the page. **Browse** lists the
+most-downloaded packs until you search, and loads more as you scroll.
+<kbd>Esc</kbd> backs out one step at a time — an open menu, then the search,
+then the page itself, back to Appearance.
 
 ### Packs and variants
 
 One extension can contain several color themes, such as light, dark and softer
 contrast variants. TermHQ keeps that relationship visible:
 
-1. In **Browse**, choose **See variants** to inspect what a pack includes.
+1. In **Browse**, pick a pack in the list. Its details show beside the list:
+   publisher, version, downloads, description, and the variants it includes.
 2. **Install pack** downloads its variants without changing your current theme.
-3. In **Installed**, expand the pack and choose **Apply** beside the variant you
-   want. Applying an installed variant does not download it again. The variant
-   the app uses reads **In use**, and the one your terminals use says **Used by
-   terminal**; the pack's own line says **App theme in use** or **Terminal
-   theme in use**.
+   The pack's variants then appear in its details as tiles, each drawn in its
+   own colors.
+3. Click a tile, or press <kbd>Enter</kbd> on it, to apply that variant.
+   Applying an installed variant does not download it again. The tile the app
+   uses is checked, and the one your terminals use says **Terminal theme**.
 
-Search the Installed view by pack, variant or publisher to narrow the list.
-You can remove a single variant or choose **Remove pack** to delete all of its
-installed variants. The confirmation names everything affected, even when your
-search shows only one match. **Update pack** checks for a newer release first
-and says so when the pack is already up to date. Updating a pack can bring back
-a variant you removed.
+**Installed** shows each installed pack with its variants as tiles, and
+**All**, **Dark** and **Light** narrow them by tone. Search it by pack, variant
+or publisher to narrow the list further. A tile's trash button, or
+<kbd>Delete</kbd> on the tile, removes that one variant; a pack's menu has
+**Update pack** and **Remove pack…**, which deletes all of its installed
+variants. In **Browse**, an installed pack's details offer the same **Update
+pack** and **Remove pack**. Removing asks first with a list of everything it
+deletes, even when your search shows only one match, says when the app or
+terminal theme will switch back as a result, and puts the count in its button.
+**Update pack** checks for a newer release first and says so when the pack is
+already up to date. Updating a pack can bring back a variant you removed.
+
+When Open VSX can't be reached, Browse says so, with **Try again** and **Show
+installed**; the packs you already have keep working without it. A search that
+finds nothing offers **Clear search**, and an empty Installed view offers
+**Browse packs**.
 
 ### How imported colors are used
 
@@ -273,8 +297,8 @@ such block; **Update pack** in the Installed view re-imports them.
 
 File icon themes use the VS Code icon-theme format and install the same way,
 from **Settings → Appearance → Manage icon packs → Marketplace & installed…**,
-the Marketplace's **Icon packs** tab — Material, Catppuccin and vscode-icons
-among them, each under its publisher's license.
+which opens the Marketplace on **Icon packs** — Material, Catppuccin and
+vscode-icons among them, each under its publisher's license.
 **Settings → Appearance → File icons** picks the active one, and it previews as
 you browse just like the theme list does.
 

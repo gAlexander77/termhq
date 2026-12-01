@@ -121,11 +121,18 @@ and shows a notice with the reason and a button that opens the folder.
 
 TermHQ checks for a new release on its own — shortly after launch and every
 six hours while it runs — and **never installs one on its own**. A new version
-shows up in two places: a toast at the bottom left of the window, and
-Settings → General → Updates. Both have one button, **Update and restart**;
-the toast also has **Later**, which puts that version away until a newer one
-comes along or the next launch, and **What's new**, which opens
-Settings → General → Updates, where the release notes are.
+shows up as a chip in the status bar that names it. Its card opens over the
+chip once, when the version is found, with **Update and restart**, **Not now**
+and a link to what changed; after that it waits behind the chip, one click
+away. **Not now** or <kbd>Esc</kbd> puts the card back, and the chip stays until
+you install that version or a newer one replaces it.
+
+The same offer is in **Settings → About**, with **Update and restart** and
+**Check now**. About lists the new version's changes, grouped as Added, Changed
+and Fixed, when its release notes carry them, and otherwise links to the
+[changelog](/changelog/). Before v0.3.5 the offer was a toast at the bottom
+left with a Later button, and its settings were under Settings → General →
+Updates, so the update to v0.3.5 is offered that way.
 
 What the click does, in order: the release is downloaded and its signature
 checked; any editor with unsaved changes asks you to save or discard, the same
@@ -141,9 +148,13 @@ appear in TermHQ. Opening a downloaded installer directly still shows its
 normal setup screens. The macOS update flow is unchanged.
 
 The unsaved-work check happens **after the download**, so it includes edits you
-made while waiting. Choose **Save all & update**, **Update without saving**, or
-**Cancel**. If another window remains open, check it for a save prompt, close it
-when ready, and try the update again. TermHQ does not force it closed.
+made while waiting. It lists each unsaved file with its folder. Choose the save
+button, which counts the files (*Save 3 & update*), **Update without saving**,
+or **Cancel**. While it saves, the button counts through the files; a file that
+cannot be written keeps the question up with its reason, and the button becomes
+**Try again** for what is left. If another window remains open, check it for a
+save prompt, close it when ready, and try the update again. TermHQ does not
+force it closed.
 
 The terminals question counts every workspace, not only the window you clicked
 in, because the restart ends the shells in all of them, along with the commands
@@ -156,16 +167,23 @@ described above may still appear.
 
 **Your shells restart.** The layout, working directories, titles and the stash
 all come back; commands and agents that were running in those panes are
-stopped. The toast says so before you click. Your configuration directory is
+stopped. The card says so before you click. Your configuration directory is
 never touched by an update: settings, themes, keyboard shortcuts, favorites,
 saved workspaces, backgrounds, SSH profiles and speech models all stay exactly
 as they were.
 
 If a download fails or its signature does not verify, nothing is installed and
-the app stays as it was; the toast offers to try again. Turn the automatic
-check off in Settings → General → Updates and "Check now" becomes the only way
-to look. Installing over the top from a downloaded release works too, and
-leaves the configuration directory alone just the same.
+the app stays as it was. The chip turns to **Update failed**, and its card says
+what happened and the one thing to do: **Try again**, or **Download again** for
+a download that did not verify. **What the system said** unfolds the error text
+for a bug report. A dropped download starts over; there is no resume. Turn
+**Check for updates automatically** off in **Settings → About** and **Check
+now** becomes the only way to look. Installing over the top from a downloaded
+release works too, and leaves the configuration directory alone just the same.
+
+Updating from v0.3.5 or later, the first window to open on the new version says
+so in a small card where the offer was, with **What's new**. It fades away by
+itself after a few seconds; hovering it holds it.
 
 If TermHQ cannot save the workspace, installation stops before shutting down
 your shells. If the installer fails after the shells have stopped, the app
