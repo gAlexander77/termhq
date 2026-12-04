@@ -554,7 +554,8 @@ Settings for [editor panes](/docs/editor/) and
 
 ### Agents
 
-The first cards cover terminal icons, agent launchers and Open in IDE:
+The first cards cover terminal icons, the agents sidebar, agent launchers and
+Open in IDE:
 
 - **Show active agent icons** — default on. Recognized running local agents
   show their product mark in terminal headers, Stash, Waiting and Undo Close,
@@ -562,6 +563,14 @@ The first cards cover terminal icons, agent launchers and Open in IDE:
   exit. Off removes the marks and stops checking this window's terminals.
   See [Recognizing a running agent](/docs/agents/#recognizing-a-running-agent)
   for supported destinations and limits.
+- **Agents sidebar (preview)** — default off. Turns on
+  [the agents sidebar](/docs/agents/#the-agents-sidebar-preview): its button
+  in the title bar, the status dots in pane headers and its two commands, and
+  shows two more settings under it. **Show the agents sidebar** opens or closes it, as the
+  title bar's button does. Like the Files and Git sidebar it is part of a
+  window's arrangement, so it is saved as the default for new windows and
+  leaves other open windows alone. **Agents sidebar extra width** widens it;
+  you can also drag its inner edge, and double-click the edge to reset it.
 - **Agent launchers** — the list behind every pane header's ✳ button and every
   “Open in &lt;shell&gt;” agent flyout. Each row shows the digit it answers to
   after <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>, the mark the menu shows for

@@ -117,6 +117,8 @@ for good.
 | Workspaces | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd> |
 | Toggle sidebar | <kbd>Ctrl</kbd>+<kbd>B</kbd> |
 | Files: Open the Files panel | *unassigned by default* |
+| Agents: Toggle the agents sidebar (preview) | *unassigned by default* |
+| Agents: Go to the next agent (preview) | *unassigned by default* |
 | Worktrees | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> |
 | Run an agent by number | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>, then <kbd>1</kbd>…<kbd>9</kbd>/<kbd>0</kbd> |
 | Open a favorite by number | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd>, then <kbd>1</kbd>…<kbd>9</kbd>/<kbd>0</kbd> |

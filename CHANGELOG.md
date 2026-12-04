@@ -10,6 +10,38 @@ versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Nothing yet.
 
+## 0.3.6 — 2026-12-04
+
+### Added
+
+- **The agents sidebar, as a preview.** Turn it on in **Settings → Agents →
+  Agents sidebar (preview)**; it is off until you do. A button in the title
+  bar then opens a second sidebar, on the side the Files and Git sidebar is
+  not. It lists every agent running in the workspace under **Blocked**,
+  **Done**, **Working** and **Idle**, and a blocked agent says what it is
+  waiting on. Click a row to go to that agent's pane. The button counts the
+  agents that are blocked or done, so you can see it with the sidebar closed.
+  Claude Code, Codex and GitHub Copilot CLI report their own state. For other
+  agents TermHQ reads their output, which can tell working from finished but
+  not when one is waiting for you. Two new commands, **Agents: Toggle the agents
+  sidebar** and **Agents: Go to the next agent**, have no shortcut until you
+  assign one. It's still being worked on, and covers one workspace for now.
+  See [The agents sidebar](/docs/agents/#the-agents-sidebar-preview).
+
+### Fixed
+
+- **An agent launched into a terminal with leftover text didn't start.**
+  Text typed at the prompt and never run took the agent's command onto its
+  end. The launcher now clears the line first in PowerShell, Command Prompt
+  and bash. In a WSL terminal it still clears only the text before the cursor.
+- **A folder with thousands of files froze the window.** The Files sidebar
+  drew every row of the folder, and drew them again each time the folder
+  changed. It now draws only the rows on screen, so a folder of 30,000 files
+  scrolls like any other.
+- **Removing a theme you made asked as if it came from a pack,** and said
+  updating the pack would bring it back. It now asks to remove the theme and
+  says its file is deleted.
+
 ## 0.3.5 — 2026-12-01
 
 ### Added

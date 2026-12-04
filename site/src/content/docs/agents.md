@@ -63,9 +63,12 @@ not, since its shell's `PATH` was set when it started: typing the name there can
 fail, but launching the agent from TermHQ types its full path instead, flags
 kept. A WSL terminal still gets the name, since its `PATH` is Linux's.
 
-Use a terminal at an idle shell prompt. Finish or clear any partially typed
-command first, and do not launch into a program that is already using the
-terminal. To keep that program running, launch the agent in a new pane instead.
+Use a terminal at an idle shell prompt, and do not launch into a program that
+is already using the terminal. To keep that program running, launch the agent
+in a new pane instead. Text you typed at the prompt and never ran is cleared
+before the agent's command goes in, so a forgotten `git sta` doesn't turn it
+into `git staclaude`. In a WSL terminal only the text before the cursor is
+cleared, and PowerShell on macOS or Linux clears nothing.
 
 A pane that already has an agent running in it is left alone. Neither the
 pane's ✳ menu, nor the numbered picker below, nor the command palette's **Run**
@@ -254,6 +257,44 @@ thinking or asking for input. Read the pane's output to confirm its state. The
 default quiet period is 10 seconds; increase **Quiet seconds before badge** in
 **Settings → Agents** if an agent is being flagged during normal pauses. That
 threshold also applies to waiting notices.
+
+## The agents sidebar (preview)
+
+The agents sidebar is a preview, still being worked on, and off until you turn
+it on in **Settings → Agents → Agents sidebar (preview)**. Until then you won't
+see any of it: no button in the title bar, no sidebar and no status dots, and
+its two commands in the palette say where to turn it on.
+
+Once it is on, a button in the title bar shows and hides a second sidebar, on
+the side the Files and Git sidebar is not. **Settings → General → Sidebar
+side** swaps the two. The button also counts the agents that are blocked or
+done, so it tells you someone needs you while the sidebar is closed.
+
+The sidebar lists every agent running in this workspace, stashed panes
+included, grouped by what each one is doing:
+
+- **Blocked**: waiting for you, on a permission, a question or a sign-in.
+- **Done**: it finished a turn while you were looking at another pane.
+- **Working**
+- **Idle**
+
+Each row shows the pane's name, the agent's mark, its folder and how long it
+has been in that state. A blocked agent also says what it is waiting on, in
+its own words. Click a row to go to the pane, off the stash shelf if it was
+there. Looking at a done agent's pane settles it to idle. Each agent pane's
+header carries a dot for its state as well.
+
+Claude Code, Codex and GitHub Copilot CLI tell the terminal what they are
+doing, so their state is their own word, in either terminal engine. For an
+agent that doesn't say, TermHQ reads its output instead. That tells working
+from finished, but it can't tell when one is waiting for an answer, so such
+an agent is never shown as blocked. An agent is listed when **Show active
+agent icons** finds it, or when it reports its state itself.
+
+Two commands have no shortcut until you give them one: **Agents: Toggle the
+agents sidebar** and **Agents: Go to the next agent**, which steps through
+the list's order, blocked agents first. The sidebar covers this workspace
+only for now.
 
 ## Agents come up in color
 
