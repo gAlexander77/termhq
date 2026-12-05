@@ -10,6 +10,47 @@ versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Nothing yet.
 
+## 0.3.7 — 2026-12-05
+
+### Added
+
+- **The agents sidebar shows more of what each agent is doing.** It is still a
+  preview, off until **Settings → Agents → Agents sidebar (preview)** turns it
+  on. A ring around each agent's mark shows its state: an arc that travels
+  around the mark while it works, a closed ring when it is blocked or done.
+  The time on each row counts up: how long an agent has worked or waited, or
+  how long ago it finished. A working agent's row shows the last thing it did,
+  read from its pane (Claude Code and Codex), and a finished one says how long
+  its turn took. Under the title, a bar shows how many agents are in each
+  state. See [The agents sidebar](/docs/agents/#the-agents-sidebar-preview).
+- **Answer an agent from the sidebar.** A blocked agent is a card with its
+  whole question. When Claude Code asks permission to run something, the card
+  has **Allow once** and **Deny**, which answer the prompt in its pane. Any
+  other question has **Answer in the pane**, which takes you there.
+- **The sidebar shows a change as it happens.** A row that changes state glides
+  to its new group. An agent that gets blocked flashes once in the warning
+  color, and one that finishes gets a check and a single pass of light,
+  whether or not you were looking at its pane. While any agent works, the
+  agents button in the title bar turns; **Settings → Agents → Turn the agents
+  icon while agents work** keeps it still. Nothing moves with **Settings →
+  Appearance → Animate panes** off or with reduced motion in your system
+  settings.
+- **Start an agent from the sidebar.** With no agent running, the sidebar
+  lists the agents it found on your computer. Click one to start it in a new
+  terminal.
+- **A shortcut for the agents sidebar:** <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd>
+  (<kbd>⌘</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd> on macOS), the Files sidebar's
+  <kbd>Ctrl</kbd>+<kbd>B</kbd> with <kbd>Alt</kbd>. On a keyboard layout
+  where <kbd>AltGr</kbd>+<kbd>B</kbd> types a character, such as the brace on
+  Hungarian or Czech, it still types it.
+
+### Fixed
+
+- **Settings said Saved long after a change,** even after you closed it and
+  opened it again. **Saved** now shows for a moment after a change is written,
+  then fades. **Not saved** still stays until a write succeeds. The check
+  sits next to its word.
+
 ## 0.3.6 — 2026-12-04
 
 ### Added

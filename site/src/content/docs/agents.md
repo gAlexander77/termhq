@@ -278,11 +278,38 @@ included, grouped by what each one is doing:
 - **Working**
 - **Idle**
 
-Each row shows the pane's name, the agent's mark, its folder and how long it
-has been in that state. A blocked agent also says what it is waiting on, in
-its own words. Click a row to go to the pane, off the stash shelf if it was
-there. Looking at a done agent's pane settles it to idle. Each agent pane's
-header carries a dot for its state as well.
+Under the title, a bar shows how many agents are in each state.
+
+Each row shows the pane's name, the agent's mark, its folder and a time that
+counts up: how long the agent has worked or waited, or how long ago it
+finished. A ring around the mark shows the state: an arc that travels around
+the mark while the agent works, a closed ring when it is blocked, and a closed
+ring with a check when it is done. A working agent's row also shows the last
+thing it did, one line read from its pane (Claude Code and Codex mark their
+work in a way TermHQ can read). A finished agent's row says how long its turn
+took. Click a row to go to the pane, off the stash shelf if it was there.
+Looking at a done agent's pane settles it to idle. Each agent pane's header
+carries a dot for its state as well.
+
+A blocked agent is a card with its whole question. When Claude Code asks for
+permission to run something, the card has **Allow once** and **Deny**. They
+answer the prompt in the agent's pane, with the number the prompt itself shows
+for yes or no, read from the screen when you click. Every other question, and
+any prompt TermHQ can't read, has **Answer in the pane**, which takes you to
+it. Claude Code's question about trusting a folder is one of those.
+
+When an agent's state changes, its row glides to its new group and shows the
+change once: a flash of the warning color when it gets blocked, a check and a
+single pass of light when it finishes. A turn that ends in the pane you are
+looking at goes to Idle, not Done, and shows the same mark. While any agent
+works, the agents button in the title bar turns. **Settings → Agents → Turn
+the agents icon while agents work** keeps it still, and nothing in the
+sidebar moves with **Settings → Appearance → Animate panes** off or with
+reduced motion in your system settings.
+
+With no agent running, the sidebar lists the agents in **Settings → Agents →
+Agent launchers** that are installed on your computer. Click one to start it
+in a new terminal.
 
 Claude Code, Codex and GitHub Copilot CLI tell the terminal what they are
 doing, so their state is their own word, in either terminal engine. For an
@@ -291,10 +318,11 @@ from finished, but it can't tell when one is waiting for an answer, so such
 an agent is never shown as blocked. An agent is listed when **Show active
 agent icons** finds it, or when it reports its state itself.
 
-Two commands have no shortcut until you give them one: **Agents: Toggle the
-agents sidebar** and **Agents: Go to the next agent**, which steps through
-the list's order, blocked agents first. The sidebar covers this workspace
-only for now.
+<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd> (<kbd>⌘</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd>
+on macOS) shows and hides the sidebar: **Agents: Toggle the agents sidebar**.
+**Agents: Go to the next agent**, which steps through the list's order,
+blocked agents first, has no shortcut until you give it one. The sidebar
+covers this workspace only for now.
 
 ## Agents come up in color
 

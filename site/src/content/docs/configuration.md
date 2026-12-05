@@ -111,10 +111,12 @@ time TermHQ starts, and a key you edit by hand while it runs is overwritten if
 you then change the same setting in the app. Closing TermHQ first is still the
 simple way to edit it.
 
-Settings' header always says where saving stands: **Saved**, **Saving…** while
-a change is written, or **Not saved** when a write failed. A change that was
-not saved stays active in the window, and the row you changed is marked; press
-**Not saved** for the reason and **Retry**. Once Settings is closed, the status
+Settings' header says where saving stands after a change: **Saving…** while
+it is written, then **Saved** for a moment before it fades, or **Not saved**
+when a write failed. **Not saved** stays until a write succeeds, and is there
+again if you close Settings and open it. A change that was not saved stays
+active in the window, and the row you changed is marked; press **Not saved**
+for the reason and **Retry**. Once Settings is closed, the status
 bar says **Settings weren't saved**, with **Retry**.
 
 Keys are camelCase.
@@ -566,11 +568,13 @@ Open in IDE:
 - **Agents sidebar (preview)** — default off. Turns on
   [the agents sidebar](/docs/agents/#the-agents-sidebar-preview): its button
   in the title bar, the status dots in pane headers and its two commands, and
-  shows two more settings under it. **Show the agents sidebar** opens or closes it, as the
+  shows three more settings under it. **Show the agents sidebar** opens or closes it, as the
   title bar's button does. Like the Files and Git sidebar it is part of a
   window's arrangement, so it is saved as the default for new windows and
   leaves other open windows alone. **Agents sidebar extra width** widens it;
   you can also drag its inner edge, and double-click the edge to reset it.
+  **Turn the agents icon while agents work** (default on) turns the title
+  bar's agents button while any agent is working; off, it stays still.
 - **Agent launchers** — the list behind every pane header's ✳ button and every
   “Open in &lt;shell&gt;” agent flyout. Each row shows the digit it answers to
   after <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>, the mark the menu shows for
