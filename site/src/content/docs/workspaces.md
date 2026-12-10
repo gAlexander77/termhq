@@ -73,7 +73,9 @@ simply closes the picker.
 
 The picker's own keys are listed along its foot. The up/down arrow keys move
 the highlight, wrapping at the ends; <kbd>Enter</kbd> opens the highlighted
-workspace; <kbd>F2</kbd> renames it; <kbd>Del</kbd> deletes it;
+workspace; <kbd>Ctrl</kbd>+<kbd>Enter</kbd> (<kbd>⌘</kbd>+<kbd>Enter</kbd> on
+macOS) opens it [the other way](#in-this-window-or-a-new-one), that once;
+<kbd>F2</kbd> renames it; <kbd>Del</kbd> deletes it;
 <kbd>Ctrl</kbd>+<kbd>N</kbd> (<kbd>⌘</kbd>+<kbd>N</kbd> on macOS) starts a new
 one; and <kbd>Esc</kbd> clears the search, then closes the picker. In the
 search field, <kbd>Del</kbd> deletes text until the caret reaches the end of
@@ -113,6 +115,31 @@ over it, and would undo the change.
 From the picker, <kbd>Enter</kbd> or a click. If the workspace is already open
 in another window, TermHQ raises that window to the front instead of opening a
 duplicate — two windows adopting the same shells would be a bad time for both.
+
+### In this window or a new one
+
+By default a workspace you pick opens in a window of its own. **Settings →
+Workspaces → Open workspaces in** can make it **This window** instead, and
+then one window is enough for all of them: the window lets go of the workspace
+it has, exactly as closing it would, and the one you picked takes its place.
+The title bar and the bars stay put while the panes fade from one workspace to
+the next, with no blank screen between.
+
+The workspace it leaves is treated as a closed window would be. With **Keep
+shells running after close** and **Restore session on startup** both on (the
+defaults), its terminals keep running in the background and come back when you
+open it again; with either off, TermHQ asks first, since they would end. Files
+with unsaved changes are asked about too: **Save & switch**, **Switch without
+saving** or **Cancel**.
+
+Whichever you choose, right-click a workspace in the picker to open it the
+other way that once — **Open in this window** or **Open in a new window** —
+or highlight it and press <kbd>Ctrl</kbd>+<kbd>Enter</kbd>
+(<kbd>⌘</kbd>+<kbd>Enter</kbd> on macOS). A workspace that is already open in
+a window offers only **Go to its window**: it is never open twice. The
+taskbar's jump list and the `termhq workspace` command always open a window,
+and so does a pick made in a [server workspace](/docs/remote-workspaces/)'s
+window, which belongs to the other computer.
 
 If TermHQ cannot open or bring forward a workspace, the picker stays open and
 shows the reason, so a failed action does not disappear without explanation.

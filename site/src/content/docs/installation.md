@@ -167,7 +167,9 @@ described above may still appear.
 
 **Your shells restart.** The layout, working directories, titles and the stash
 all come back; commands and agents that were running in those panes are
-stopped. The card says so before you click. Your configuration directory is
+stopped. The card says so before you click. At the next launch the agents are
+offered back in their terminals
+([Agents after a restart](/docs/agents/#agents-after-a-restart)). Your configuration directory is
 never touched by an update: settings, themes, keyboard shortcuts, favorites,
 saved workspaces, backgrounds, SSH profiles and speech models all stay exactly
 as they were.

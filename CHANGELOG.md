@@ -10,6 +10,43 @@ versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Nothing yet.
 
+## 0.3.8 — 2026-12-10
+
+### Added
+
+- **Agents come back after a restart.** When a restart of your computer or an
+  update ends the agents running in your terminals, the next launch asks
+  whether to start them again: it lists each agent with its folder and the
+  command it will run, and **Reopen** starts each one in the terminal it was
+  in. **Settings → Agents → Reopen agents** can make it **Always** or
+  **Never**; **Ask** is the default. Each agent starts a new conversation.
+  See [Agents](/docs/agents/).
+- **One window can hold every workspace.** **Settings → Workspaces → Open
+  workspaces in** now offers **This window**: a workspace you pick replaces
+  the one in the window, with no blank screen between, and the workspace it
+  leaves is left as closing its window would leave it: its terminals keep
+  running in the background unless your settings end them, and TermHQ asks
+  first when they would. A window of its own is still the default. In the workspace picker, right-click a workspace, or
+  press <kbd>Ctrl</kbd>+<kbd>Enter</kbd>, to open it the other way once. A
+  workspace that is already open in a window is brought forward, so it is
+  never open twice. See [Workspaces](/docs/workspaces/).
+- **Ctrl+click a place in a file to open it.** A file and line printed as
+  plain text, such as `src/app.ts:12`, `src/app.ts:12:5` or
+  `src\app.ts(12,5):`, opens in the editor at that line on
+  <kbd>Ctrl</kbd>+click (<kbd>⌘</kbd>+click on macOS), and with
+  <kbd>Shift</kbd> as well is shown in your file manager. Compilers, test
+  runners, grep and agents print places this way. A relative path is read
+  from the terminal's folder. Not in SSH terminals.
+
+### Fixed
+
+- **A subagent no longer makes its agent look idle.** With Claude Code
+  running subagents or background tasks, the agents sidebar could show the
+  agent idle while it was still at work. A row now shows the agent's own
+  state, working while any of its subagents is.
+- **Settings' Saved was cut short** when you made a second change soon after
+  the first. Each change now shows **Saved** for its whole moment.
+
 ## 0.3.7 — 2026-12-05
 
 ### Added

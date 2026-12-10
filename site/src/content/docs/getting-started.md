@@ -205,6 +205,16 @@ file in its default app and a folder in your file manager. Add
 <kbd>Shift</kbd> to show a file there instead. A program or script is never
 run, only shown. The hint beside the pointer says where the link really leads.
 
+A place in a file printed as plain text, the way compilers, test runners, grep
+and agents print them — `src/app.ts:12`, `src/app.ts:12:5` or
+`src\app.ts(12,5):` — is a link too. <kbd>Ctrl</kbd>+click
+(<kbd>⌘</kbd>+click on macOS) opens it in [the editor](/docs/editor/) at that
+line, and with <kbd>Shift</kbd> shows the file in your file manager. A
+relative path is read from the terminal's folder, and nothing opens when no
+such file exists, so a host and port such as `example.com:443` stays text.
+Not in SSH terminals, whose files are on the other computer, and not for a
+path with spaces or one that starts with `~`.
+
 ## What to read next
 
 - [Workspaces](/docs/workspaces/) — grouping terminals by what you are doing

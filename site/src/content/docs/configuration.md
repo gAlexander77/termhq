@@ -213,6 +213,12 @@ in, and it is not synced to windows already open.
 - **Keep shells running after close** — closing the window leaves its shells
   running in the background, and the next launch picks them up. Default on. Needs
   session restore to do anything.
+- **Open workspaces in** — where a workspace you pick in the app opens: **A
+  window of their own** (the default) or **This window**, which lets go of the
+  workspace it has, as closing it would, and opens the one you picked. A
+  right-click on a workspace in the picker opens it the other way that once. A
+  workspace already open in a window is brought forward either way. See
+  [In this window or a new one](/docs/workspaces/#in-this-window-or-a-new-one).
 - **Stashed panes stay stashed** — see
   [Persistent sessions](/docs/persistent-sessions/). Default **off**.
 - **Ask before closing this window from the picker** — default on. In the
@@ -556,8 +562,8 @@ Settings for [editor panes](/docs/editor/) and
 
 ### Agents
 
-The first cards cover terminal icons, the agents sidebar, agent launchers and
-Open in IDE:
+The first cards cover terminal icons, the agents sidebar, reopening agents
+after a restart, agent launchers and Open in IDE:
 
 - **Show active agent icons** — default on. Recognized running local agents
   show their product mark in terminal headers, Stash, Waiting and Undo Close,
@@ -575,6 +581,11 @@ Open in IDE:
   you can also drag its inner edge, and double-click the edge to reset it.
   **Turn the agents icon while agents work** (default on) turns the title
   bar's agents button while any agent is working; off, it stays still.
+- **Reopen agents** — in the **After a restart** card: what the next launch
+  does with the agents a restart of the computer or an update ended. **Ask**
+  (the default) lists them first, **Always** starts each again in the terminal
+  it ran in, **Never** does neither. See
+  [Agents after a restart](/docs/agents/#agents-after-a-restart).
 - **Agent launchers** — the list behind every pane header's ✳ button and every
   “Open in &lt;shell&gt;” agent flyout. Each row shows the digit it answers to
   after <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>, the mark the menu shows for

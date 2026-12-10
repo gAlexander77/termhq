@@ -178,6 +178,7 @@ Shortcuts**. See [Source Control](/docs/source-control/).
 | Open it in a browser pane beside the terminal instead | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+click |
 | Open a file or folder link a program prints | <kbd>Ctrl</kbd>+click |
 | Show that file in the file manager instead | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+click |
+| Open a place a program prints, such as `src/app.ts:12`, in the editor at that line | <kbd>Ctrl</kbd>+click |
 | Take a right-click, or a drag, from a program that reads the mouse | <kbd>Shift</kbd> (<kbd>Option</kbd> on macOS) |
 | A terminal's find bar: older / newer match (it starts at the newest) | <kbd>Enter</kbd> / <kbd>Shift</kbd>+<kbd>Enter</kbd> |
 | Find bar: match case, whole word, regular expression | <kbd>Alt</kbd>+<kbd>C</kbd>, <kbd>Alt</kbd>+<kbd>W</kbd>, <kbd>Alt</kbd>+<kbd>R</kbd> |
@@ -258,6 +259,7 @@ The search field has the keyboard as soon as the picker opens.
 | Find a workspace by name or folder | Type |
 | Move through the list | <kbd>↑</kbd> <kbd>↓</kbd> |
 | Open the highlighted workspace, or create the one you named | <kbd>Enter</kbd> |
+| Open it the other way: in this window, or in a new one | <kbd>Ctrl</kbd>+<kbd>Enter</kbd> |
 | Rename the highlighted workspace in place | <kbd>F2</kbd> |
 | Delete it | <kbd>Del</kbd> |
 | Close its window, when open | <kbd>Ctrl</kbd>+<kbd>W</kbd> |

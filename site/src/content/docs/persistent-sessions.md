@@ -26,6 +26,8 @@ finish or stop important tasks before choosing **Update and restart**. When
 terminals are running in any workspace, TermHQ asks before it goes ahead. What
 comes back is your arrangement and working directories, with fresh shells.
 See [Updating](/docs/installation/#updating) for the save prompts and restart flow.
+The agents that were running in them are offered back at the next launch: see
+[Agents after a restart](/docs/agents/#agents-after-a-restart).
 
 [SSH panes](#ssh-panes-reconnect-when-you-ask) are the exception in the sleep,
 update and restart rows. Sleep can drop the connection even though the `ssh`

@@ -312,7 +312,9 @@ Agent launchers** that are installed on your computer. Click one to start it
 in a new terminal.
 
 Claude Code, Codex and GitHub Copilot CLI tell the terminal what they are
-doing, so their state is their own word, in either terminal engine. For an
+doing, so their state is their own word, in either terminal engine. When
+Claude Code runs subagents or background tasks, its row shows the agent's own
+state, and counts it as working while any of them is. For an
 agent that doesn't say, TermHQ reads its output instead. That tells working
 from finished, but it can't tell when one is waiting for an answer, so such
 an agent is never shown as blocked. An agent is listed when **Show active
@@ -372,6 +374,23 @@ an agent is mid-task and pick it up later with its output intact.
 
 Installing an update restarts the shells, however. Finish important jobs before
 choosing **Update and restart**; see [Updating](/docs/installation/#updating).
+
+### Agents after a restart
+
+A restart of your computer, or an update, ends the agents in your terminals.
+The terminals come back as new shells in the same folders, and TermHQ
+remembers which agent ran in each. At the next launch it asks **Reopen 2
+agents?**, listing each agent with its folder and the command it will be
+started with. **Reopen** starts each one again in the terminal it ran in, with
+its launcher's command, as clicking its launcher there would; **Not now**
+leaves the terminals as they are; **Always reopen** does it now and from then
+on without asking.
+
+Each agent starts a new conversation rather than resuming the one it had.
+**Settings → Agents → After a restart → Reopen agents** chooses **Ask** (the
+default), **Always** or **Never**. Remembering which agent ran where uses the
+same check as [the agent icons](#recognizing-a-running-agent), so it runs even
+with **Show active agent icons** off, unless this is **Never**.
 
 ## Directory awareness
 
