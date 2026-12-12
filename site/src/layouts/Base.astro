@@ -4,6 +4,8 @@ import Footer from "../components/Footer.astro";
 import Search from "../components/Search.astro";
 import AnalyticsConsent from "../components/AnalyticsConsent.astro";
 import { SITE, PRE_RELEASE } from "../config";
+import "@fontsource-variable/geist";
+import geist from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
 import "../styles/style.css";
 
 
@@ -47,6 +49,9 @@ const robots = PRE_RELEASE
     ? "noindex,follow"
     : "index,follow,max-image-preview:large";
 
+const imageAlt = "TermHQ — The terminal built for coding agents on Windows and macOS";
+const websiteId = `${SITE.url}/#website`;
+const appId = `${SITE.url}/#app`;
 const orgId = `${SITE.url}/#organization`;
 ---
 
@@ -55,10 +60,11 @@ const orgId = `${SITE.url}/#organization`;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#080808" />
     <meta name="color-scheme" content="dark" />
     <meta name="generator" content={Astro.generator} />
 
+    <link rel="preload" href={geist} as="font" type="font/woff2" crossorigin />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
@@ -82,13 +88,14 @@ const orgId = `${SITE.url}/#organization`;
     <meta property="og:image:type" content="image/png" />
     <meta
       property="og:image:alt"
-      content="TermHQ — a tiling terminal workbench for running AI coding agents"
+      content={imageAlt}
     />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={imageAlt} />
 
     {/* Structured data deliberately omits aggregateRating, reviewCount, price
         and softwareVersion. TermHQ has no ratings and no announced pricing, and
@@ -115,6 +122,17 @@ const orgId = `${SITE.url}/#organization`;
               },
               {
                 "@type": "SoftwareApplication",
+                "@id": appId,
+                image: ogImage,
+                screenshot: new URL("/media/clips/22-this-is-termhq-showcase.jpg", SITE.url).href,
+                softwareHelp: new URL("/docs/", SITE.url).href,
+                featureList: [
+                  "Parallel coding agents",
+                  "Persistent terminal sessions",
+                  "Browser and editor panes",
+                  "Source control and worktrees",
+                  "Local voice dictation",
+                ],
                 name: SITE.name,
                 description: SITE.description,
                 url: SITE.url,
@@ -126,9 +144,20 @@ const orgId = `${SITE.url}/#organization`;
               },
               {
                 "@type": "WebSite",
+                "@id": websiteId,
+                inLanguage: "en",
                 name: SITE.name,
                 url: SITE.url,
                 publisher: { "@id": orgId },
+              },
+              {
+                "@type": "WebPage",
+                url: canonicalURL,
+                name: pageTitle,
+                description,
+                inLanguage: "en",
+                isPartOf: { "@id": websiteId },
+                mainEntity: { "@id": appId },
               },
             ],
           })}
@@ -145,15 +174,20 @@ const orgId = `${SITE.url}/#organization`;
             "@context": "https://schema.org",
             "@type": "TechArticle",
             headline: title,
+            inLanguage: "en",
+            about: { "@id": appId },
+            mainEntityOfPage: canonicalURL,
             description,
             url: canonicalURL,
             isPartOf: {
               "@type": "WebSite",
+              "@id": websiteId,
               name: SITE.name,
               url: SITE.url,
             },
             publisher: {
               "@type": "Organization",
+              "@id": orgId,
               name: SITE.name,
               url: SITE.url,
             },
@@ -161,6 +195,18 @@ const orgId = `${SITE.url}/#organization`;
         />
       )
     }
+
+    {article && !noindex && (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: SITE.name, item: SITE.url },
+          { "@type": "ListItem", position: 2, name: "Documentation", item: new URL("/docs/", SITE.url).href },
+          { "@type": "ListItem", position: 3, name: title, item: canonicalURL },
+        ],
+      })} />
+    )}
 
     <!-- GoatCounter: privacy-respecting analytics (always active) -->
     <script

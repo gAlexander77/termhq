@@ -14,23 +14,24 @@ export default async function checkLandingMotion(page, baseURL = "http://127.0.0
   await page.goto(baseURL);
   await page.waitForFunction(() => document.querySelector('[data-reveal-state="pending"]'));
   assert(await page.locator("h1").evaluate((el) => getComputedStyle(el).opacity === "1"), "Headline is opaque during its entrance");
-  assert(await page.evaluate(() => document.getAnimations().every((animation) => {
-    const timing = animation.effect.getTiming();
-    return timing.iterations === 1 && timing.delay + Number(timing.duration) < 5000;
-  })), "Opening animations settle within five seconds without looping");
-  assert(await page.locator(".hero-video").evaluate((el) => getComputedStyle(el).animationName === "video-settle"), "Hero recording has its entrance animation");
-
-  await page.locator('.hero-video').evaluate(async (el) => {
-    await Promise.all(el.getAnimations().map((animation) => animation.finished));
-  });
-  const artworkBounds = await page.locator('.hero-video').boundingBox();
-  for (const [x, y] of [[1100, 400], [200, 200], [10, 10]]) {
-    await page.mouse.move(x, y);
-    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-    assert(JSON.stringify(await page.locator('.hero-video').boundingBox()) === JSON.stringify(artworkBounds),
-      `Mouse movement to ${x},${y} leaves the hero recording stationary`);
-  }
-
+  assert(await page.locator(".stack .pane").count() === 4, "The mark has four panes");
+  assert(await page.locator(".stack .pane").first().evaluate(el => getComputedStyle(el).animationName === "assemble"), "Panes assemble in depth");
+  const face = page.locator(".face");
+  const transform = () => face.evaluate(el => getComputedStyle(el).transform);
+  await face.evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)));
+  const initial = await transform();
+  await page.mouse.move(1200, 450);
+  await page.waitForFunction(before => getComputedStyle(document.querySelector(".face")).transform !== before, initial);
+  assert(await page.locator(".pane").evaluateAll(els => new Set(els.map(el => el.getBoundingClientRect().left)).size === 4),
+    "All four panes have distinct projections");
+  await page.getByRole("button", { name: "Pause animations" }).click();
+  const paused = await transform();
+  await page.mouse.move(180, 200);
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  assert(paused === await transform(), "Pausing stops pointer tracking");
+  assert(await page.locator(".stage").evaluate(el => el.getAnimations({subtree:true}).every(a => a.playState !== "running")), "Pause covers all layers");
+  await page.getByRole("button", { name: "Resume animations" }).click();
+  await page.waitForFunction(() => document.querySelector('[data-reveal-state="pending"]'));
   await page.locator('#parallel-agents').scrollIntoViewIfNeeded();
   await page.waitForFunction(() => document.querySelector('#parallel-agents').dataset.revealState === 'revealed');
   await page.locator('#parallel-agents').evaluate(async (el) => {
@@ -54,7 +55,7 @@ export default async function checkLandingMotion(page, baseURL = "http://127.0.0
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.waitForFunction(() => !document.querySelector('[data-reveal-state]'));
   assert(await page.locator('[data-reveal]').evaluateAll((els) => els.every((el) => getComputedStyle(el).opacity === '1')), "Reduced motion immediately exposes all content");
-  assert(await page.locator('.hero-video, .hero-copy h1').evaluateAll((els) =>
+  assert(await page.locator('.assembly, .hero-copy h1').evaluateAll((els) =>
     els.every((el) => getComputedStyle(el).animationName === 'none' && getComputedStyle(el).transform === 'none')), "Reduced motion disables entrances");
   assert(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior === 'auto'), "Reduced motion keeps anchor scrolling instant");
 
@@ -86,12 +87,10 @@ export default async function checkLandingMotion(page, baseURL = "http://127.0.0
       const local = await context.newPage();
       await local.goto(baseURL);
       if (mode === 'touch') {
-        await local.locator('.hero-video').evaluate(async (el) => {
-          await Promise.all(el.getAnimations().map((animation) => animation.finished));
-        });
-        const beforeTouch = await local.locator('.hero-video').boundingBox();
+        await local.locator(".face").evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)));
+        const beforeTouch = await local.locator(".face").evaluate(el => getComputedStyle(el).transform);
         await local.locator('.landing-hero').dispatchEvent('pointermove', { pointerType: 'touch', clientX: 300, clientY: 400 });
-        assert(JSON.stringify(await local.locator('.hero-video').boundingBox()) === JSON.stringify(beforeTouch), "Touch movement leaves the hero recording stationary");
+        assert(await local.locator(".face").evaluate(el => getComputedStyle(el).transform) === beforeTouch, "Touch movement does not tilt the mark");
       } else {
         assert(await local.locator('[data-reveal]').evaluateAll((els) => els.every((el) => getComputedStyle(el).opacity === '1')), `${mode}: all content remains visible`);
       }
@@ -102,6 +101,27 @@ export default async function checkLandingMotion(page, baseURL = "http://127.0.0
   }
 
   await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto(baseURL);
+  // Removing a gradient during a color transition can expose the page behind
+  // the button. Check both directions, including the first transition frame.
+  const checkHover = async (button) => {
+    await page.mouse.move(1, 1);
+    const gradient = await button.evaluate(el => getComputedStyle(el).backgroundImage);
+    const solid = (el, image) => {
+      const style = getComputedStyle(el);
+      return style.backgroundImage === image && style.backgroundColor.startsWith("rgb(");
+    };
+    const name = (await button.innerText()).trim();
+    await button.hover();
+    assert(await button.evaluate(solid, gradient), name + " keeps its opaque fill on hover");
+    await page.mouse.move(1, 1);
+    assert(await button.evaluate(solid, gradient), name + " keeps its opaque fill on exit");
+  };
+  for (const button of await page.locator(".nav .btn, .hero-actions .btn, .closing-actions .btn").all()) {
+    await checkHover(button);
+  }
+  await page.goto(baseURL + "/download/");
+  for (const button of await page.locator(".dl-grid .btn-primary").all()) await checkHover(button);
   await page.goto(baseURL);
   return { passed: checks.length, checks };
 }

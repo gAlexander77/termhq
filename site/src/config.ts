@@ -4,9 +4,9 @@ export const SITE = {
   name: "TermHQ",
   url: "https://termhq.dev",
   /** Used as the <title> on the home page and as the OG title fallback. */
-  title: "TermHQ — A GUI Terminal for AI Coding Agents",
+  title: "TermHQ — Terminal for AI Coding Agents on Windows and macOS",
   description:
-    "TermHQ is a keyboard-first GUI terminal for AI coding agents, with persistent tiling panes, workspaces, browser and editor panes, source control, and local voice dictation.",
+    "Run Claude Code, Codex and other AI coding agents side by side in TermHQ. Keep persistent terminal sessions, an editor and a browser in one workspace.",
   repo: "https://github.com/gAlexander77/termhq",
   /** The REST API root for this repository; the download page reads the latest release from it at build time. */
   api: "https://api.github.com/repos/gAlexander77/termhq",

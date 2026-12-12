@@ -1,4 +1,5 @@
 ---
+import Platforms from "../components/Platforms.astro";
 import Base from "../layouts/Base.astro";
 import { SITE, PRE_RELEASE } from "../config";
 
@@ -99,7 +100,7 @@ const platforms = [
       {
         platforms.map((p) => (
           <div class="dl-cell">
-            <h3>{p.name}</h3>
+            <h2><Platforms only={p.name} /></h2>
             <p>{p.note}</p>
             {p.primary && !PRE_RELEASE ? (
               <a class="btn btn-primary" href={p.primary.browser_download_url}>
@@ -164,3 +165,7 @@ const platforms = [
     </p>
   </article>
 </Base>
+
+<style>
+  .dl-cell h2 { margin: 0; padding: 0; font-size: 1.25rem; border: 0; }
+</style>

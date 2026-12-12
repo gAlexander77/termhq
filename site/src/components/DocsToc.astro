@@ -31,3 +31,36 @@ const { headings, collapsible = false } = Astro.props;
     </ul>
   </nav>
 )}
+
+<script>
+  // Keep the current heading in view inside the outline without scrolling the article.
+  const rail = document.querySelector<HTMLElement>(".toc-rail");
+  if (rail) {
+    const links = [...rail.querySelectorAll<HTMLAnchorElement>("a")];
+    const sections = links.map(link => document.getElementById(decodeURIComponent(link.hash.slice(1))));
+    let active = -1;
+    const update = () => {
+      if (!rail.clientHeight) return;
+      const top = rail.getBoundingClientRect().top + 12;
+      let next = -1;
+      for (const [index, section] of sections.entries()) {
+        if (!section) continue;
+        if (section.getBoundingClientRect().top > top) break;
+        next = index;
+      }
+      if (next === active) return;
+      links[active]?.removeAttribute("aria-current");
+      active = next;
+      const link = links[next];
+      if (!link) return;
+      link.setAttribute("aria-current", "location");
+      if (rail.matches(":hover, :focus-within")) return;
+      if (link.offsetTop < rail.scrollTop || link.offsetTop + link.offsetHeight > rail.scrollTop + rail.clientHeight) {
+        rail.scrollTop = link.offsetTop - rail.clientHeight / 2;
+      }
+    };
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  }
+</script>

@@ -1,12 +1,12 @@
-<section class="section screenshots-section" id="screenshots" aria-labelledby="screenshots-title">
+<section class="section screenshots-section" aria-labelledby="screenshots-title">
   <div class="wrap">
-    <div class="section-head section-head-compact" data-reveal>
+    <div class="section-head" data-reveal>
       <span class="eyebrow">Inside TermHQ</span>
       <h2 id="screenshots-title">This is TermHQ.</h2>
       <p>Claude Code and Codex working side by side, in one window that takes on any theme.</p>
     </div>
 
-    <figure class="app-showcase" data-reveal>
+    <figure id="screenshots" class="app-showcase" data-reveal>
       {/* controls stay for no-JS and reduced motion; lib/clips.ts removes them when it autoplays */}
       <video
         class="clip-video"
@@ -32,7 +32,9 @@
 
 <style>
   .app-showcase {
-    margin: 0;
+    max-width: 100%;
+    width: max(600px, calc((100svh - 178px) * 16 / 9));
+    margin: 0 auto;
     border: 1px solid var(--line-strong);
     border-radius: 12px;
     overflow: hidden;

@@ -1,6 +1,8 @@
 ---
 import Mark from "./Mark.astro";
-import { NAV } from "../config";
+import Download from "@lucide/astro/icons/download";
+import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
+import { NAV, SITE } from "../config";
 
 const path = Astro.url.pathname;
 ---
@@ -12,6 +14,7 @@ const path = Astro.url.pathname;
   </a>
 
   <nav class="nav-links" aria-label="Main">
+    <a class="nav-secondary" href="/#features">Features</a>
     {
       NAV.filter((item) => item.href !== "/download/").map((item) => (
         <a
@@ -23,6 +26,7 @@ const path = Astro.url.pathname;
         </a>
       ))
     }
+    <a class="nav-secondary" href={SITE.repo}>GitHub <ArrowUpRight size={14} /></a>
   </nav>
 
   <div class="nav-actions">
@@ -49,6 +53,6 @@ const path = Astro.url.pathname;
       <span class="search-open-label">Search</span>
       <kbd class="search-open-kbd" data-search-kbd>Ctrl K</kbd>
     </button>
-    <a class="btn btn-primary" href="/download/" aria-current={path === "/download/" ? "page" : undefined}>Download</a>
+    <a class="btn btn-primary" href="/download/" aria-current={path === "/download/" ? "page" : undefined}><Download size={15} /> Download</a>
   </div>
 </header>
