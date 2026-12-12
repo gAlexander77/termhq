@@ -52,7 +52,7 @@ html[data-paused] main :is(.hero-copy > *, .keys, .recordings > div, [data-revea
 
   .hero-actions .btn,
   .closing-actions .btn {
-    transition: transform 200ms ease, box-shadow 200ms ease, background 200ms ease, border-color 200ms ease;
+    transition: transform 200ms ease, box-shadow 200ms ease, background-color 200ms ease, border-color 200ms ease;
   }
   .hero-actions .btn-primary:hover,
   .closing-actions .btn-primary:hover { box-shadow: 0 6px 24px rgba(255,255,255,.12); }

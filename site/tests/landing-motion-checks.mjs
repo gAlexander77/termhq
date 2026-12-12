@@ -102,5 +102,26 @@ export default async function checkLandingMotion(page, baseURL = "http://127.0.0
 
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto(baseURL);
+  // Removing a gradient during a color transition can expose the page behind
+  // the button. Check both directions, including the first transition frame.
+  const checkHover = async (button) => {
+    await page.mouse.move(1, 1);
+    const gradient = await button.evaluate(el => getComputedStyle(el).backgroundImage);
+    const solid = (el, image) => {
+      const style = getComputedStyle(el);
+      return style.backgroundImage === image && style.backgroundColor.startsWith("rgb(");
+    };
+    const name = (await button.innerText()).trim();
+    await button.hover();
+    assert(await button.evaluate(solid, gradient), name + " keeps its opaque fill on hover");
+    await page.mouse.move(1, 1);
+    assert(await button.evaluate(solid, gradient), name + " keeps its opaque fill on exit");
+  };
+  for (const button of await page.locator(".nav .btn, .hero-actions .btn, .closing-actions .btn").all()) {
+    await checkHover(button);
+  }
+  await page.goto(baseURL + "/download/");
+  for (const button of await page.locator(".dl-grid .btn-primary").all()) await checkHover(button);
+  await page.goto(baseURL);
   return { passed: checks.length, checks };
 }

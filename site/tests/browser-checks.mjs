@@ -175,6 +175,8 @@ export default async function checkWebsite(page, baseURL = "http://127.0.0.1:432
   await page.waitForFunction(() => document.querySelector(".toc-rail a")?.getAttribute("aria-current") === "location");
   assert(await section.getAttribute("href") === new URL(page.url()).hash, "Outline follows the active section");
   await page.setViewportSize({ width: 390, height: 844 });
+  // Chromium can report the new viewport before it applies the mobile styles.
+  await page.locator(".docs-nav-mobile").waitFor({ state: "visible" });
   assert(!await page.locator(".toc-inline").evaluate((el) => el.open), "Mobile outline starts collapsed");
   assert(await page.locator(".toc-inline").evaluate((el) => el.getBoundingClientRect().height < 80), "Mobile outline is compact");
   assert(await page.locator(".nav").evaluate((el) => el.getBoundingClientRect().height === 64), "Mobile header is 64px");

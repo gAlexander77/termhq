@@ -23,8 +23,8 @@
 }
 .hero-copy .lede { max-width: 490px; font-size: 18px; line-height: 1.6; margin-bottom: 32px; letter-spacing: -.016em; }
 .hero-actions .btn { height: 49px; font-weight: 560; padding-inline: 21px; gap: 10px; }
-.hero-actions .btn:not(.btn-primary) { background: linear-gradient(#191919, #101010); box-shadow: var(--surface-shadow); }
-.hero-actions .btn:not(.btn-primary):hover { background: #212121; }
+.hero-actions .btn:not(.btn-primary) { background: linear-gradient(#ffffff0a, transparent), var(--panel); box-shadow: var(--surface-shadow); }
+.hero-actions .btn:not(.btn-primary):hover { background-color: #1d1d1d; }
 .hero-copy .platforms { font-size: 13px; line-height: 1.25; margin-top: 23px; color: #ababab; }
 .hero-note { margin-top: 22px; font-size: 13px; color: var(--faint); }
 .agents { border-block: 1px solid var(--line); background: #0c0c0c; }
@@ -65,7 +65,7 @@
 .feature-grid .cell svg { margin-bottom: 23px; color: var(--dim); }
 .feature-grid .cell h3 { letter-spacing: -.03em; font-weight: 560; }
 .feature-grid .cell::after { top: 28px; right: 28px; }
-.feature-grid .cell:hover { background: radial-gradient(ellipse 85% 110% at var(--x, 10%) var(--y, 10%), #252525, #101010); }
+.feature-grid .cell:hover { background: radial-gradient(ellipse 85% 110% at var(--x, 10%) var(--y, 10%), #ffffff16, transparent), var(--panel); }
 /* keyboard strip on the landing page */
 .keys { display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
 .keys-row {
