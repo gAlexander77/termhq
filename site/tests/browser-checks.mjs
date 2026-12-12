@@ -23,8 +23,8 @@ export default async function checkWebsite(page, baseURL = "http://127.0.0.1:432
   }
   assert(await page.locator("h1").count() === 1, "Homepage has one main heading");
   assert(await page.locator(".workflow").count() === 3, "Three principal workflows");
-  assert(await page.locator(".feature-grid .cell").count() === 6, "Six concise supporting features");
-  assert(await page.locator("video").count() === 0, "No placeholder demos shipped");
+  assert(await page.locator(".feature-grid .cell").count() === 9, "Nine supporting features");
+  assert(await page.locator("video.clip-video").count() === 11, "All eleven TermHQ recordings are available");
   assert(await page.locator('link[rel="canonical"]').getAttribute("href") === "https://termhq.dev/", "Canonical URL preserved");
   assert((await page.locator('meta[name="robots"]').getAttribute("content")).startsWith("index,follow"), "Release remains indexable");
   assert(await page.evaluate(() => {
@@ -95,17 +95,27 @@ export default async function checkWebsite(page, baseURL = "http://127.0.0.1:432
   assert((await page.locator("#screenshots-title").textContent()) === "This is TermHQ.", "First recording introduces the product, not just theming");
   assert((await page.locator(".gallery-note").textContent()).includes("VS Code themes"), "Built-in themes are distinguished from marketplace ones");
   const clipsOk = (els) => els.every((v) => v.muted && v.loop && v.playsInline && v.getAttribute("preload") === "none" &&
-    v.getAttribute("aria-label") && v.poster && Math.abs(v.getBoundingClientRect().width / v.getBoundingClientRect().height - 16 / 9) < .02);
+    v.getAttribute("aria-label") && v.poster && v.width / v.height === 16 / 9 &&
+    (!v.offsetWidth || Math.abs(v.getBoundingClientRect().width / v.getBoundingClientRect().height - 16 / 9) < .02));
   assert(await page.locator("video.clip-video").evaluateAll(clipsOk), "Every clip is muted, lazy, labelled, postered, and uncropped");
   for (const width of [320, 390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `Recordings fit ${width}px`);
   }
+  assert(await page.locator("video").evaluateAll(els => els.every(v => v.controls && v.paused)), "Reduced motion leaves native controls available");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.locator("#screenshots video").scrollIntoViewIfNeeded();
   await page.waitForFunction(() => !document.querySelector("#screenshots video").paused);
   assert(await page.locator("#screenshots video").evaluate((v) => !v.controls), "An on-screen recording plays without controls");
   await page.locator(".closing-cta").scrollIntoViewIfNeeded();
   await page.waitForFunction(() => document.querySelector("#screenshots video").paused);
+  await page.locator('input[name="recording"]').first().focus();
+  for (const radio of await page.locator('input[name="recording"]').all()) {
+    if (!await radio.isChecked()) await page.keyboard.press("ArrowDown");
+    const target = await radio.getAttribute("aria-controls");
+    assert(await radio.isChecked() && await page.locator(".recordings video:visible").count() === 1 &&
+      await page.locator(`#${target} video`).isVisible(), `Keyboard selects ${target}`);
+  }
   const noScriptContext = await page.context().browser().newContext({ javaScriptEnabled: false, reducedMotion: "reduce", viewport: { width: 390, height: 844 } });
   try {
     const noScriptPage = await noScriptContext.newPage();
@@ -115,6 +125,7 @@ export default async function checkWebsite(page, baseURL = "http://127.0.0.1:432
     await noScriptContext.close();
   }
 
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.locator('input[value="mac"]').check();
   assert(await page.locator(".keys-mac").isVisible() && !await page.locator(".keys-windows").isVisible(), "macOS shortcut switch");
   assert(await page.locator(".keys-mac .keys-row").count() === 4, "Four macOS shortcuts");
@@ -142,7 +153,7 @@ export default async function checkWebsite(page, baseURL = "http://127.0.0.1:432
   assert(await opener.evaluate((el) => el === document.activeElement), "Search restores focus");
 
   await opener.click();
-  await input.fill("zzzznonexistenttermzzzz");
+  await input.fill("xylophone platypus");
   await page.waitForFunction(() => document.querySelector("[data-search-empty]").textContent === "No matches.");
   assert(await input.getAttribute("aria-expanded") === "false", "No matches resets combobox state");
   await page.keyboard.press("Escape");
@@ -159,6 +170,10 @@ export default async function checkWebsite(page, baseURL = "http://127.0.0.1:432
   await goto("/docs/configuration/");
   assert(await page.locator(".toc-rail").isVisible(), "Wide-screen outline is separate from article");
   assert(!await page.locator(".toc-inline").isVisible(), "No duplicate visible outline on desktop");
+  const section = page.locator(".toc-rail a").first();
+  await section.click();
+  await page.waitForFunction(() => document.querySelector(".toc-rail a")?.getAttribute("aria-current") === "location");
+  assert(await section.getAttribute("href") === new URL(page.url()).hash, "Outline follows the active section");
   await page.setViewportSize({ width: 390, height: 844 });
   assert(!await page.locator(".toc-inline").evaluate((el) => el.open), "Mobile outline starts collapsed");
   assert(await page.locator(".toc-inline").evaluate((el) => el.getBoundingClientRect().height < 80), "Mobile outline is compact");
@@ -166,7 +181,12 @@ export default async function checkWebsite(page, baseURL = "http://127.0.0.1:432
   await page.locator(".toc-inline summary").click();
   assert(await page.locator(".toc-inline nav").isVisible(), "Mobile outline expands");
   await page.locator(".docs-nav-mobile summary").click();
-  assert(await page.locator(".docs-nav-mobile a").count() === 19, "All documentation destinations preserved");
+  assert(await page.locator(".docs-nav-mobile a").count() === 23, "All documentation destinations preserved");
+  assert(await page.evaluate(() => {
+    const data = [...document.querySelectorAll('script[type="application/ld+json"]')].map(s => JSON.parse(s.textContent));
+    return data.some(item => item["@type"] === "TechArticle") &&
+      data.some(item => item["@type"] === "BreadcrumbList" && item.itemListElement.at(-1).item === "https://termhq.dev/docs/configuration/");
+  }), "Guide structured data includes its breadcrumb trail");
   for (const title of ["Getting started", "Workspace", "Tools", "Reference"]) {
     assert(await page.locator(".docs-nav-mobile h4").getByText(title, { exact: true }).count() === 1, `Documentation group: ${title}`);
   }

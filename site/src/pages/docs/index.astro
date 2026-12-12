@@ -39,7 +39,7 @@ const docs = (await getCollection("docs")).sort(
         {
           docs.map((doc) => (
             <a class="cell" href={`/docs/${doc.id}/`}>
-              <h3>{doc.data.title}</h3>
+              <h2>{doc.data.title}</h2>
               <p>{doc.data.description}</p>
             </a>
           ))

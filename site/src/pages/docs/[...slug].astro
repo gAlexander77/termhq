@@ -35,9 +35,11 @@ const next = i < docs.length - 1 ? docs[i + 1] : undefined;
     {/* data-pagefind-body marks what gets indexed; the nav chrome around it
         must not be, or every query matches every page. */}
     <article class="prose" data-pagefind-body>
-      <div class="docs-meta">
-        <span data-pagefind-filter="section">Documentation</span>
-      </div>
+      <nav class="docs-meta" aria-label="Breadcrumb">
+        <a href="/">TermHQ</a>
+        <span aria-hidden="true">/</span>
+        <a href="/docs/" data-pagefind-filter="section">Documentation</a>
+      </nav>
 
       <h1 data-pagefind-meta="title">{doc.data.title}</h1>
       <p>{doc.data.description}</p>

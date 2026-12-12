@@ -11,6 +11,8 @@
     "test": "node --test src/lib/gdpr.test.js"
   },
   "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@lucide/astro": "^1.91.0",
     "astro": "^7.2.1"
   },
   "devDependencies": {

@@ -1,5 +1,9 @@
-/* Landing-page motion only. The document and its controls work without it;
-   no looping decoration, pinned scrolling, or dependency on a JS animation library. */
+/* Keep content readable before enhancement and when motion is disabled. */
+.landing-hero[data-idle] .stage *,
+.landing-hero[data-idle] .stage *::after { animation-play-state: paused; }
+html[data-paused] { scroll-behavior: auto; }
+html[data-paused] main :is(.hero-copy > *, .keys, .recordings > div, [data-reveal]) { animation: none; }
+
 @keyframes landing-enter {
   from { opacity: .35; transform: translateY(14px); }
   to { opacity: 1; transform: none; }
@@ -8,11 +12,6 @@
 @keyframes landing-title {
   from { transform: translateY(14px); }
   to { transform: none; }
-}
-
-@keyframes video-settle {
-  from { opacity: 0; transform: translate3d(0, 18px, 0); }
-  to { opacity: 1; transform: none; }
 }
 
 @keyframes section-enter {
@@ -28,9 +27,13 @@
   .hero-copy h1 { animation: landing-title 800ms cubic-bezier(.16, 1, .3, 1) both; }
   .hero-copy .lede { animation-delay: 70ms; }
   .hero-copy .hero-actions { animation-delay: 140ms; }
-  .hero-copy .hero-proof { animation-delay: 210ms; }
-  .hero-caption { animation: landing-enter 800ms 240ms cubic-bezier(.2, .7, .2, 1) both; }
-  .hero-video { animation: video-settle 1100ms 120ms cubic-bezier(.16, 1, .3, 1) both; }
+  .hero-copy .platforms { animation-delay: 210ms; }
+  .agents li { transition: color .25s ease, transform .25s ease; }
+  .agents li:hover { color: white; transform: translateY(-2px); }
+  .feature-grid .cell svg { transition: transform .3s ease; }
+  .feature-grid .cell:hover svg { transform: translateY(-3px) rotate(-6deg); }
+  .clip video { transition: border-color .35s, box-shadow .35s; }
+  .clip video:hover { border-color: #ffffff55; box-shadow: 0 16px 36px #0006; }
 
   /* Only the observer opts offscreen content in. No JS means visible content. */
   [data-reveal][data-reveal-state="pending"] { opacity: 0; transform: translateY(20px); }
@@ -45,7 +48,7 @@
     animation: none;
   }
 
-  .shortcut-switcher .keys { animation: landing-enter 260ms ease-out both; }
+  .recordings > div, .shortcut-switcher .keys { animation: landing-enter 260ms ease-out both; }
 
   .hero-actions .btn,
   .closing-actions .btn {
@@ -57,19 +60,15 @@
   .closing-actions .btn:active { transform: translateY(1px); }
 
   .text-link > span,
-  .hero-actions .btn > span,
-  .hero-caption a > span,
   .app-showcase figcaption a > span { display: inline-block; transition: transform 220ms cubic-bezier(.2, .7, .2, 1); }
   .text-link:is(:hover, :focus-visible) > span { transform: translateX(4px); }
-  .hero-actions .btn:is(:hover, :focus-visible) > span,
-  .hero-caption a:is(:hover, :focus-visible) > span,
   .app-showcase figcaption a:is(:hover, :focus-visible) > span { transform: translate(2px, -2px); }
 
   .feature-grid .cell::before {
     content: "";
     position: absolute;
     height: 1px;
-    inset: -1px 0 auto;
+    inset: 0 0 auto;
     background: var(--fg);
     transform: scaleX(0);
     transform-origin: left;

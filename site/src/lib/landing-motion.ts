@@ -1,7 +1,10 @@
+import { initHeroArt } from "./hero-art";
+
 /** Progressive enhancement for the homepage; HTML is always visible by default. */
 export function initLandingMotion(): () => void {
   if (!document.querySelector(".landing-hero")) return () => {};
 
+  const stopArt = initHeroArt();
   const targets = [...document.querySelectorAll<HTMLElement>("[data-reveal]")];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let observer: IntersectionObserver | undefined;
@@ -27,7 +30,7 @@ export function initLandingMotion(): () => void {
   };
   const observe = () => {
     showAll();
-    if (reduced.matches || !("IntersectionObserver" in window)) return;
+    if (document.documentElement.hasAttribute("data-paused") || reduced.matches || !("IntersectionObserver" in window)) return;
     try {
       observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
@@ -53,13 +56,16 @@ export function initLandingMotion(): () => void {
   const onPageShow = (event: PageTransitionEvent) => { if (event.persisted) showAll(); };
 
   observe();
+  document.addEventListener("termhq:motion", observe);
   reduced.addEventListener("change", observe);
   document.addEventListener("focusin", onFocus);
   window.addEventListener("hashchange", revealHash);
   window.addEventListener("pageshow", onPageShow);
 
   return () => {
+    stopArt();
     showAll();
+    document.removeEventListener("termhq:motion", observe);
     reduced.removeEventListener("change", observe);
     document.removeEventListener("focusin", onFocus);
     window.removeEventListener("hashchange", revealHash);

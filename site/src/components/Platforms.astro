@@ -1,0 +1,14 @@
+---
+interface Props { only?: string }
+const { only } = Astro.props;
+---
+<span class="platforms">
+  {(!only || only === "Windows") &&
+    <span><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M0 0h7.5v7.5H0zM8.5 0H16v7.5H8.5zM0 8.5h7.5V16H0zM8.5 8.5H16V16H8.5z" />
+    </svg>Windows</span>}
+  {(!only || only === "macOS") &&
+    <span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M17.1.5c.2 1.5-.5 3.1-1.4 4.1-1 1.1-2.4 1.9-3.8 1.8-.2-1.4.5-3 1.4-4A6 6 0 0 1 17.1.5ZM21.5 17.5c-.5 1.3-1 2.4-2 3.8-1 1.4-1.9 2.3-3.2 2.2-1.3 0-2-1-4-1-1.8 0-2.8 1-4 1-1.2.1-2.3-1-3.3-2.4C1 15.7 1.6 9.3 5.5 7.4c2.4-1.2 4.9.3 6.5.3 1.6 0 4.6-2.2 7.4-.6.7.4 1.4 1 2 1.8-3.8 2.1-3.9 6.7.1 8.6Z" />
+    </svg>macOS</span>}
+</span>
