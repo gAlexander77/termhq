@@ -448,16 +448,6 @@ h2:hover .anchor, h3:hover .anchor, .anchor:focus { opacity: 1; }
   content: ""; display: inline-block; width: 5px; height: 5px; margin: 0 6px 2px 0;
   border-radius: 50%; background: var(--ok);
 }
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    body:has(.docs-with-toc) .nav::after {
-      content: ""; height: 2px; position: absolute; inset: auto 0 -1px;
-      background: var(--ok); transform-origin: left;
-      animation: reading-progress linear both; animation-timeline: scroll(root);
-    }
-    @keyframes reading-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  }
-}
 @media (min-width: 1400px) {
   .docs-with-toc { max-width: 1380px; grid-template-columns: 236px minmax(0, 1fr) 180px; gap: 40px; }
   .docs-with-toc .toc-inline { display: none; }
