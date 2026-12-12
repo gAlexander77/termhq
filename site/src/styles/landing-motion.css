@@ -1,8 +1,6 @@
 /* Keep content readable before enhancement and when motion is disabled. */
 .landing-hero[data-idle] .stage *,
 .landing-hero[data-idle] .stage *::after { animation-play-state: paused; }
-html[data-paused] { scroll-behavior: auto; }
-html[data-paused] main :is(.hero-copy > *, .keys, .recordings > div, [data-reveal]) { animation: none; }
 
 @keyframes landing-enter {
   from { opacity: .35; transform: translateY(14px); }

@@ -30,7 +30,7 @@ export function initLandingMotion(): () => void {
   };
   const observe = () => {
     showAll();
-    if (document.documentElement.hasAttribute("data-paused") || reduced.matches || !("IntersectionObserver" in window)) return;
+    if (reduced.matches || !("IntersectionObserver" in window)) return;
     try {
       observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
@@ -56,7 +56,15 @@ export function initLandingMotion(): () => void {
   const onPageShow = (event: PageTransitionEvent) => { if (event.persisted) showAll(); };
 
   observe();
-  document.addEventListener("termhq:motion", observe);
+  const events = new AbortController();
+  document.querySelectorAll<HTMLElement>(".feature-grid .cell").forEach(cell => {
+    cell.addEventListener("pointermove", event => {
+      if (reduced.matches || event.pointerType !== "mouse") return;
+      const rect = cell.getBoundingClientRect();
+      cell.style.setProperty("--x", event.clientX - rect.x + "px");
+      cell.style.setProperty("--y", event.clientY - rect.y + "px");
+    }, { signal: events.signal });
+  });
   reduced.addEventListener("change", observe);
   document.addEventListener("focusin", onFocus);
   window.addEventListener("hashchange", revealHash);
@@ -65,7 +73,7 @@ export function initLandingMotion(): () => void {
   return () => {
     stopArt();
     showAll();
-    document.removeEventListener("termhq:motion", observe);
+    events.abort();
     reduced.removeEventListener("change", observe);
     document.removeEventListener("focusin", onFocus);
     window.removeEventListener("hashchange", revealHash);

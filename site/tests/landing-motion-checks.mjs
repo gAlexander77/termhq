@@ -20,18 +20,18 @@ export default async function checkLandingMotion(page, baseURL = "http://127.0.0
   const transform = () => face.evaluate(el => getComputedStyle(el).transform);
   await face.evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)));
   const initial = await transform();
-  await page.mouse.move(1200, 450);
-  await page.waitForFunction(before => getComputedStyle(document.querySelector(".face")).transform !== before, initial);
   assert(await page.locator(".pane").evaluateAll(els => new Set(els.map(el => el.getBoundingClientRect().left)).size === 4),
     "All four panes have distinct projections");
-  await page.getByRole("button", { name: "Pause animations" }).click();
-  const paused = await transform();
-  await page.mouse.move(180, 200);
-  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-  assert(paused === await transform(), "Pausing stops pointer tracking");
-  assert(await page.locator(".stage").evaluate(el => el.getAnimations({subtree:true}).every(a => a.playState !== "running")), "Pause covers all layers");
-  await page.getByRole("button", { name: "Resume animations" }).click();
-  await page.waitForFunction(() => document.querySelector('[data-reveal-state="pending"]'));
+  assert(await page.locator(".art button").count() === 0, "Intro artwork has no playback button");
+  const assembly = page.locator(".assembly");
+  const float = () => assembly.evaluate(el => getComputedStyle(el).transform);
+  const before = await float();
+  for (const [x, y] of [[1200, 450], [180, 200]]) {
+    await page.mouse.move(x, y);
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    assert(await transform() === initial, "Pointer movement leaves the pane angle unchanged");
+  }
+  assert(await float() !== before, "Intro still floats automatically");
   await page.locator('#parallel-agents').scrollIntoViewIfNeeded();
   await page.waitForFunction(() => document.querySelector('#parallel-agents').dataset.revealState === 'revealed');
   await page.locator('#parallel-agents').evaluate(async (el) => {
