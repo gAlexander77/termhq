@@ -7,8 +7,9 @@ description: "Connect Claude Code, Codex and other agents to TermHQ, so they can
 An agent running in one of TermHQ's terminals can do more than type into its
 own. Through TermHQ it can list the panes in your workspace, read what another
 terminal shows, start a second agent beside itself and hand it a task, open a
-file in an editor tab, or ask you a question. Agents reach these tools in two
-ways. Every terminal TermHQ opens has a `termhq` command. TermHQ also offers
+file in an editor tab, tell the agents sidebar what it is doing, or ask you a
+question. Agents reach these tools in two ways. Every terminal TermHQ opens has
+a `termhq` command. TermHQ also offers
 the same tools over MCP, the standard way agents such as Claude Code and Codex
 call tools. Whatever an agent may do is up to you, tool by tool, in
 **Settings → MCP**, and anything that changes your work asks you first by
@@ -16,9 +17,9 @@ default.
 
 ## Connecting an agent
 
-**Settings → MCP → Connect agents** has a tile for Claude Code and one for
-Codex, each saying where that agent stands: **Not installed**, **Not added**,
-**Waiting for its first call** or **Connected**.
+**Settings → MCP → Connect agents** has a tile each for Claude Code, Codex and
+Antigravity, each saying where that agent stands: **Not installed**, **Not
+added**, **Waiting for its first call** or **Connected**.
 
 - **Add** registers TermHQ's tools with that agent, for all your projects. It
   runs the agent's own command for it, shown on the tile, so the change is the
@@ -42,10 +43,16 @@ Codex, each saying where that agent stands: **Not installed**, **Not added**,
 
 A line you already set in that entry is left as it is.
 
-**Other agents** that speak MCP have a third tile. **Show configuration** lays
-out TermHQ's server as **JSON**, for that agent's MCP settings or its
-`mcp.json` file, or as a **Command** line, for an agent that asks for one.
-**Copy** it from there. It runs the same server as Claude Code's and Codex's.
+**Antigravity.** Its tile adds TermHQ through Antigravity CLI's own
+`agy mcp add`, which keeps the entry in `~/.gemini/config/mcp_config.json`.
+That gives `agy` the tools. For the agents sidebar to show what it is doing,
+add its [status hooks](/docs/agents/#antigravity-cli-status) as well.
+
+**Other agents** that speak MCP have a tile of their own. **Show
+configuration** lays out TermHQ's server as **JSON**, for that agent's MCP
+settings or its `mcp.json` file, or as a **Command** line, for an agent that
+asks for one. **Copy** it from there. It is the same server the other tiles
+add.
 
 ## Deciding what agents may do
 
@@ -161,6 +168,7 @@ The tools appear in Settings in these groups, with the same words:
 | `focus` | Bring a pane into view. Your keyboard stays where you are typing. |
 | `rename` | Rename panes. |
 | `notify` | Show a short notice in the status bar. |
+| `report` | Report its own status (working, blocked, done, error, or idle) to the Agents sidebar. |
 | `ask` | Ask you a question, with a few answers to click. |
 | **Talking to other agents** — allowed by default | |
 | `message` | Leave messages for the agents in other panes. Nothing is typed into those panes. |
@@ -233,6 +241,41 @@ see which agent started it and when, or click it to bring pane 3 into view. The
 pane that started it gets a chip in its header with its helpers' marks and a
 count, such as **2 helpers**. Its menu lists each one, running, waiting on you
 or exited, and brings them into view.
+
+## Reporting to the agents sidebar
+
+The [agents sidebar](/docs/agents/#the-agents-sidebar-preview) knows what
+Claude Code and Codex are doing because they say so. Any agent or script in a
+TermHQ terminal can say so too, with `report`, as a tool or as the command:
+
+```sh
+termhq report working --msg "Running the tests"
+termhq report blocked --kind question --msg "Which branch should I use?"
+termhq report done
+```
+
+- **The states** are `idle`, `working`, `blocked`, `done` and `error`, and
+  `clear` takes back the last one. An error shows among the blocked agents,
+  with its message.
+- **`--kind`** says what a blocked agent is waiting on: `permission`,
+  `question`, or `auth` for a sign-in.
+- **`--msg`** is a short note for its row, cut short past 120 characters.
+- **`--app`** names the agent, so a row for an agent TermHQ knows wears its
+  mark.
+- **`--id`**, with an optional **`--title`**, reports a subagent or background
+  task beside the pane's own status. One that reports `working`, `blocked` or
+  `error` counts in the row's **+N tasks** badge and keeps the row from
+  reading idle or done; any other state takes it off.
+
+A report is about the terminal it comes from, so it works only in a terminal
+TermHQ opened. TermHQ keeps it while no window shows that workspace, and the
+sidebar shows it when one does. `report` sits in **Showing you things**,
+allowed by default.
+
+Antigravity CLI's [status hooks](/docs/agents/#antigravity-cli-status) send
+this same report, and follow its setting: with `report` set to **Off** or
+**Ask first**, they say nothing. They write nothing to **Recent activity**,
+where a line for every tool call would bury the rest.
 
 ## The `termhq` command
 

@@ -17,13 +17,15 @@ the shells inside them are not owned by the window.
 
 <figure class="clip"><video class="clip-video" src="/media/clips/18-shell-picker-and-favorites.mp4" poster="/media/clips/18-shell-picker-and-favorites.jpg" width="1280" height="720" muted loop playsinline preload="none" controls aria-label="Opening Command Prompt from the shell picker, then a favorite folder."></video><figcaption>Opening Command Prompt from the shell picker, then a favorite folder.</figcaption></figure>
 
-The **+** button in the title bar opens another pane running your default shell.
-Its caret opens a list of every shell TermHQ found on your machine: PowerShell 7,
-Windows PowerShell, Command Prompt, Git Bash and each WSL distribution on
-Windows; whatever `/etc/shells` reports on macOS. Once **Settings → SSH → SSH
-connections** is on, the same list ends with **Connect via SSH…**, which opens
-a connection to another machine as a pane — see
-[SSH connections](/docs/ssh/).
+The shell launcher in the title bar is one button with two halves. The **+**
+and your default shell's name open another pane running that shell. The arrow
+beside them opens a list of every shell TermHQ found on your machine:
+PowerShell 7, Windows PowerShell, Command Prompt, Git Bash and each WSL
+distribution on Windows; whatever `/etc/shells` reports on macOS. Your default
+shell is marked **Default**, with its shortcut beside it. Set apart below the
+shells come **Browser**, when the title bar's globe is turned off, and, once
+**Settings → SSH → SSH connections** is on, **Connect via SSH…**, which opens a
+connection to another machine as a pane — see [SSH connections](/docs/ssh/).
 
 Panes tile automatically — with two open you get two columns, with four you get a
 2×2 grid. Open as many as you like; there is no limit, and the grid grows to hold
@@ -63,6 +65,22 @@ now** or <kbd>Esc</kbd> closes without saving. While filtering,
 Once saved, the star opens your favorites, and the shortcut opens the numbered
 picker. Right-click a favorite for other shells and agent launchers.
 **Settings → General → Favorites** manages the list and its order.
+
+## Files and Git
+
+<kbd>Ctrl</kbd>+<kbd>B</kbd> (<kbd>⌘</kbd>+<kbd>B</kbd> on macOS) shows and
+hides the sidebar. Its **Files** tab is a file tree and its **Git** tab is
+[source control](/docs/source-control/). Both look at the same folder, the
+focused pane's, so they follow you from one project to the next.
+
+The path at the top of the sidebar is how you move around: click a parent
+folder to browse there, click the current folder to type a path, or copy the
+whole path with the button beside it. While you browse, **Follow**, on the
+line under the path, takes the sidebar back to the focused pane, and the pin
+at the end of that line holds Files and Git on one folder whatever you focus. Above the tree, small tools
+make a new file or folder, find files by name, fold every folder and refresh
+the tree. A folder that is slow to read shows a single thin progress line
+until it arrives.
 
 ## Make the interface comfortable
 

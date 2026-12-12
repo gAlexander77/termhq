@@ -112,15 +112,37 @@ Nothing is submitted for you. The words appear at the prompt as if typed, and
 Dictation goes directly to its destination. The large-paste and multi-line
 paste questions do not interrupt it.
 
+## The mic button shows it
+
+The mic button says what dictation is doing, wherever you started it from:
+
+- While the microphone opens, a ring turns around it. Click the button then to
+  cancel.
+- While you record, it becomes a stop button, with a live waveform and the
+  recording time beside it. A waveform that stays flat means it hears nothing;
+  hover it and it asks whether the mic is muted.
+- While the model transcribes, three lines fill in on the button, beside a
+  steady *Transcribing* label.
+- Once the terminal, text field or page has taken the words, a check shows for
+  a moment. You can start the next recording straight away. A canceled or
+  silent recording gets no check.
+- When dictation fails, a warning mark shows, with *Dictation failed* beside
+  it.
+
+What the button shows grows to its left, so the button itself stays where it
+is, under your pointer for the click that stops it. With **Settings →
+Appearance → Animate panes** off, or reduced motion in your system settings,
+the ring and the lines hold still, and the waveform still follows your voice.
+
 ## The cursor shows it
 
 While a recording is aimed at a pane, that pane's cursor becomes a block that
 shows what is happening. Recording: a bar inside the cell rises with your
 voice — gray in a quiet room, cycling through color the moment it hears you,
 tuned so a quiet microphone still swings most of the cell. Transcribing: a
-chrome block with the light traveling upward, in time with the mic button's
-three dots and the *Transcribing…* label in the title bar. The block follows
-the cursor as the shell moves it and disappears the moment the words land.
+chrome block with the light traveling upward, while the mic button shows its
+own transcribing state. The block follows the cursor as the shell moves it and
+disappears the moment the words land.
 
 Reduced-motion settings still the animations and keep the block.
 
@@ -139,7 +161,8 @@ tooltip says what to do:
 | Dictation: Nothing was heard | Speak a little longer, or check the level with **Settings → Voice → Test microphone**. |
 | Dictation: Transcription failed | The tooltip carries Whisper's own error. |
 
-Beside the mic button, *Dictation failed* shows for a moment at the same time.
+At the same time, the mic button shows its warning mark for a moment, with
+*Dictation failed* beside it.
 The status bar message drains a bar along its bottom edge and disappears after 8
 seconds; hover it to hold it.
 

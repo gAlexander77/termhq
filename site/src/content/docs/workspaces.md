@@ -38,6 +38,12 @@ stashed panes; temporary recovery controls do not split the two.
 (<kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd> on macOS). Pressing it again
 closes it. You can also choose **Workspaces** from the command palette.
 
+On Windows and Linux, plain <kbd>Ctrl</kbd>+<kbd>W</kbd> opens it too, from a
+terminal or the welcome panel, as long as **Workspaces** keeps its default
+shortcut. Give **Workspaces** another shortcut, or none, in **Settings →
+Shortcuts** and <kbd>Ctrl</kbd>+<kbd>W</kbd> goes back to the shell; see
+[Keyboard shortcuts](/docs/keyboard-shortcuts/#five-defaults-that-take-a-key-from-your-shell).
+
 The picker opens over your work, which dims and blurs behind it — **Backdrop
 blur** and **Backdrop darkness** in
 [Settings → Appearance](/docs/configuration/#appearance) set how much. The
@@ -54,7 +60,8 @@ with that name. **New workspace**, beside the field, starts an unnamed one.
 
 Each row shows the workspace's name, a badge when it is **open** in a window
 (**this window** for the one you are in) or **running** in the background, and a
-line such as *3 panes · 5m ago*; hover that for when the workspace was created.
+line such as *3 panes · 5m ago*, or *Empty · 5m ago* for one with no panes;
+hover that for when the workspace was created.
 The name is the title you gave it, or else the folders its panes are in, or
 else its slot, such as *Workspace 4*. A titled workspace also lists its folders
 on that line: two at most, then a count that names the rest when you hover it.
@@ -88,11 +95,26 @@ it and a **×** to delete it; a row the keys highlighted does not, since
 leaves the keyboard in the search. Where a button cannot act on that workspace,
 it stays in place and says why when you hover it.
 
-With [remote workspaces](/docs/remote-workspaces/), each paired computer's
-workspaces follow yours under a header with its name, and the same keys and
-buttons open, rename, delete and close them there. A strip under the search
-then chooses whose workspaces show: **All**, this computer's, or one paired
-computer's.
+A heading over the list names whose workspaces it shows. With no computer
+paired it reads **Local workspaces**, with their count and a gear that opens
+**Settings → Remote**.
+
+With [remote workspaces](/docs/remote-workspaces/), a **Computers** column runs
+down the picker's side: **This PC** (**This Mac** on macOS), each paired
+computer with whether it is **Online**, **Connecting** or **Disconnected** and
+how many workspaces it has, and **All workspaces** at the foot, with the gear
+beside **Computers**. The picker opens on this computer's workspaces.
+<kbd>←</kbd> and <kbd>→</kbd> move to the next computer, and the same keys and
+buttons open, rename, delete and close workspaces there. Computers with the most
+workspaces open or running come first, recent use breaking ties, and
+disconnected ones come last.
+
+Typing searches every computer at once. While you type, <kbd>Alt</kbd>+<kbd>←</kbd>
+and <kbd>Alt</kbd>+<kbd>→</kbd> narrow the search to one computer, and the plain
+arrows still move through your text. **New workspace** makes one on the
+computer you are looking at, or on this one from **All workspaces**. Moving
+between computers slides the list across rather than fading it, so it stays
+readable while a computer's workspaces arrive.
 
 ## Naming a workspace
 
@@ -132,6 +154,18 @@ open it again; with either off, TermHQ asks first, since they would end. Files
 with unsaved changes are asked about too: **Save & switch**, **Switch without
 saving** or **Cancel**.
 
+Before the window lets go, it saves its layout and checks that the workspace
+you picked can still open here. A switch waits while a terminal is starting, a
+pane is on its way to another workspace, or a settings change is still being
+written: the status bar says which, and **Retry save** tries a failed settings
+write again. If the check fails, the window keeps the workspace it has and the
+status bar asks you to try again.
+
+Back in a workspace, each terminal shows its recent output first and then
+whatever it prints next. Editors come back the way you left them in this
+window, with the cursor, selection and scroll, and their files are read from
+disk again in case something changed them meanwhile.
+
 Whichever you choose, right-click a workspace in the picker to open it the
 other way that once — **Open in this window** or **Open in a new window** —
 or highlight it and press <kbd>Ctrl</kbd>+<kbd>Enter</kbd>
@@ -143,6 +177,8 @@ window, which belongs to the other computer.
 
 If TermHQ cannot open or bring forward a workspace, the picker stays open and
 shows the reason, so a failed action does not disappear without explanation.
+A window that cannot read the workspace it is opening says **Couldn't open this
+workspace**, with the reason, and offers **Retry** and **Close window**.
 
 The command palette lists your other workspaces too — **Switch to** one that is
 open in a window, **Open** one that is not — so you can go straight there
@@ -191,6 +227,24 @@ difference before trying again.
 **What carries over:** terminals restore the most recent 256 KiB of output,
 so older scrollback does not transfer. Editors keep their text, but their undo
 history and scroll/cursor positions start fresh in the receiving window.
+
+### Swapping terminals between windows
+
+A running terminal can also trade places with one in another window. In
+**Move to workspace…**, highlight a workspace that is open in a window on this
+computer and press <kbd>Shift</kbd>+<kbd>Enter</kbd>, or click **Swap…** in the
+footer. The picker becomes **Swap with** that workspace and lists the running
+terminals on its grid, each by name, row, column and folder. Choose one with the
+arrow keys and press <kbd>Enter</kbd>, or click it. The two terminals change
+windows, both still running, and each takes the other's place and size in its
+new grid. The other window comes forward, and this one selects the terminal
+that arrived. <kbd>Esc</kbd> or **Back** returns to the workspace list.
+
+**Swap…** appears only when the pane you are moving is a running terminal and
+the highlighted workspace is open here with a running terminal of its own.
+Editors move one way, and browser panes swap places only within their own
+window. If either terminal ends or the other window cannot take part, both stay
+where they were and the picker says why.
 
 ## Closing a workspace window
 

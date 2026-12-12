@@ -288,11 +288,14 @@ itself at the **repository** rather than at the file's own folder, expands the
 tree down to that file, and keeps its row highlighted — the shape VS Code's
 explorer uses. A file outside any
 repository falls back to the folder view, and terminals are never affected
-either way.
+either way. The Git tab shares the Files panel's folder, so it shows the same
+repository.
 
 Wandering the tree yourself is respected: nothing yanks the view back until the
-file you are editing actually changes. **Settings → Editor → Files panel shows
-the repo while editing** turns it off.
+file you are editing actually changes. Browse to another folder from the path
+at the top of the sidebar, and **Follow**, on the line under the path, brings
+the view back to the file's repository. **Settings → Editor → Files panel
+shows the repo while editing** turns it off.
 
 Inside a repository, the tree also shows where things stand with Git: a changed
 file's name is tinted and carries its status letter, a folder holding changes
@@ -311,7 +314,8 @@ on disk rather than the size from the last listing.
 
 - No creating, renaming or deleting files from the editor — the Files panel's
   right-click menu is where that lives.
-- Cursor position survives tab switches and stashing, but not an app restart.
+- Cursor position survives tab switches, stashing, and switching a window to
+  another workspace and back, but not an app restart.
 - UTF-8 only.
 - A read-only file refuses to save and says why, rather than offering to change
   the file's permissions for you.

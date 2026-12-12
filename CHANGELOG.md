@@ -10,6 +10,93 @@ versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Nothing yet.
 
+## 0.3.9 — 2026-12-12
+
+### Added
+
+- **See how much your agents have used (preview).** **Settings → Agents →
+  Agent usage tracking (preview)** adds a usage popup to the agents sidebar.
+  It reads token totals from the logs Claude Code, Codex, Gemini CLI and Grok
+  Build keep on your computer, with no network calls and no credentials, and
+  shows each agent's tokens today and a 14-day history, in a **Compact** or
+  **Detailed** layout. A second switch, **Plan limits in the usage popup**,
+  adds each plan's limits and when they reset: when the popup opens, and when
+  you refresh it, TermHQ runs each agent's own usage command (Claude Code,
+  Antigravity CLI, Codex, Grok) and reads the quota GitHub Copilot's CLI
+  saved. Each program signs in as it always does and contacts its own
+  service; TermHQ reads no token. **Show plan limits as** picks **Used** or
+  **Left**. An agent appears once it has usage to show. See
+  [Agents](/docs/agents/).
+- **Antigravity CLI reports what it is doing.** **Settings → Agents →
+  Antigravity CLI status hooks → Add** connects `agy` to the agents sidebar,
+  which then shows it working, blocked, done or failed as it happens.
+  **Remove** takes the hook out again and leaves your other hooks alone.
+  Antigravity CLI is also a client in **Settings → MCP**, and an agent can
+  report its own state with the new `report` tool. See
+  [Agent tools](/docs/agent-tools/).
+- **The agents sidebar can show every workspace.** **Current** and **All
+  workspaces** at its top switch between this window's agents and those in
+  every local workspace. A row counts an agent's running subagents and
+  background tasks.
+- **Swap a terminal with another window's.** In **Move to workspace**,
+  **Swap…** (<kbd>Shift</kbd>+<kbd>Enter</kbd>) on a workspace that is open in
+  another window trades this terminal for one of its terminals. Both keep
+  running, and each window keeps its layout. See
+  [Workspaces](/docs/workspaces/).
+
+### Changed
+
+- **Arrange any two panes.** **Arrange panes** numbers every cell of the grid,
+  empty ones too: type or click a number to trade places with the pane there,
+  side by side, diagonal or a different size, or to move into the empty cell.
+  An arrow into empty space grows the pane a cell at a time, and pressing on
+  walks it there. <kbd>Esc</kbd> and <kbd>Enter</kbd> both save,
+  <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes a step and <kbd>Ctrl</kbd>+<kbd>A</kbd>
+  puts the layout back as it was. **Settings → Appearance → Show position
+  numbers while arranging** hides the numbers. See
+  [Panes and layout](/docs/panes-and-layout/).
+- **Growing a pane with the mouse needs no key.** Drag a pane's header a short
+  way into an empty cell beside it to grow over it, or on past the middle to
+  move there. Pull a pane's edge into empty cells to stretch it a cell at a
+  time. A pane drops into any free cell, and dragging near the edge scrolls a
+  crowded grid. One tinted preview shows where it will land.
+- **The workspace picker spans your computers.** Paired computers sit beside
+  your workspaces with their connection status. <kbd>←</kbd> and
+  <kbd>→</kbd> change computers, typing searches all of them, and
+  <kbd>Ctrl</kbd>+<kbd>N</kbd> creates a workspace on the selected one. On
+  Windows and Linux, with the default shortcuts, <kbd>Ctrl</kbd>+<kbd>W</kbd>
+  in a terminal or on the start screen now opens the picker too, so it no
+  longer reaches the program in the terminal. Giving **Workspaces** a shortcut
+  of your own in **Settings → Shortcuts** turns that off.
+- **Worktrees, redesigned.** The Worktrees window opens on the checkout you
+  are in, with its status, changed files and recent commits beside the list.
+  Type to search every repository, folded ones included, and create a
+  worktree in place. See [Worktrees](/docs/worktrees/).
+- **Files and Git share one folder.** Both tabs show the same folder path,
+  follow the focused pane, and keep a folder with the pin. Click a parent
+  folder to browse, edit the path, or choose **Follow** to go back to the
+  focused pane. Git's commands and badge act on the same folder.
+- **A slimmer shell launcher.** The title bar's plus and shell name are one
+  button with the menu arrow. The menu marks your default shell, shows its
+  shortcut and sets Browser and SSH apart from the shells.
+- **Dictation shows what it is doing.** While it listens the microphone shows
+  a live waveform, the recording time and a stop button; then a sign while it
+  transcribes, a check when the text lands, and a warning if it fails. The
+  button no longer moves on hover or press.
+- **Smoother sidebars.** Both sidebars move with the pane grid, even when one
+  is reversed mid-slide, and their lists no longer flash while they refresh.
+  Dragging a pane respects the motion setting.
+
+### Fixed
+
+- **Switching workspaces is safer.** A switch saves the layout and checks the
+  workspace it is going to before leaving it, and a read that fails offers a
+  retry instead of starting a second set of terminals. Terminals show their
+  earlier output again after a switch, and agents no longer flash idle and
+  done when you switch back. A browser pane that will not close no longer
+  stops a workspace from opening, and a switch asked for from the command line
+  works while the window is minimized.
+
 ## 0.3.8 — 2026-12-10
 
 ### Added

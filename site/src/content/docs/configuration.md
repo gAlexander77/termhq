@@ -308,6 +308,11 @@ in, and it is not synced to windows already open.
   fading a moment after the last step. Off, a maximized pane holds still: the
   focus shortcuts do nothing until you restore the grid. See
   [Keyboard shortcuts](/docs/keyboard-shortcuts/#layout).
+- **Show position numbers while arranging** — default on. While you arrange
+  panes (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd>), every cell of the grid
+  carries a number you can type to go straight there. Off hides the numbers for
+  a cleaner grid; the arrows, clicking a cell and <kbd>Tab</kbd> keep working.
+  See [Arranging from the keyboard](/docs/panes-and-layout/#arranging-from-the-keyboard).
 - **Git diff view** — side by side or stacked; the same setting as **Diff
   layout** under **Git**.
 - **Default font size** — 11 to 18 px, the base text size for every terminal.
@@ -568,19 +573,43 @@ after a restart, agent launchers and Open in IDE:
 - **Show active agent icons** — default on. Recognized running local agents
   show their product mark in terminal headers, Stash, Waiting and Undo Close,
   including agents started by typing their command. The mark clears after
-  exit. Off removes the marks and stops checking this window's terminals.
+  exit. Off removes the marks; the agents sidebar and **Reopen agents** can
+  still look for agents in this window's terminals.
   See [Recognizing a running agent](/docs/agents/#recognizing-a-running-agent)
   for supported destinations and limits.
 - **Agents sidebar (preview)** — default off. Turns on
   [the agents sidebar](/docs/agents/#the-agents-sidebar-preview): its button
   in the title bar, the status dots in pane headers and its two commands, and
-  shows three more settings under it. **Show the agents sidebar** opens or closes it, as the
+  shows four more rows in the card. **Show the agents sidebar** opens or closes it, as the
   title bar's button does. Like the Files and Git sidebar it is part of a
   window's arrangement, so it is saved as the default for new windows and
   leaves other open windows alone. **Agents sidebar extra width** widens it;
   you can also drag its inner edge, and double-click the edge to reset it.
   **Turn the agents icon while agents work** (default on) turns the title
   bar's agents button while any agent is working; off, it stays still.
+  **Antigravity CLI status hooks** has **Add**, which writes a TermHQ entry
+  into Antigravity CLI's `~/.gemini/config/hooks.json`, beside any hooks of
+  your own, so `agy` reports working, blocked, done and error to the sidebar;
+  **Remove** takes it out again. It is not offered in a
+  [server workspace](/docs/remote-workspaces/).
+- **Agent usage tracking (preview)** — default off, in the same card. Reads
+  token counts from Claude Code, Codex, Gemini CLI and Grok Build logs on this
+  computer, and Codex's rate limits, with no network calls and no credentials,
+  for the **Usage** popup in the agents sidebar. **Turn on usage tracking** in
+  the popup turns this on too. While it is on, two more rows appear:
+  - **Plan limits in the usage popup** — default off. When the popup opens,
+    TermHQ runs each agent's own usage command (Claude Code, Antigravity, Codex
+    and Grok) and reads the quota GitHub Copilot's CLI saved. Each program
+    signs in as it always does and contacts its own service; TermHQ reads no
+    token and stores no reading. **Turn on plan limits** in the popup does the
+    same.
+  - **Show plan limits as** — **Used** (the default) or **Left**: which side of
+    each limit the popup's meters show. The popup's **Used** / **Left** switch
+    is the same setting.
+
+  The popup's **Compact** / **Detailed** switch is saved too, as
+  `usageCompact` in `config.json`; it has no row here, and **Detailed** is the
+  default.
 - **Reopen agents** — in the **After a restart** card: what the next launch
   does with the agents a restart of the computer or an update ended. **Ask**
   (the default) lists them first, **Always** starts each again in the terminal
@@ -668,7 +697,7 @@ terminal and its MCP server. See
   and when the last request came. Off, it reads *Agents can't use TermHQ.
   Every request is refused.*, and the tools below can't be changed until it is
   back on.
-- **Connect agents** — a tile each for Claude Code and Codex, with its mark
+- **Connect agents** — a tile each for Claude Code, Codex and Antigravity, with its mark
   and its state: **Not installed**, **Not added**, **Waiting for its first
   call** once TermHQ is added, and **Connected** only once that agent has
   actually called TermHQ.
@@ -810,21 +839,29 @@ and create worktrees. These settings tune its defaults:
 - **Terminal openers run in** — which shell those terminal openers get. Until you
   pick one they stay hidden entirely, because vim in PowerShell helps nobody.
 
-Whether the sidebar shows, and its side and width, are under **General**. The
-sidebar header identifies the pane or folder it is following, and its right
-edge holds a small toolbar. On both tabs, **Pin** stops the sidebar following
-the focused pane — Files stays on its folder, Source Control on that folder's
-repository, and the header reads **Pinned** until you unpin. On the Files tab it
-adds **New file** and **New folder** (a name row appears in the tree; Enter
-creates, Escape cancels, and a new file opens straight into the editor),
-**Find files by name** (the same search <kbd>Ctrl</kbd>+<kbd>F</kbd> runs after
-you click in the panel), **Collapse all**, **Refresh** (the icon turns once and
-the button stays disabled until the re-read has finished), and, when the folder
-is an Obsidian vault on a machine that has Obsidian, a button carrying
-Obsidian's mark that opens the vault. With no terminal to follow, the panel says
-**No folder open** and offers **Open folder…**. The path bar above the tree stays
-on one line: a deep path folds its middle folders into a `…` button whose menu
-lists them, and each still opens on click or offers a terminal on right-click.
+Whether the sidebar shows, and its side and width, are under **General**.
+Files and Git share one header under their tabs. Its first line is the folder:
+a folder button to choose another, the path, and a button that copies it. The
+path stays on one line. Click a parent folder to browse there, or the current
+one to type a path, which <kbd>Enter</kbd> checks and opens and <kbd>Esc</kbd>
+puts back; a right-click on any folder in it offers that folder's actions. A
+deep path folds its middle folders into a `…` button whose menu lists them.
+
+The line under the path says what the sidebar is following: the focused pane,
+or **Browsing folders** once you have gone elsewhere, with **Follow** to return
+to the focused pane's folder. The thumbtack at its end pins both tabs: Files
+stays on its folder and Git on that folder's repository, and the line reads
+**Pinned** until you click it again.
+
+On the Files tab, one toolbar sits above the tree: a button carrying
+Obsidian's mark that opens the vault, first and only when the folder is an
+Obsidian vault on a machine that has Obsidian; **New file** and **New folder**
+(a name row appears in the tree; Enter creates, Escape cancels, and a new file
+opens straight into the editor); **Find files by name** (the same search
+<kbd>Ctrl</kbd>+<kbd>F</kbd> runs after you click in the panel); **Collapse
+all**; and **Refresh** (the icon turns once and the button stays disabled until
+the re-read has finished). With no terminal to follow, the panel says **No
+folder open** and offers **Open folder…**.
 
 ### Shortcuts
 

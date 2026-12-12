@@ -11,8 +11,9 @@ parallel, without switching the files underneath either task.
 TermHQ gives you two views of them:
 
 - The **Worktrees** section of the sidebar's **Git** panel manages worktrees for
-  the repository belonging to the pane you are focused on. A browser or
-  [SSH pane](/docs/ssh/) has no local folder, so the panel does not follow one.
+  the repository in the sidebar's folder, which follows the pane you are
+  focused on. A browser or [SSH pane](/docs/ssh/) has no local folder, so the
+  panel does not follow one.
 - The **Worktrees** item in the status bar shows checkouts across every folder
   you chose to track, no matter which pane is focused.
 
@@ -20,15 +21,15 @@ TermHQ gives you two views of them:
 
 While no folder is tracked yet, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>
 (<kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> on macOS), or **Worktrees** in the
-command palette, opens **Find your worktrees**. It lists your favorite folders
-that hold checkouts, each with how many it holds, and **Add a folder…** picks
-any other folder with the system dialog. Select the folders you want and choose
-**Track** — the button counts them, as in **Track 2 folders**. TermHQ saves them
-as your worktree roots, scans them, and **Find your worktrees** grows into the
-full list. **Not now** or <kbd>Esc</kbd> closes it without saving anything. With
-nothing to suggest, it offers one large **Choose a folder** button instead. A
-long folder path keeps its start and its own name; hover or focus it to see it
-whole.
+command palette, opens a card that asks **Where do you keep your
+repositories?** It lists your favorite folders that hold checkouts, each with
+how many it holds, and **Add a folder…** picks any other folder with the system
+dialog. Select the folders you want and choose **Track** — the button counts
+them, as in **Track 2 folders**. TermHQ saves them as your worktree roots, scans
+them, and the card grows into the full list. **Not now** or <kbd>Esc</kbd>
+closes it without saving anything. With nothing to suggest, it offers one large
+**Choose a folder** button instead. A long folder path keeps its start and its
+own name; hover or focus it to see it whole.
 
 The card works from the keyboard alone, and its footer shows how:
 
@@ -62,19 +63,31 @@ root/project/worktree
 
 It does not crawl the rest of your machine. If one checkout belongs to a
 repository whose primary folder sits outside your chosen roots, TermHQ includes
-that folder in the repository's card and labels it **outside roots** rather than
+that folder in the repository's card and labels it **Outside roots** rather than
 searching beyond the roots.
 
 ## Reading the Worktrees view
 
-Click the status-bar item to open the full list. Its header sums it up — "12
-checkouts · 5 repositories" — and once there is more than one checkout, a filter
-box narrows the list to the repositories, branches or folders matching what you
-type.
+Click the status-bar item to open the full list. Its header sums it up — "5
+repositories · 12 checkouts" — beside a search field, **New worktree**,
+**Refresh**, the gear and the close button.
 
-Each repository is a card: its primary checkout on top with a home mark, and its
-linked worktrees beneath it on connector lines. Every card is open by default.
-Fold one by clicking its header, with <kbd>Enter</kbd> on the header, or with
+The view opens on the checkout you are working in. When the focused pane's
+folder is inside one of your checkouts, that checkout is selected, tagged
+**Here**, and its details are already open beside the list; when checkouts sit
+inside one another, the deepest one wins. Otherwise the first checkout is
+selected.
+
+To find a checkout, just type a repository, branch or folder name, or press
+<kbd>Ctrl</kbd>+<kbd>F</kbd> (<kbd>⌘</kbd>+<kbd>F</kbd> on macOS) to go to
+the **Find checkouts** field. The list narrows as you type, and a folded card
+opens while it holds a match. <kbd>↓</kbd> moves from the field into the
+results. <kbd>Esc</kbd> clears the search, and your folded cards fold again.
+When nothing matches, **Clear filter** brings the whole list back.
+
+Each repository is a card: its primary checkout on top with a home mark, and
+its linked worktrees beneath it. Every card is open by default. Fold one by
+clicking its header, with <kbd>Enter</kbd> on the header, or with
 <kbd>←</kbd>; <kbd>→</kbd> opens it again. The folded state is remembered until
 that TermHQ window closes.
 
@@ -83,11 +96,11 @@ Each row shows:
 - a mark for what it is: a home for the primary checkout, and for a linked
   worktree a branch, a lock when it is locked, or a commit when its HEAD is
   detached
-- the branch, or a detached-head label
-- a dot after the branch when the checkout has uncommitted changes
-- the folder path
-- tags at the end for what else is true: **detached**, **locked**,
-  **folder missing**, or **outside roots**
+- the branch, or a detached-head label, with the folder path beneath it
+- its status: **Changed** when the checkout has uncommitted changes, **Clean**
+  when it has none, or **Missing** when its folder is gone
+- tags for what else is true: **Here**, **Primary**, **Detached**, **Locked**,
+  or **Outside roots**
 
 Long names stay inside the window, and the list never scrolls sideways. A
 branch that does not fit ends in an ellipsis. A path gives way from its start,
@@ -96,23 +109,34 @@ selected row scrolls a cut branch or path to its end and back so you can read it
 (with reduced motion it stays cut). Hover a row to see the whole branch and
 path.
 
-After the view opens, TermHQ checks the worktrees one at a time. Each dot
-appears as its checkout is checked, so a long list can become useful
+After the view opens, TermHQ checks the worktrees one at a time. A row reads
+**Checking…** until its turn comes, so a long list can become useful
 immediately instead of making you wait for every folder.
 
 A plain clone is the **primary checkout**, at the top of its card, and folders
 created with `git worktree` are **linked worktrees**. “Primary” describes its
 role in Git; it does not assume the branch is named `main`.
 
-Click a checkout, or press <kbd>→</kbd> on it, to open its details beside the
-list: the full folder path (a long one wraps between folders, never inside a
-name), the branch it tracks and how far apart they are
-(such as "2 to push, 1 to pull"), its status — an operation in progress first,
-then conflicts, changed and staged files — the commit at HEAD with its author
-and age, and the last three commits. Every action is there as a button too,
-starting with **Open terminal here**. <kbd>↑</kbd> and <kbd>↓</kbd> walk the
-list and the details follow it. The arrow at the pane's top right,
-<kbd>←</kbd> or <kbd>Esc</kbd> puts the details away.
+The details beside the list follow the selection. For a checkout they show:
+
+- the full folder path (a long one wraps between folders, never inside a name)
+- **Status** — an operation in progress first, then conflicts, changed and
+  staged files. Open it to see the files themselves, up to eight in each group.
+- **Upstream** — the branch it tracks and how far apart they are (such as "2 to
+  push, 1 to pull")
+- **Stashes**, when the repository has any
+- **Recent commits** — the last three, the first marked HEAD, each with its
+  author and age
+
+Every action is there as a button too, starting with **Open terminal here**.
+Select a repository's header instead and the details sum up the repository:
+its primary checkout's branch and folder, how many linked worktrees it has, and
+**New worktree…**.
+
+<kbd>↑</kbd> and <kbd>↓</kbd> walk the list and the details follow it.
+<kbd>←</kbd>, or the arrow at the details' top right, hides them, and
+<kbd>→</kbd> or a click on a checkout brings them back. With the details
+hidden, <kbd>←</kbd> folds the current repository and <kbd>→</kbd> opens it.
 
 ## Open the right terminal or agent
 
@@ -130,10 +154,6 @@ Open the row menu with **⋯**, right-click, or <kbd>Shift</kbd>+<kbd>F10</kbd> 
 - copy its path
 - remove a linked worktree
 
-When the row's **⋯** button has keyboard focus, <kbd>Enter</kbd> opens that menu;
-it does not fold the repository's card or open a terminal. With a checkout row
-selected instead, <kbd>Enter</kbd> keeps its open-or-focus-terminal action.
-
 To start an agent there, open the row menu and **right-click an “Open in
 &lt;shell&gt;” row**, or click the chevron at its edge. Pick one of the installed
 agents from the flyout. TermHQ opens that shell in the checkout and starts the
@@ -148,16 +168,19 @@ past it. The primary checkout is never offered for removal here. A locked
 worktree's **Remove worktree…** is off, because Git keeps a locked worktree
 until it is unlocked (`git worktree unlock` in a terminal).
 
-A worktree whose folder is already gone is tagged **folder missing**. Instead of
-removal, its menu and its details offer **Prune missing worktrees**, which drops
-Git's entry for it — and for any other worktree of that repository whose folder
-is gone. Nothing on disk changes.
+A worktree whose folder is already gone reads **Missing**, with its path struck
+through. Instead of removal, its menu and its details offer **Prune missing
+worktrees**, which drops Git's entry for it — and for any other worktree of
+that repository whose folder is gone. Nothing on disk changes.
 
 ## Create a worktree
 
-Right-click a card's header, or select it and press
-<kbd>Shift</kbd>+<kbd>F10</kbd>, and choose **New worktree…**. A form opens under
-the header:
+Choose **New worktree** in the view's header, or press
+<kbd>Ctrl</kbd>+<kbd>N</kbd> (<kbd>⌘</kbd>+<kbd>N</kbd> on macOS), to make one
+in the repository you have selected — a checkout or the card's header, found
+by searching if you like. A card header's menu (right-click it, or select it
+and press <kbd>Shift</kbd>+<kbd>F10</kbd>) and its details offer **New
+worktree…** too. The form takes the place of the details:
 
 - **Branch** — the new branch's name. A name that is already one of your local
   branches checks that branch out as it is.
@@ -165,15 +188,17 @@ the header:
   worktrees, named after the repository and the branch, such as
   `myapp-feature-login`. Edit it and it stays as you typed it; clear it and it
   follows the branch again.
-- **From** — the branch to start from, at first the one the primary checkout is
-  on. Its list searches your local and remote branches.
+- **Start from** — the branch to start from, at first the one the primary
+  checkout is on. Its list searches your local and remote branches.
 
 The line under the form says what **Create worktree** will do, or why it cannot
 yet: a name Git would refuse, a branch already checked out in another worktree,
-or a folder a checkout already holds. If Git itself refuses, its reason takes
-that line. <kbd>Enter</kbd> creates the worktree and <kbd>Esc</kbd> cancels. The
-new worktree appears selected in its card, and the note that confirms it offers
-**Open terminal**.
+or a folder a checkout already holds. The suggested folder and these checks
+take in every checkout of the repository, including any a search is hiding. If
+Git itself refuses, its reason takes that line. <kbd>Tab</kbd> moves between
+fields, <kbd>Enter</kbd> creates the worktree and <kbd>Esc</kbd> cancels. The
+search clears, the new worktree appears selected in its card, and the note
+that confirms it offers **Open terminal**.
 
 ## Refresh and change the roots
 
@@ -181,8 +206,10 @@ The view refreshes when it opens, when your roots change, when TermHQ creates,
 removes or prunes a worktree, and when you return to the app, at most once every
 two minutes. Use **Refresh**, or press <kbd>Ctrl</kbd>+<kbd>R</kbd>
 (<kbd>⌘</kbd>+<kbd>R</kbd> on macOS) anywhere in the view, when you want an
-immediate scan. While a refresh runs, the status bar keeps the last count in
-place and turns its Worktrees mark into a spinning refresh symbol.
+immediate scan, as often as you like. While a refresh runs, the status bar
+keeps the last count in place and turns its Worktrees mark into a spinning
+refresh symbol, and the view keeps the selected checkout and its details in
+place, following it if the rows around it move.
 
 The gear in the Worktrees header opens **Settings → Git → Worktree roots**
 directly. Removing a root there asks **Remove?** first, and only stops tracking

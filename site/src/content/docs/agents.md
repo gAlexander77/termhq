@@ -17,7 +17,10 @@ terminal for Undo does not freeze its icon: it follows the agent that is
 actually running and clears after that agent exits.
 
 **Settings → Agents → Show active agent icons** is on by default. Turn it off
-to remove these marks and stop the window's agent checks. Detection uses local
+to remove these marks. The window's agent checks stop with them, unless the
+[agents sidebar](#the-agents-sidebar-preview) or
+[reopening agents after a restart](#agents-after-a-restart) still uses them.
+Detection uses local
 process ownership, rather than terminal titles or text printed by a command.
 It checks about once a second and does not send agent commands or prompts.
 GitHub Copilot's native WinGet and Homebrew packages are recognized alongside
@@ -267,18 +270,27 @@ its two commands in the palette say where to turn it on.
 
 Once it is on, a button in the title bar shows and hides a second sidebar, on
 the side the Files and Git sidebar is not. **Settings → General → Sidebar
-side** swaps the two. The button also counts the agents that are blocked or
-done, so it tells you someone needs you while the sidebar is closed.
+side** swaps the two. The button also counts the agents in this workspace that
+are blocked or done, so it tells you someone needs you while the sidebar is
+closed.
 
-The sidebar lists every agent running in this workspace, stashed panes
-included, grouped by what each one is doing:
+Under the sidebar's title, **Current** and **All workspaces** choose what it
+lists. **Current**, the default, is every agent running in this workspace,
+stashed panes included. **All workspaces** adds the agents in your other
+workspaces on this computer, whether a window shows them or not: each
+workspace's agents sit under its name, this one's first, and clicking a name
+folds its list. A [server workspace](/docs/remote-workspaces/)'s window lists
+its own agents only. Within each list, agents are grouped by what each one is
+doing:
 
 - **Blocked**: waiting for you, on a permission, a question or a sign-in.
 - **Done**: it finished a turn while you were looking at another pane.
 - **Working**
 - **Idle**
 
-Under the title, a bar shows how many agents are in each state.
+The number beside the title counts the agents listed; hover over it for how
+many are in each state. The **+** beside it lists your installed agents, to
+start one in a new terminal.
 
 Each row shows the pane's name, the agent's mark, its folder and a time that
 counts up: how long the agent has worked or waited, or how long ago it
@@ -288,15 +300,20 @@ ring with a check when it is done. A working agent's row also shows the last
 thing it did, one line read from its pane (Claude Code and Codex mark their
 work in a way TermHQ can read). A finished agent's row says how long its turn
 took. Click a row to go to the pane, off the stash shelf if it was there.
-Looking at a done agent's pane settles it to idle. Each agent pane's header
-carries a dot for its state as well.
+A row in another workspace takes you to that workspace: its window comes to
+the front if it has one, and otherwise this window
+[switches to it](/docs/workspaces/), on that agent's pane. Looking at a done
+agent's pane settles it to idle. Each agent pane's header carries a dot for
+its state as well.
 
 A blocked agent is a card with its whole question. When Claude Code asks for
 permission to run something, the card has **Allow once** and **Deny**. They
 answer the prompt in the agent's pane, with the number the prompt itself shows
 for yes or no, read from the screen when you click. Every other question, and
 any prompt TermHQ can't read, has **Answer in the pane**, which takes you to
-it. Claude Code's question about trusting a folder is one of those.
+it. Claude Code's question about trusting a folder is one of those. The
+buttons answer only this workspace's agents; for one blocked in another
+workspace, click its row and answer it there.
 
 When an agent's state changes, its row glides to its new group and shows the
 change once: a flash of the warning color when it gets blocked, a check and a
@@ -314,17 +331,119 @@ in a new terminal.
 Claude Code, Codex and GitHub Copilot CLI tell the terminal what they are
 doing, so their state is their own word, in either terminal engine. When
 Claude Code runs subagents or background tasks, its row shows the agent's own
-state, and counts it as working while any of them is. For an
+state, and counts it as working while any of them is. A badge beside its
+name, such as **+2 tasks**, says how many are running; hover over it for the
+ones that gave a title. For an
 agent that doesn't say, TermHQ reads its output instead. That tells working
 from finished, but it can't tell when one is waiting for an answer, so such
-an agent is never shown as blocked. An agent is listed when **Show active
-agent icons** finds it, or when it reports its state itself.
+an agent is never shown as blocked. An agent is listed when TermHQ finds it
+running, with the same check as [the agent icons](#recognizing-a-running-agent),
+which the sidebar keeps running even with **Show active agent icons** off, or
+when it reports its state itself. Any program can report its state, with
+`termhq report`: see
+[Letting agents use TermHQ](/docs/agent-tools/#reporting-to-the-agents-sidebar).
+
+<span id="antigravity-cli-status"></span>
+
+Antigravity CLI (`agy`) says what it is doing through its hooks instead.
+**Settings → Agents → Antigravity CLI status hooks**, there while the sidebar
+preview is on, has an **Add** button that writes TermHQ's entry into
+Antigravity's `~/.gemini/config/hooks.json`, beside any hooks of your own, and
+**Remove** takes it out again. If that file isn't valid JSON, TermHQ leaves it
+alone and says why. An `agy` session you start after that reports to the
+sidebar: working, with what its current tool is doing, such as *Editing
+app.ts*; blocked on a question it asks you; done; or stopped with an error,
+which shows among the blocked agents with **Show the pane**. While its own
+background tasks finish, its row reads *Waiting on background tasks*. The
+hooks report only from TermHQ's own terminals, and only while **Settings →
+MCP** allows the `report` tool: set it to **Off** or **Ask first** and they say
+nothing.
+
+The sidebar keeps track while you are elsewhere. TermHQ's terminal host keeps
+the last status each agent reported, also while no window shows its
+workspace. Switch a window to another workspace and back, and the sidebar
+shows what changed meanwhile: an agent that finished while you were away is
+**Done**, and one you had already seen finish stays **Idle**. A workspace you
+open again starts from each agent's last report, rather than from nothing.
 
 <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd> (<kbd>⌘</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd>
 on macOS) shows and hides the sidebar: **Agents: Toggle the agents sidebar**.
-**Agents: Go to the next agent**, which steps through the list's order,
-blocked agents first, has no shortcut until you give it one. The sidebar
-covers this workspace only for now.
+**Agents: Go to the next agent**, which steps through this workspace's agents
+in the list's order, blocked agents first, has no shortcut until you give it
+one.
+
+## Agent usage (preview)
+
+How much have your agents used today, and how close are you to a plan's
+limit? The agents sidebar's **Usage** button opens **Agent usage**, a popup
+beside the sidebar that answers both. It is a preview, and off until you turn
+it on: **Turn on usage tracking** in the popup, or **Settings → Agents → Agent
+usage tracking (preview)**. The button lives in the sidebar, so the
+[sidebar preview](#the-agents-sidebar-preview) needs to be on as well. A
+server workspace's window has no **Usage** button.
+
+### Tokens, from local logs
+
+Usage tracking reads the logs Claude Code, Codex, Gemini CLI and Grok Build
+already keep on your computer, so it counts every session on this computer,
+including ones run outside TermHQ. It reads files and nothing else: no
+sign-in, no network, no program run. TermHQ remembers how far it has read
+each log, so a later read takes only what was added; the first read of a long
+history can take a while, and the popup counts the files as it goes. Logs are
+read when the popup opens, when you press **Refresh usage**, and when you come
+back to the window while the popup is open, never while it is closed.
+
+An agent appears in the popup only once it has usage to show: an agent with
+neither tokens nor plan limits to report gets no card, whatever the reason,
+and with nothing to show, the popup says **No usage to show yet.** The agent
+closest to a limit comes first, then the one with the most tokens today.
+
+**Detailed**, the default, shows each agent's plan limits and how long until
+each resets, its tokens today, and how they split between input, cache and
+output. **Compact** gives each agent one line: its tightest limit and when it
+resets, or its tokens today. Click an agent's heading for the rest: its full
+report in Compact, and in either layout its own token history. TermHQ
+remembers the layout. **Token history**, below the cards, adds up every
+agent's tokens: today, the last 7 and 30 days, and a chart of the last 14
+days. Days are counted in UTC.
+
+Codex also writes its plan limits into its logs, so its card can show them
+with nothing more turned on. A reading from a log says when it was recorded,
+and one over half an hour old is marked **Stale**.
+
+### Plan limits, from each agent's own program
+
+For current plan limits, turn on a second switch: **Turn on plan limits** in
+the popup, or **Settings → Agents → Plan limits in the usage popup**, which
+appears once usage tracking is on. It is off by default because it does more
+than read files. **TermHQ never reads an agent's sign-in token.** It runs each
+agent's own program instead, which signs in as it always does and contacts its
+own service:
+
+- **Claude Code**: its built-in `/usage` report. TermHQ starts Claude Code out
+  of sight, in its safe mode and with no tools, in the folder of a Claude Code
+  terminal you have open or else the last one Claude Code worked in. It types
+  `/usage`, reads the report and closes it. It never answers a prompt to trust
+  a folder or to sign in, and leaves your status line and settings alone.
+- **Antigravity**: `agy usage --json`.
+- **Codex**: `codex app-server`, asked once for its rate limits. Its card also
+  says how many resets you have available, when it reports any.
+- **Grok**: `grok usage --json`.
+- **GitHub Copilot**: nothing is run. TermHQ reads the quota Copilot's own CLI
+  last saved on your computer; running `copilot` refreshes it.
+
+TermHQ asks when the popup opens and when you press **Refresh usage**, never
+on a timer. Opening the popup again within a minute shows the answers it
+already has; **Refresh usage** always asks again. Each agent's limits appear
+as its program answers, and replace any reading from a log. TermHQ writes none
+of them to disk. With plan limits on, a Claude Code `/usage` report or a
+Gemini CLI `/model` quota table already on screen in one of your terminals
+counts as a reading too.
+
+Each limit is a bar, with how long until it resets. **Used** and **Left**, at
+the top of the popup while any agent shows a limit, choose which side of the
+bar you see; **Settings → Agents → Show plan limits as** is the same choice. A
+bar changes color as it nears its limit, at 80% and again at 95%.
 
 ## Agents come up in color
 

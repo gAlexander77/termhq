@@ -64,7 +64,9 @@ Only when no pane is left on the grid does it close the window.
 | Focus pane up / down | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>↑</kbd> / <kbd>↓</kbd> |
 | Jump to the newest waiting pane | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd> |
 | Focus the previous pane | *unassigned by default* |
-| Arrange pane (mode) | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> |
+| Focus next / preceding pane in layout | *unassigned by default* |
+| Arrange panes | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> |
+| Swap pane left / right / up / down | *unassigned by default* |
 | Push pane left / right / up / down | *unassigned by default* |
 | Maximize focused pane (toggle) | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> |
 | Switch between Grid and Columns | *unassigned by default* |
@@ -94,13 +96,23 @@ waiting list — bringing it back from the shelf, or out from behind a maximized
 pane, if it has to. See
 [When a pane needs your attention](/docs/agents/#when-a-pane-needs-your-attention).
 **Focus the previous pane** is the way back after a jump: it returns to the pane
-that had focus before this one.
+that had focus before this one. **Focus next pane in layout** and **Focus
+preceding pane in layout** visit the panes on the grid in reading order, left to
+right and row by row, wrapping at either end; while a pane is maximized they
+step the maximize, as the focus shortcuts do.
+
+**Arrange panes** arranges the focused pane from the keyboard until you save;
+its keys are under [In arrange mode](#in-arrange-mode). **Push pane** does what
+an arrow does there, without the mode. **Swap pane** trades places with the
+nearest pane that way, or moves into a free cell there first.
 
 **Maximize focused pane** fills the grid with one pane, and the same chord
 restores the grid; a double-click on a pane's header does the same. While a
-pane is maximized, the grid behind it holds still: arrange mode, the **Push
+pane is maximized, the grid behind it holds still: the **Swap pane** and **Push
 pane** actions, **Switch between Grid and Columns** and **Reset pane sizes**
-refuse until you restore it, and the command palette says why. **Switch
+refuse until you restore it, and the command palette says why. **Arrange
+panes** still works: it shows the grid while you arrange and maximizes the pane
+again when you save. **Switch
 between Grid and Columns** flips the layout and keeps the panes in the order you
 read them, **Reset pane sizes** puts every dragged row and column back to an even
 share, and **Restore all stashed panes** and **Close all stashed panes** act on
@@ -114,7 +126,7 @@ for good.
 |---|---|
 | Command palette | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> |
 | Settings (focus search) | <kbd>Ctrl</kbd>+<kbd>P</kbd> |
-| Workspaces | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd> |
+| Workspaces | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd>, or <kbd>Ctrl</kbd>+<kbd>W</kbd> in a terminal (Windows and Linux) |
 | Toggle sidebar | <kbd>Ctrl</kbd>+<kbd>B</kbd> |
 | Files: Open the Files panel | *unassigned by default* |
 | Agents: Toggle the agents sidebar (preview) | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd> |
@@ -129,6 +141,14 @@ as VS Code pairs its two. Windows treats <kbd>AltGr</kbd> as
 <kbd>Ctrl</kbd>+<kbd>Alt</kbd>, so on a keyboard layout where
 <kbd>AltGr</kbd>+<kbd>B</kbd> types a character, such as the brace on
 Hungarian or Czech, that key still types it and leaves the sidebar alone.
+
+On Windows and Linux, plain <kbd>Ctrl</kbd>+<kbd>W</kbd> also opens
+**Workspaces** from a terminal or the welcome panel, while **Workspaces** keeps
+its default chord and nothing else is bound to <kbd>Ctrl</kbd>+<kbd>W</kbd>.
+That takes a key from your shell; see
+[Five defaults that take a key from your shell](#five-defaults-that-take-a-key-from-your-shell)
+for how to give it back. On macOS, <kbd>⌘</kbd>+<kbd>W</kbd> closes the pane
+instead.
 
 The split between the two <kbd>P</kbd> chords follows VS Code's:
 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> is the palette of every action by
@@ -201,6 +221,40 @@ An editor header also has a menu for Rename… and Move to workspace….
 <kbd>F2</kbd> never renames from inside the terminal
 itself, where it belongs to the program.
 
+## In arrange mode
+
+Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> (**Arrange panes**) to
+arrange the focused pane. Every cell of the grid carries a number, and each step
+lands as soon as you press it.
+
+| Action | Key |
+| --- | --- |
+| Swap with the pane that way, or grow into the free cell that way | <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> |
+| Keep growing, then land in the next single cell | The same arrow again |
+| Move the pane one cell as it is, or trade places with a group | <kbd>Shift</kbd>+arrow |
+| Swap with, move to, or settle on a numbered position | Its number, or a click on the cell |
+| Point at the other panes in turn | <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> |
+| Swap with the pane pointed at, and save | <kbd>Enter</kbd> |
+| Swap with it and keep arranging | <kbd>Space</kbd> |
+| Point at the stash shelf, or back at the grid | <kbd>S</kbd> |
+| Stop pointing at anything | <kbd>Backspace</kbd> or <kbd>Delete</kbd> |
+| Arrange another pane | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+arrow |
+| Undo a step / redo it | <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> or <kbd>Ctrl</kbd>+<kbd>Y</kbd> |
+| Abort: put every pane, size and the focus back | <kbd>Ctrl</kbd>+<kbd>A</kbd> |
+| Save and leave | <kbd>Esc</kbd>, <kbd>Enter</kbd>, or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> again |
+
+Numbers belong to the grid, counted left to right across each row, so in a 3×3
+grid 5 is always the center. Past nine cells they have two digits, and you type
+both. While the shelf is pointed at, the arrows step through its parked panes
+and <kbd>Enter</kbd> trades the one pointed at for the pane you are arranging.
+
+The mode holds the keyboard: a key it does not use does nothing, and holding a
+key does not repeat it. Any other shortcut saves, leaves the mode and does its
+usual job. <kbd>Ctrl</kbd>+<kbd>A</kbd> means abort only here; once the mode is
+over it is the shell's again. The bar at the bottom shows what the keys do next,
+and its **Save** button saves too. See
+[Arranging from the keyboard](/docs/panes-and-layout/#arranging-from-the-keyboard).
+
 ## In the Files panel
 
 With a row focused (click one, or <kbd>Tab</kbd> into the tree):
@@ -260,6 +314,7 @@ The search field has the keyboard as soon as the picker opens.
 | Move through the list | <kbd>↑</kbd> <kbd>↓</kbd> |
 | Open the highlighted workspace, or create the one you named | <kbd>Enter</kbd> |
 | Open it the other way: in this window, or in a new one | <kbd>Ctrl</kbd>+<kbd>Enter</kbd> |
+| Show the next or previous computer, with computers paired | <kbd>←</kbd> / <kbd>→</kbd>, or <kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>→</kbd> while searching |
 | Rename the highlighted workspace in place | <kbd>F2</kbd> |
 | Delete it | <kbd>Del</kbd> |
 | Close its window, when open | <kbd>Ctrl</kbd>+<kbd>W</kbd> |
@@ -268,7 +323,11 @@ The search field has the keyboard as soon as the picker opens.
 | Clear the search, then close | <kbd>Esc</kbd> |
 
 The footer lists these keys. In the search field, <kbd>Del</kbd> edits what you
-typed until the caret reaches its end. A deleted workspace leaves the list at
+typed until the caret reaches its end. With
+[remote workspaces](/docs/remote-workspaces/) paired, the picker opens on this
+computer, typing searches every computer, and <kbd>Alt</kbd> with an arrow
+narrows a search to one; plain <kbd>←</kbd> and <kbd>→</kbd> keep editing what
+you typed. A deleted workspace leaves the list at
 once and waits under an **Undo** chip for the seconds set in **Settings →
 General → Undo window**; closing the picker completes it. A workspace open in
 another window asks first, and deleting the one this window shows turns the
@@ -300,12 +359,20 @@ an unmatched name to create a workspace and move the pane into it.
 | Select the first / last destination | <kbd>Home</kbd> / <kbd>End</kbd> |
 | Step by a visible page of destinations | <kbd>Page Up</kbd> / <kbd>Page Down</kbd> |
 | Move to the selected workspace, or create and move | <kbd>Enter</kbd> |
+| Swap terminals with the selected workspace, when it is open here | <kbd>Shift</kbd>+<kbd>Enter</kbd> |
 | Move between search and buttons | <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> |
 | Cancel before the move starts | <kbd>Esc</kbd> |
 
 The search field starts focused; typing from a button returns to search.
 Focus stays inside the picker until it closes. While the move runs, repeated
 keys do not start another move. See [Moving a pane](/docs/workspaces/#moving-a-pane-to-another-workspace).
+
+<kbd>Shift</kbd>+<kbd>Enter</kbd>, or **Swap…** in the footer, works when the
+pane you are moving is a running terminal and the selected workspace is open in
+a window here with a running terminal of its own. The list then shows that
+window's terminals: <kbd>↑</kbd> <kbd>↓</kbd> choose one, <kbd>Enter</kbd>
+swaps the two, and <kbd>Esc</kbd> goes back to the workspaces. See
+[Swapping terminals between windows](/docs/workspaces/#swapping-terminals-between-windows).
 
 ## In favorite folders setup
 
@@ -455,7 +522,7 @@ An action you have unassigned is still listed in the command palette and still
 runnable from it, so dropping a chord never costs you the command.
 
 The palette also says when an action **cannot do anything right now** and why —
-*only one pane in the grid* beside Arrange pane, *voice is off in Settings*
+*only one pane in the grid* beside Arrange panes, *voice is off in Settings*
 beside Voice dictation, *the focused pane is an editor, not a terminal* beside
 the ones that need a shell. Those rows are dimmed but still listed and still
 runnable, because the palette is how you find an action in the first place, and
@@ -525,9 +592,9 @@ shelf, a gutter between panes that you have tabbed to (the arrows move it,
 and waiting panes, the command palette, the workspace picker, the Worktrees view,
 and menus. None of them is a standing binding.
 
-## Four defaults that take a key from your shell
+## Five defaults that take a key from your shell
 
-Most of TermHQ's shortcuts are chosen so the shell loses nothing. Four are not,
+Most of TermHQ's shortcuts are chosen so the shell loses nothing. Five are not,
 and it is better that you hear it here than discover it:
 
 | Chord | What it takes on Windows |
@@ -536,6 +603,12 @@ and it is better that you hear it here than discover it:
 | <kbd>Ctrl</kbd>+<kbd>P</kbd> (settings) | Previous-command history, for anyone who walks history with it instead of ↑. |
 | <kbd>Ctrl</kbd>+<kbd>F</kbd> (find) | Page-forward in Vim's normal mode and `less`; cursor-forward in shell line editing. |
 | <kbd>Ctrl</kbd>+<kbd>J</kbd> (new terminal) | Newline — to a shell, <kbd>Ctrl</kbd>+<kbd>J</kbd> *is* <kbd>Enter</kbd>. |
+| <kbd>Ctrl</kbd>+<kbd>W</kbd> (workspaces, in a terminal) | Delete-word-backward in shell line editing; the window commands in Vim's normal mode. |
+
+<kbd>Ctrl</kbd>+<kbd>W</kbd> is taken only while **Workspaces** keeps its
+default chord and no action of yours is bound to <kbd>Ctrl</kbd>+<kbd>W</kbd>.
+Give **Workspaces** another shortcut, or none, and it goes back to the shell;
+ultra focus passes it through as well.
 
 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>←</kbd>/<kbd>→</kbd> also costs PowerShell
 its word-selection. That one was a deliberate trade: pane navigation that works
@@ -575,9 +648,9 @@ their keys by the rules on the rest of this page.
 ## When an editor pane has focus
 
 An [editor pane](/docs/editor/) binds keys of its own, and they are bound *in
-the pane* so your shell loses nothing: <kbd>Ctrl</kbd>+<kbd>S</kbd> still
-freezes a terminal's output and <kbd>Ctrl</kbd>+<kbd>W</kbd> still deletes a
-word everywhere else. The full set is on the [editor page](/docs/editor/).
+the pane* so your shell loses nothing to them: <kbd>Ctrl</kbd>+<kbd>S</kbd> still
+freezes a terminal's output, and the editor's <kbd>Ctrl</kbd>+<kbd>W</kbd> closes
+a tab only inside the editor. The full set is on the [editor page](/docs/editor/).
 
 Three app chords also step aside for the editor, because the editor binds them to
 something you are more likely to want while typing:

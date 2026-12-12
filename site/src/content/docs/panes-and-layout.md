@@ -47,9 +47,9 @@ Past the point where everything still fits comfortably, the answer is usually to
 park what you are not watching on the shelf, or fill the screen with one pane —
 both below, and neither stops anything running.
 
-Panes also fall upward: a pane rises until it rests on the top edge or on another
-pane. That is what makes floating islands and phantom rows impossible, so
-resizing the window always divides the space over real rows.
+A pane you drop or arrange stays exactly where you put it. The cell it left
+stays open, and the panes around it stay where they were. Only opening or
+closing a pane, or switching between Grid and Columns, packs the grid again.
 
 A single terminal fills the whole grid area rather than sitting in one
 half-width cell. Spawning or cloning splits it back into the grid.
@@ -124,17 +124,44 @@ to read all of it, and click its text to copy it.
 Drag a pane's **header** when more than one pane is visible. A lone pane's
 header stays put. A translucent copy of the header follows the pointer,
 so it stays clear which pane you picked up, and names what letting go would
-do: **Swap**, **Move here** or **Grow**. A dashed destination preview shows
-where it will land. Press <kbd>Esc</kbd> at any point to cancel.
+do: **Swap**, **Move here**, **Grow** or **Shrink to here**. A tinted zone shows
+exactly where the pane will land and glides from one target to the next as the
+pointer travels. Press <kbd>Esc</kbd> at any point to cancel.
 
 It is one gesture family, borrowed from Windows snap:
 
 | Drop target | Result |
 |---|---|
 | Onto another pane | The two **swap** places |
-| Into a free cell | The pane **moves** there |
-| Onto the near half of an aligned free cell beyond an edge | The pane **grows** to that cell if the space between is free |
-| Onto a grown pane's own cell | It **un-snaps** back to that single cell |
+| The near side of a free cell in line with the pane | The pane **grows** over it, and over every free cell on the way |
+| Past the middle of that cell, or any other free cell | The pane **moves** there, keeping its size where it fits |
+| Onto one of its own cells, when it spans several | It **shrinks** to that cell |
+
+So a short drag stretches a pane into the space beside it and a long one moves
+it, with no key to hold and no pause to wait out. The middle of a cell keeps
+whichever the zone was already showing, so a hand that stops there does not
+flicker between the two, and resting the pointer changes nothing. The cell you
+pressed the header over needs a clear drag before it counts, so a press that
+wanders costs a pane nothing.
+
+In a grid too large for the window, hold the pointer near the grid's edge while
+you drag and it scrolls to the rows or columns out of view.
+
+### Pulling an edge
+
+An edge with free cells beside it can be pulled like a window's edge. The
+pointer turns into a resize arrow there, well into the free cell; nothing else
+is drawn. Pull the edge over the free cells and the pane takes them, a cell at a
+time, as far as the next pane. Pull it back and the pane gives them up, down to
+one cell. A pane spanning several cells gives them back the same way from an
+edge against the side of the grid, and a corner between two such edges moves
+both at once. The edge lands on the grid line nearest the pointer, the tinted
+zone shows the cells the pane will cover, letting go keeps them, and
+<kbd>Esc</kbd> cancels.
+
+The top edge's grab area stays outside the pane, so pressing a header always
+drags the pane. An edge between two panes is still the divider that
+[resizes them](#resizing-panes).
 
 Closing a pane re-packs the rest in reading order, so middle holes close and the
 grid shrinks back through square sizes — unless you have hand-grown a pane, which
@@ -154,6 +181,11 @@ Search the other open workspaces, select one with the arrows, and press
 <kbd>Enter</kbd>. A running terminal or SSH connection keeps running, and an
 editor carries its tabs and unsaved text. The destination window comes
 forward with the pane selected.
+
+To trade a running terminal for one in another open window instead, highlight
+that workspace and press <kbd>Shift</kbd>+<kbd>Enter</kbd> or click **Swap…**,
+then choose its terminal; see
+[Swapping terminals between windows](/docs/workspaces/#swapping-terminals-between-windows).
 
 The option is hidden unless another workspace window is open. Browser panes
 cannot move between workspaces. Only recent terminal output transfers, and
@@ -234,32 +266,76 @@ returns the layout you had.
 ## Arranging from the keyboard
 
 Everything the drag can do, without the mouse. Press
-<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> to enter arrange mode, then use the
-arrow keys. What a press does depends on what is in that direction:
+<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> (**Arrange panes**) to arrange the
+focused pane. It is outlined, every cell of the grid carries a number, and a bar
+above the status bar says what the keys do next, beside a **Save** button. Each
+step lands as soon as you press it:
 
-- **Arrow** pushes the pane that way: it grows into free space, keeps growing
-  on further presses, or swaps with a neighboring pane. When it cannot advance,
-  it pulls its back edge inward.
-- **Shift + arrow** moves the pane one cell while keeping its size, where it fits.
-- **Ctrl + arrow** shrinks it from that direction. On macOS it is
-  **⌘ + arrow**, because Ctrl + arrow belongs to Mission Control there.
+- **Arrow** toward a free cell grows the pane over it. Press the same arrow
+  again and the pane keeps growing until the edge of the grid or another pane
+  stops it; the press after that lands it in the next single cell. In a run of
+  three cells, a pane in the first goes 1–2, 1–3, 2, 2–3, 3, and the opposite
+  arrow walks it back. Save at any step to keep that span. Toward another pane,
+  the arrow swaps the two, once a pane that spans several cells in that
+  direction has settled into the last of them. It works the same along rows and
+  columns.
+- **A number** picks a position. Numbers run left to right across each row and
+  belong to the grid, not to the panes: in a 3×3 grid the center is always 5 and
+  the bottom right always 9. Every cell has one, including free cells and each
+  cell of a pane that spans several. Type a number or click it. On another pane,
+  the two trade places, whatever their sizes and wherever they are, diagonal
+  pairs included. On a free cell, the pane moves there as a single cell. On one
+  of its own cells, a pane that spans several settles into that one. Past nine
+  cells the numbers have two digits, and you type both.
+- **Shift + arrow** moves the pane one cell as it is, or trades places with the
+  group of panes beside it.
+- <kbd>Tab</kbd> and <kbd>Shift</kbd>+<kbd>Tab</kbd> point at the other panes in
+  turn. <kbd>Enter</kbd> swaps with the one pointed at and saves;
+  <kbd>Space</kbd> swaps and keeps arranging.
+- <kbd>S</kbd> points at the [stash shelf](#stashing) instead, and again points
+  back at the grid. The arrows step through the parked panes, and
+  <kbd>Enter</kbd> trades the one pointed at for the pane you are arranging,
+  which goes onto the shelf in its place.
+- <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+arrow (<kbd>⌘</kbd>+<kbd>Shift</kbd>+arrow on
+  macOS) picks another pane to arrange.
 
-A size-preserving move toward several smaller panes can swap the entire block
-when it fits.
+<kbd>Esc</kbd> or <kbd>Enter</kbd> saves and leaves the mode, and so do
+**Save** and the chord again. <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes one step, and
+<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> or <kbd>Ctrl</kbd>+<kbd>Y</kbd>
+redoes it. <kbd>Ctrl</kbd>+<kbd>A</kbd> abandons the whole arrangement and puts
+every pane, every size and the focus back as they were when you started. On
+macOS, <kbd>⌘</kbd> replaces <kbd>Ctrl</kbd> in each. Arranging leaves the sizes
+you dragged rows and columns to alone, and panes will not grow past the edges of
+the grid in any direction.
 
-You can also bind **Push pane left / right / up / down** under **Settings →
-Shortcuts → Arrange without the mode**. These perform the same push without
-entering arrange mode and have no default shortcuts.
+The mode holds the keyboard while it is on: a key it does not use does nothing,
+so nothing you type lands in a shell by accident, and holding a key down does
+not repeat it. Any other shortcut saves, leaves the mode and does its usual job,
+and so does a click anywhere but the body of a cell or the bar. A step that
+cannot happen, such as no room that way or nothing to undo, says so in the bar,
+which gives a small shake.
 
-While the mode is on, the pane you are arranging is outlined, and a hint bar
-names the mode and previews what each arrow would do from where the pane
-stands: grow, swap, move or shrink. <kbd>Esc</kbd> or <kbd>Enter</kbd>
-finishes, and any other key — or any mouse click — simply leaves the mode and
-does its usual job, so the arrows are never held hostage once you have moved on.
+A mouse resting over the grid when the mode opens highlights nothing until it
+moves, and using the keys hands the highlight back to them until the mouse
+moves again. Once it moves, the cell under the pointer is outlined, and a click
+picks it as its number would.
 
-Panes will not grow past the edges of the grid in any direction, downward
-included. The chord itself is refused when there would be nothing to watch: a
-single pane, or a pane already maximized over the others.
+**Settings → Appearance → Show position numbers while arranging** is on by
+default. Off hides the numbers for a cleaner grid; the arrows, clicking a cell
+and <kbd>Tab</kbd> keep working.
+
+Arranging a maximized pane shows the whole grid while you work, and the pane
+fills the grid again when you save with the keys or **Save**. With a single pane
+in the grid and others on the shelf, the mode opens pointing at the shelf. The
+chord is refused only when no pane is focused, or when the grid holds one pane
+and the shelf is empty.
+
+You can also bind **Swap pane left / right / up / down** and **Push pane left /
+right / up / down** under **Settings → Shortcuts → Arrange without the mode**;
+none has a default shortcut. **Push** does what an arrow does in the mode.
+**Swap** trades places with the nearest pane that way, or moves into a free cell
+there first; where two panes share that edge, it takes the first in reading
+order. Both are refused while a pane is maximized.
 
 ## Maximize
 
@@ -267,8 +343,10 @@ single pane, or a pane already maximized over the others.
 the header's **Maximize** button fills the grid with one pane; the same action
 restores the grid. Hidden panes stay alive throughout, and the grid behind a
 maximized pane holds still: **Switch between Grid and Columns**,
-**Reset pane sizes** and arranging are refused until you restore the grid —
-the command palette says why — and dragging the header does nothing.
+**Reset pane sizes** and the **Swap pane** and **Push pane** actions are refused
+until you restore the grid — the command palette says why — and dragging the
+header does nothing. [Arrange mode](#arranging-from-the-keyboard) is the
+exception: it shows the grid while you arrange, then maximizes the pane again.
 
 With [pane motion](#pane-motion) on, the pane grows from its cell until it
 fills the grid, and Restore shrinks it back into place, with the other panes

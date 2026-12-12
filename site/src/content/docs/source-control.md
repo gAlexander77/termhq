@@ -6,19 +6,31 @@ description: "Review, stage and commit changes, browse history, manage branches,
 
 Open the **Git** tab in the sidebar — or run "Git: Open the Git panel" from the
 command palette — to work with the repository belonging to the pane you are
-focused on. Move to a pane in another project and the panel follows it, just
-like Files. The tab counts the files that changed; while files are conflicted, a
-badge with their count takes its place (**Settings → Git → Conflict count on the
-Source Control tab** turns the badge off).
+focused on. **Files** and **Git** share one folder, shown as a path at the top
+of the sidebar, and it follows the focused pane: move to a pane in another
+project and both tabs move with you. The tab counts the files that changed;
+while files are conflicted, a badge with their count takes its place
+(**Settings → Git → Conflict count on the Source Control tab** turns the badge
+off).
+
+To look at another repository without focusing a pane in it, browse there from
+the path: click a parent folder, click the current folder to type a full path
+(<kbd>Enter</kbd> opens it, <kbd>Esc</kbd> cancels), or use the folder button
+to choose one. The copy button beside the path copies it whole. The Git panel,
+its tab's count and the palette's Git actions all move to the folder you
+browse to, and the line under the path, which normally names the pane it
+follows, reads **Browsing folders**. **Follow** on that line returns to the
+focused pane's folder, as focusing another pane or changing directory in the
+focused one also does.
 
 A browser pane or an [SSH pane](/docs/ssh/) has no local folder, so the panel
-does not follow one: while it has focus, the panel shows the repository of the
-folder the Files tab is on. The **Pin** beside the sidebar's "Following …" line
-holds the panel on one folder's repository whatever you focus, and the
-palette's Git actions and the conflict badge follow the pin too.
+does not follow one: while it has focus, the sidebar stays on the folder it
+was showing. The pin at the end of the line under the path holds Files and Git
+on the current folder whatever you focus; the line reads **Pinned** until you
+click the pin again.
 
-One band across the top holds the repository's name, its branch, and the sync
-controls. Under it are two views:
+At the top of the panel, one band holds the repository's name, its branch, and
+the sync controls. Under it are two views:
 
 - **Changes** is the working view: changed files, staging, commits, conflicts,
   stashes and worktrees.
@@ -41,8 +53,8 @@ dimmed after it. The row's actions appear as icons when you hover or focus it:
 open the file, discard, stage or unstage. Right-click any row for the full set —
 **Open the diff**, **Open the file**, **Stage** or **Unstage**, **Discard
 changes…**, **File history**, **Copy path**, and **Reveal in File Explorer**
-(**Reveal in Finder** on macOS). The group headers carry **stage all**,
-**unstage all** and **discard all**.
+(**Reveal in Finder** on macOS). Hover or focus a group's header for its bulk
+actions, drawn as icons: stage all, unstage all and discard all.
 
 The file list takes a single Tab stop: the arrow keys, <kbd>Home</kbd> and
 <kbd>End</kbd> walk its rows, and <kbd>Enter</kbd> opens the one you are on. A
@@ -73,9 +85,9 @@ a whole.
 
 The main **Commit** button records exactly what is in **Staged Changes**, and
 shows how many changes that is. <kbd>Ctrl</kbd>+<kbd>Enter</kbd>
-(<kbd>⌘</kbd>+<kbd>Enter</kbd> on macOS) commits from the message box without
-reaching for the pointer. The box starts at one line and grows with your
-message, up to eight.
+(<kbd>⌘</kbd>+<kbd>Enter</kbd> on macOS), shown beside the button, commits
+from the message box without reaching for the pointer. The box starts at one
+line and grows with your message, up to eight.
 
 While a commit runs — your hooks, a signing prompt — the button reads
 **Committing…** and the box is read-only, so the same commit cannot start twice.
@@ -196,14 +208,15 @@ stages it — asking first if conflict markers are still in the file. The labels
 stay tied to Git's own sides during a rebase, where “current” and “incoming” are
 easy to read backwards.
 
-You can also compare the two sides of a conflict, or choose **copy AI prompt**
-on the Merge Changes header. That copies a concise briefing — affected files,
-which side is which, and the instruction to resolve and stage without
-committing — ready for whichever AI you trust.
+You can also compare the two sides of a conflict, or use **Copy AI prompt**,
+the copy icon that appears when you hover or focus the Merge Changes header.
+That copies a concise briefing — affected files, which side is which, and the
+instruction to resolve and stage without committing — ready for whichever AI
+you trust.
 
 ## Stashes
 
-Stash your working changes with **stash…** on the **Changes** header — it
+Stash your working changes with **Stash…** on the **Changes** header — it
 appears only when there is something to stash — or with "Git: Stash Changes" in
 the command palette. The message is optional, and the **untracked** box starts
 checked, so files Git is not tracking yet go into the stash too.
@@ -231,9 +244,10 @@ For a view across several repositories, press
 (<kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> on macOS) and choose the folders to
 track, or add them under **Settings → Git → Worktree roots**. A **Worktrees**
 item then appears in the status bar. Its view gives each repository a card,
-puts a terminal, agent, IDE, or file-manager action on every checkout, and
-makes new worktrees in place. See the complete
-[Worktrees guide](/docs/worktrees/).
+opens on the checkout you are working in with its status and recent commits
+beside the list, finds any checkout as you type, puts a terminal, agent, IDE,
+or file-manager action on every checkout, and makes new worktrees in place.
+See the complete [Worktrees guide](/docs/worktrees/).
 
 ## Command palette and errors
 
@@ -274,6 +288,10 @@ Windows git.
 
 ## When there is no repository to show
 
+- With no folder at all, the panel asks you to focus a terminal or choose a
+  folder above.
+- A first read that takes a moment shows a thin progress line, then **Reading
+  repository…**; a quick one shows nothing at all.
 - If the first read of a folder fails — Git missing or too old, a permissions
   problem — the panel says **Source Control can't read this folder**, gives the
   reason, and offers **Retry**. When the cause looks like a missing or old Git,
@@ -295,8 +313,8 @@ Windows git.
   hover it for the counts in words. Click it to open the Git panel.
   **Settings → Git → Counts beside the branch in the status bar** turns the
   counts off and keeps the branch.
-- Switching between the Files and Git tabs keeps your commit message, amend
-  mode, and a push, pull or commit that is still running.
+- Switching between the Files and Git tabs keeps the folder, your commit
+  message, amend mode, and a push, pull or commit that is still running.
 - A file's right-click menu in the Files panel has **File history**, which opens
   that file's history here.
 - Inside a repository, the Files tree tints and letters changed files — see
