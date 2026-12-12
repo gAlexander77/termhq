@@ -7,10 +7,9 @@ export function initClips(): () => void {
   const visible = new Set<HTMLVideoElement>();
   const manual = new Set<HTMLVideoElement>();
   const exposed = new Set<HTMLVideoElement>();
-  const auto = () => !reduced.matches && !document.documentElement.hasAttribute("data-paused");
   const sync = (video: HTMLVideoElement) => {
-    video.controls = !auto() || exposed.has(video);
-    if (!visible.has(video) || document.hidden || !auto()) video.pause();
+    video.controls = reduced.matches || exposed.has(video);
+    if (!visible.has(video) || document.hidden || reduced.matches) video.pause();
     else if (!manual.has(video)) video.play().catch(error => {
       if (error.name !== "AbortError") video.controls = true;
     });
@@ -37,13 +36,12 @@ export function initClips(): () => void {
     video.addEventListener("pointerenter", enable, options);
     // A pointer passing over a demo should not cancel future playback.
     video.addEventListener("pause", () => {
-      if (visible.has(video) && !document.hidden && auto() && video.controls) manual.add(video);
+      if (visible.has(video) && !document.hidden && !reduced.matches && video.controls) manual.add(video);
     }, options);
     video.addEventListener("play", () => manual.delete(video), options);
     observer.observe(video);
   });
   reduced.addEventListener("change", update, options);
-  document.addEventListener("termhq:motion", update, options);
   document.addEventListener("visibilitychange", update, options);
   return () => {
     events.abort();

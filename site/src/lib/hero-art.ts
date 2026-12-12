@@ -10,14 +10,13 @@ function terminalField(canvas: HTMLCanvasElement) {
     char: i % 5 === 0 ? symbols[i % symbols.length] : "",
   }));
 
-  return (time: number, yaw: number, pitch: number) => {
+  return (time: number) => {
     ctx.clearRect(0, 0, 900, 820);
     ctx.fillStyle = "#fff";
     ctx.font = "11px monospace";
     for (const point of points) {
-      const { z, char } = point;
-      const x = point.x - yaw * z * 4;
-      const y = (point.y + 820 - time * (2 + z * 5) % 820) % 820 + pitch * z * 3;
+      const { x, z, char } = point;
+      const y = (point.y + 820 - time * (2 + z * 5) % 820) % 820;
       const fade = Math.min(1, x / 180, (900 - x) / 140, y / 155, (820 - y) / 140);
       ctx.globalAlpha = Math.max(0, fade) * (.16 + .48 * z) * (.7 + .3 * Math.sin(point.y + time * 1.6));
       if (char) ctx.fillText(char, x, y);
@@ -39,67 +38,37 @@ function terminalField(canvas: HTMLCanvasElement) {
 
 export function initHeroArt() {
   const hero = document.querySelector<HTMLElement>(".landing-hero")!;
-  const stack = hero.querySelector<HTMLElement>(".stack")!;
   const canvas = hero.querySelector<HTMLCanvasElement>(".field")!;
-  const control = hero.querySelector<HTMLButtonElement>(".motion-control")!;
-  const root = document.documentElement;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const field = terminalField(canvas);
   let visible = true;
-  let paused = false;
   let frame = 0;
   let last = 0;
   let time = 0;
-  let yaw = 0, pitch = 0, x = 0, y = 0;
 
-  const draw = () => {
-    stack.style.setProperty("--pitch", pitch.toFixed(2) + "deg");
-    stack.style.setProperty("--yaw", yaw.toFixed(2) + "deg");
-    field(time, yaw, pitch);
-  };
   const tick = (now: number) => {
     frame = requestAnimationFrame(tick);
     const dt = now - last;
     if (dt < 32) return;
     last = now;
     time += Math.min(dt, 64) / 1000;
-    yaw += (x - yaw) * .16;
-    pitch += (y - pitch) * .16;
-    draw();
+    field(time);
   };
   const update = () => {
     cancelAnimationFrame(frame);
-    const idle = paused || reduced.matches || document.hidden || !visible;
+    const idle = reduced.matches || document.hidden || !visible;
     hero.toggleAttribute("data-idle", idle);
-    control.hidden = reduced.matches;
-    if (reduced.matches) {
-      yaw = pitch = x = y = 0;
-      draw();
-    } else if (!idle) {
+    if (!idle) {
       last = performance.now();
       frame = requestAnimationFrame(tick);
     }
   };
-  const toggle = () => {
-    paused = !paused;
-    root.toggleAttribute("data-paused", paused);
-    control.setAttribute("aria-label", paused ? "Resume animations" : "Pause animations");
-    document.dispatchEvent(new Event("termhq:motion"));
-    update();
-  };
-  const move = (event: PointerEvent) => {
-    if (event.pointerType !== "mouse" || reduced.matches || paused) return;
-    const rect = hero.getBoundingClientRect();
-    x = (event.clientX / rect.width - .5) * 14;
-    y = (.5 - (event.clientY - rect.top) / rect.height) * 12;
-  };
-  const reset = () => { x = y = 0; };
   const resize = () => {
     const scale = Math.min(2, devicePixelRatio * canvas.clientWidth / 900);
     canvas.width = Math.round(900 * scale);
     canvas.height = Math.round(820 * scale);
     canvas.getContext("2d")?.setTransform(scale, 0, 0, scale, 0, 0);
-    draw();
+    field(time);
   };
   const observer = "IntersectionObserver" in window ? new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
@@ -110,25 +79,13 @@ export function initHeroArt() {
   update();
   const events = new AbortController();
   const options = { signal: events.signal };
-  hero.addEventListener("pointermove", move, options);
-  hero.addEventListener("pointerleave", reset, options);
-  control.addEventListener("click", toggle, options);
   window.addEventListener("resize", resize, options);
   reduced.addEventListener("change", update, options);
   document.addEventListener("visibilitychange", update, options);
-  document.querySelectorAll<HTMLElement>(".feature-grid .cell").forEach(cell => {
-    cell.addEventListener("pointermove", event => {
-      if (reduced.matches || paused || event.pointerType !== "mouse") return;
-      const rect = cell.getBoundingClientRect();
-      cell.style.setProperty("--x", event.clientX - rect.x + "px");
-      cell.style.setProperty("--y", event.clientY - rect.y + "px");
-    }, options);
-  });
   return () => {
     events.abort();
     observer?.disconnect();
     cancelAnimationFrame(frame);
-    root.removeAttribute("data-paused");
-    control.hidden = true;
+    hero.removeAttribute("data-idle");
   };
 }

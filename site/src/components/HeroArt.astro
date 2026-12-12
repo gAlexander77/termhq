@@ -1,7 +1,5 @@
 ---
 import Mark from "./Mark.astro";
-import Pause from "@lucide/astro/icons/pause";
-import Play from "@lucide/astro/icons/play";
 ---
 <div class="art">
   <div class="stage" aria-hidden="true">
@@ -41,10 +39,6 @@ import Play from "@lucide/astro/icons/play";
       </div>
     </div>
   </div>
-  <button class="motion-control" type="button" aria-label="Pause animations" hidden>
-    <Pause size={14} fill="currentColor" />
-    <Play size={14} fill="currentColor" />
-  </button>
 </div>
 
 <style>
@@ -78,7 +72,7 @@ import Play from "@lucide/astro/icons/play";
   .stack, .pane { position: absolute; }
   .stack {
     width: 67%; aspect-ratio: 835 / 703; left: 17%; top: 19%;
-    --view: perspective(270cqw) rotateX(calc(-20deg + var(--pitch, 0deg))) rotateY(calc(-35deg + var(--yaw, 0deg)));
+    --view: perspective(270cqw) rotateX(-20deg) rotateY(-35deg);
   }
   .pane {
     inset: 0; border-radius: 15% / 18%;
@@ -131,24 +125,14 @@ import Play from "@lucide/astro/icons/play";
   .face :global(.glyph) { color: #fff; filter: drop-shadow(0 0 1.5cqw #ffffff61); }
   .face :global(svg g rect) { stroke: url(#titanium); }
   .face :global(svg > rect) { animation: cursor 5.2s steps(1) infinite; }
-  .motion-control {
-    position: absolute; bottom: -58px; right: 0;
-    width: 32px; height: 32px; border: 1px solid var(--line-strong); border-radius: 50%;
-    background: #101010aa; color: var(--faint); cursor: pointer;
-  }
-  .motion-control:not([hidden]) { display: grid; place-items: center; }
-  .motion-control:hover { color: white; border-color: var(--muted); }
-  :global(html:not([data-paused])) .motion-control :global(svg:last-child),
-  :global(html[data-paused]) .motion-control :global(svg:first-child) { display: none; }
   @keyframes assemble { from { transform: var(--view) translateZ(0); } }
   @keyframes hover-stack { 0%, 100% { transform: translateY(1.2%); } 50% { transform: translateY(-1.2%); } }
   @keyframes gleam { 0%, 30% { background-position: 100% 0; } 73%, 100% { background-position: 0 0; } }
   @keyframes cursor { 0%, 80%, 91% { opacity: 1; } 76%, 87% { opacity: .16; } }
-  /* No motion control without JS, so keep the logo static in that case. */
-  .art:has(.motion-control[hidden]) .stage *,
-  .art:has(.motion-control[hidden]) .stage *::after { animation: none; }
+  @media (scripting: none) {
+    .stage *, .stage *::after { animation: none; }
+  }
   @media (max-width: 820px) {
     .art { width: min(100%, 460px); aspect-ratio: 1.12; margin: 0 auto; }
-    .motion-control { bottom: 0; }
   }
 </style>
