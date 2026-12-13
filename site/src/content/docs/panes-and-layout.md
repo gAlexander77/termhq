@@ -1,5 +1,6 @@
 ---
 title: "Panes and layout"
+metaTitle: "Tile, resize and stash terminal panes — TermHQ"
 weight: 30
 description: "Tile and resize panes, move running terminals and editors between workspaces, arrange from the keyboard, maximize, stash, and undo a close."
 ---

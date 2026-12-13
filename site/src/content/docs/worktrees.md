@@ -1,5 +1,6 @@
 ---
 title: "Worktrees"
+metaTitle: "Git worktrees for coding agents — TermHQ"
 weight: 67
 description: "Keep several checkouts organized, open a terminal or agent in the right one, and track worktrees across repositories."
 ---

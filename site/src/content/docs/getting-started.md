@@ -1,5 +1,6 @@
 ---
 title: "Getting started"
+metaTitle: "Getting started with TermHQ"
 weight: 10
 description: "Open your first terminals, tile them, and learn the handful of shortcuts that matter."
 ---

@@ -1,5 +1,6 @@
 ---
 title: "Workspaces"
+metaTitle: "Group terminals into workspace windows — TermHQ"
 weight: 40
 description: "Group your work into windows, move running terminals and editor panes between them, and close a window while its shells keep running."
 ---

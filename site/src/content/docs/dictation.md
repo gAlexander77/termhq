@@ -1,7 +1,8 @@
 ---
 title: "Dictation"
+metaTitle: "Local voice dictation with Whisper — TermHQ"
 weight: 62
-description: "Talk into a terminal, a text field or a web page: on-device transcription with a local Whisper model, started from a button, a chord, or a held key, with a cursor that shows it listening."
+description: "Talk into a terminal, a text field or a web page: on-device transcription with a local Whisper model, started from a button, a chord, or a held key."
 ---
 
 TermHQ types what you say into a terminal, into one of its own text fields, or

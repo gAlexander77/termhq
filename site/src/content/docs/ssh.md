@@ -1,7 +1,8 @@
 ---
 title: "SSH connections"
+metaTitle: "SSH sessions as terminal panes — TermHQ"
 weight: 35.5
-description: "A shell on another machine as a pane in the grid, through the OpenSSH client you already have: typed targets, saved profiles, your ssh config's aliases, and a way back when a connection drops."
+description: "A shell on another machine as a pane, through the OpenSSH client you already have: saved profiles, ssh config aliases, and a way back when a connection drops."
 ---
 
 An SSH pane tiles, stashes, maximizes and clones like any terminal. It uses the

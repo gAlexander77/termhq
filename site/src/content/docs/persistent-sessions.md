@@ -1,5 +1,6 @@
 ---
 title: "Persistent sessions"
+metaTitle: "Terminal sessions that survive quitting — TermHQ"
 weight: 50
 description: "Why quitting TermHQ does not kill your shells, exactly what survives what, and the settings that control it."
 ---

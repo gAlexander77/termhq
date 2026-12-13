@@ -1,5 +1,6 @@
 ---
 title: "Source control"
+metaTitle: "Git staging, commits and history — TermHQ"
 weight: 65
 description: "Review, stage and commit changes, browse history, manage branches, sync, resolve conflicts, and work with stashes and worktrees."
 ---

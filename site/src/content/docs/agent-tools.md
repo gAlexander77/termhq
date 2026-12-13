@@ -1,5 +1,6 @@
 ---
 title: "Letting agents use TermHQ"
+metaTitle: "Let coding agents work TermHQ panes over MCP — TermHQ"
 weight: 61
 description: "Connect Claude Code, Codex and other agents to TermHQ, so they can see and work its panes, and decide what each one may do."
 ---

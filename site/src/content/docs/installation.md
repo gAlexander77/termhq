@@ -1,5 +1,6 @@
 ---
 title: "Installation"
+metaTitle: "Install TermHQ on Windows and macOS"
 weight: 20
 description: "Install TermHQ on Windows or macOS, what to expect from SmartScreen and Gatekeeper, and how updates work."
 ---

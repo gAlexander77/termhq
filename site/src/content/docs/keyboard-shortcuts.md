@@ -1,5 +1,6 @@
 ---
 title: "Keyboard shortcuts"
+metaTitle: "TermHQ keyboard shortcuts and rebinding"
 weight: 80
 description: "Every default shortcut in TermHQ, how to rebind them, and how conflicts with terminal programs are resolved."
 ---

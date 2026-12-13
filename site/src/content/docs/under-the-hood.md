@@ -1,7 +1,7 @@
 ---
 title: "Under the hood"
 weight: 95
-description: "What TermHQ is built from: a native Rust core, the OS webview instead of a bundled browser — for the interface and for browser panes alike — and first-party parts everywhere it counts."
+description: "What TermHQ is built from: a native Rust core, the OS webview instead of a bundled browser, and first-party parts everywhere it counts."
 ---
 
 TermHQ is a Rust application. The parts that touch your system — spawning

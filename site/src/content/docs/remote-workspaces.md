@@ -1,5 +1,6 @@
 ---
 title: "Remote workspaces"
+metaTitle: "Open another computer's workspaces — TermHQ"
 weight: 52
 description: "A preview: open another computer's workspaces in windows on this one, over your local network, while their shells, git, files and agents keep running on that computer."
 ---

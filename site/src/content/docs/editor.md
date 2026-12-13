@@ -1,5 +1,6 @@
 ---
 title: "The editor"
+metaTitle: "Code editor panes with VS Code keys — TermHQ"
 weight: 36
 description: "Editor panes: files as tabs, saving that cannot lose work, reading markdown, and the keys a VS Code hand already knows."
 ---

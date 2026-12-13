@@ -1,5 +1,6 @@
 ---
 title: "Theming"
+metaTitle: "Terminal themes and Open VSX import — TermHQ"
 weight: 90
 description: "Built-in themes, writing your own, theming the workbench and editor, splitting the terminal palette, and importing themes from Open VSX."
 ---

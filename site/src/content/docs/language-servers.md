@@ -1,5 +1,6 @@
 ---
 title: "Language servers"
+metaTitle: "Language server support in editor panes — TermHQ"
 weight: 38
 description: "Diagnostics, hover, completion, go-to-definition and formatting in editor panes — from language servers you install, never bundled."
 ---

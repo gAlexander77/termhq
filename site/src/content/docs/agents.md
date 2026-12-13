@@ -1,5 +1,6 @@
 ---
 title: "Running coding agents"
+metaTitle: "Run Claude Code, Codex and more side by side — TermHQ"
 weight: 60
 description: "The parts of TermHQ built specifically for running Claude Code, Codex, and other coding agents."
 ---

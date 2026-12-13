@@ -1,5 +1,6 @@
 ---
 title: "Browser panes"
+metaTitle: "Browser panes beside your terminals — TermHQ"
 weight: 35
 description: "A real web page as a pane in the grid: the OS browser engine embedded in TermHQ, with the same drag, stash, resize and maximize moves as a terminal."
 ---
