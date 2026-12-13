@@ -10,7 +10,7 @@
 }
 .signal::before {
   content: ""; width: 7px; height: 7px; border-radius: 50%;
-  background: var(--ok); box-shadow: 0 0 0 4px #9fcaac12, 0 0 13px #9fcaac77;
+  background: var(--fg); box-shadow: 0 0 0 4px #ffffff12, 0 0 13px #ffffff55;
 }
 .hero-copy h1 {
   font-size: clamp(3rem, 5.6vw, 4.55rem); font-weight: 550;
@@ -54,7 +54,7 @@
   border: 1px solid var(--line); border-radius: 18px;
 }
 .workflow-label { display: flex; align-items: center; gap: 10px; margin-bottom: 32px; font: 12px var(--mono); color: var(--muted); }
-.workflow-label span { color: var(--ok); }
+.workflow-label span { color: var(--fg); }
 .workflow h3 { font-size: clamp(21px, 1.9vw, 26px); letter-spacing: -.04em; font-weight: 540; }
 .workflow p { font-size: 15px; color: var(--muted); margin-bottom: 26px; }
 .text-link { color: var(--dim); }
@@ -80,7 +80,7 @@
 .shortcut-platform legend { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
 .shortcut-platform label { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); cursor: pointer; font-size: 14px; }
 .shortcut-platform label:has(:checked) { color: var(--fg); background: var(--panel-2); border-color: var(--line-strong); }
-.shortcut-platform input { accent-color: var(--ok); margin: 0; }
+.shortcut-platform input { accent-color: var(--fg); margin: 0; }
 .keys-mac { display: none; }
 .shortcut-switcher:has(input[value="mac"]:checked) .keys-windows { display: none; }
 .shortcut-switcher:has(input[value="mac"]:checked) .keys-mac { display: grid; }
@@ -167,7 +167,7 @@
   box-shadow: var(--surface-shadow);
 }
 .demo-browser label span { font: 12px var(--mono); }
-.demo-browser label:has(:checked) span { color: var(--ok); }
+.demo-browser label:has(:checked) span { color: var(--fg); }
 .recordings .clip figcaption { color: var(--muted); font-size: 15px; margin-top: 18px; min-height: 3em; }
 .recordings > div { display: none; }
 .demo-browser:has(label:nth-of-type(1) :checked) .recordings > :nth-child(1),
@@ -185,5 +185,5 @@
   .demo-browser fieldset { grid-template-columns: 1fr 1fr; }
   .demo-browser label { background: var(--panel); font-size: 13px; line-height: 1.4; padding: 12px; }
   .demo-browser label span { display: none; }
-  .demo-browser label:has(:checked) { border-color: var(--ok); }
+  .demo-browser label:has(:checked) { border-color: var(--muted); }
 }

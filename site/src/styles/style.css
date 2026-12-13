@@ -1,5 +1,5 @@
 :root {
-  /* Desktop Default theme, including the semantic success color. */
+  /* Desktop Default theme. */
   --bg: #080808;
   --panel: #101010;
   --panel-2: #191919;
@@ -11,7 +11,6 @@
   --line-strong: #ffffff29;
   --button: #e7e7e7;
   --button-ink: #101010;
-  --ok: #9fcaac;
   --surface: linear-gradient(145deg, rgba(255,255,255,.035), transparent 65%), var(--panel);
   --surface-shadow: inset 0 1px 0 rgba(255,255,255,.045), 0 12px 32px rgba(0,0,0,.12);
 
@@ -271,7 +270,7 @@ a.cell:focus-visible { outline-offset: 3px; }
 }
 .docs-side-dot {
   width: 6px; height: 6px; border-radius: 50%; flex: none;
-  background: var(--ok); box-shadow: 0 0 12px #9fcaac70;
+  background: var(--fg); box-shadow: 0 0 12px #ffffff55;
 }
 .docs-nav-group { padding: 7px 0 2px; }
 .docs-nav-reference { margin-top: 7px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.07); }
@@ -446,7 +445,7 @@ h2:hover .anchor, h3:hover .anchor, .anchor:focus { opacity: 1; }
 .toc-rail a[aria-current="location"] { color: var(--fg); font-weight: 550; }
 .toc-rail a[aria-current="location"]::before {
   content: ""; display: inline-block; width: 5px; height: 5px; margin: 0 6px 2px 0;
-  border-radius: 50%; background: var(--ok);
+  border-radius: 50%; background: var(--fg);
 }
 @media (min-width: 1400px) {
   .docs-with-toc { max-width: 1380px; grid-template-columns: 236px minmax(0, 1fr) 180px; gap: 40px; }
