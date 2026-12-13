@@ -17,12 +17,13 @@ the shells inside them are not owned by the window.
 
 <figure class="clip"><video class="clip-video" src="/media/clips/18-shell-picker-and-favorites.mp4" poster="/media/clips/18-shell-picker-and-favorites.jpg" width="1280" height="720" muted loop playsinline preload="none" controls aria-label="Opening Command Prompt from the shell picker, then a favorite folder."></video><figcaption>Opening Command Prompt from the shell picker, then a favorite folder.</figcaption></figure>
 
-The shell launcher in the title bar is one button with two halves. The **+**
-and your default shell's name open another pane running that shell. The arrow
-beside them opens a list of every shell TermHQ found on your machine:
+The terminal button in the title bar is one button showing a terminal icon.
+A click opens another pane running your default shell. A right-click, or
+<kbd>↓</kbd> with the keyboard on the button, opens a list of every shell
+TermHQ found on your machine:
 PowerShell 7, Windows PowerShell, Command Prompt, Git Bash and each WSL
 distribution on Windows; whatever `/etc/shells` reports on macOS. Your default
-shell is marked **Default**, with its shortcut beside it. Set apart below the
+shell comes first, marked **Default**, with its shortcut beside it. Set apart below the
 shells come **Browser**, when the title bar's globe is turned off, and, once
 **Settings → SSH → SSH connections** is on, **Connect via SSH…**, which opens a
 connection to another machine as a pane — see [SSH connections](/docs/ssh/).
@@ -40,8 +41,10 @@ grid controls as a terminal. Terminals and editors can also
 [move to another open workspace](/docs/workspaces/#moving-a-pane-to-another-workspace)
 from their header menus, carrying the running process or unsaved text with them.
 
-With no panes open, the start panel offers **New terminal**, **Find a command**,
-**Workspaces**, and your favorite directories. If your panes are all stashed,
+With no panes open, the start screen shows the TermHQ mark over a stack of
+glass panes in your theme's colors, with a card for each way to begin — **New
+terminal**, **Find a command** and **Workspaces** — and your favorite
+directories. <kbd>Enter</kbd> opens the first card. If your panes are all stashed,
 it points you back to the shelf. Workspace selection also lives at the far
 right of the bottom status bar, beside Stash.
 
@@ -50,7 +53,7 @@ right of the bottom status bar, beside Stash.
 The **star** in the title bar is always available. With no favorites saved,
 it opens **Add favorite folders**. Choose one or more folders in the system
 folder picker, drop folders onto the card, or select suggestions from the
-terminals open in this window. The empty start panel's **Add favorite
+terminals open in this window. The start screen's **Add favorite
 folders** button and <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd>
 (<kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> on macOS) open it too.
 
@@ -74,10 +77,11 @@ hides the sidebar. Its **Files** tab is a file tree and its **Git** tab is
 focused pane's, so they follow you from one project to the next.
 
 The path at the top of the sidebar is how you move around: click a parent
-folder to browse there, click the current folder to type a path, or copy the
-whole path with the button beside it. While you browse, **Follow**, on the
-line under the path, takes the sidebar back to the focused pane, and the pin
-at the end of that line holds Files and Git on one folder whatever you focus. Above the tree, small tools
+folder to browse there, click the current folder to type a path, or right-click
+any part of it for **Copy path**. While you browse, **Follow**, at the end of
+the path, takes the sidebar back to the focused pane, and the pin beside it,
+in outline while the sidebar follows and filled once pinned, holds Files and
+Git on one folder whatever you focus. Above the tree, small tools
 make a new file or folder, find files by name, fold every folder and refresh
 the tree. A folder that is slow to read shows a single thin progress line
 until it arrives.

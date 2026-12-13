@@ -18,7 +18,7 @@ actually running and clears after that agent exits.
 
 **Settings → Agents → Show active agent icons** is on by default. Turn it off
 to remove these marks. The window's agent checks stop with them, unless the
-[agents sidebar](#the-agents-sidebar-preview) or
+[agents sidebar](#the-agents-sidebar) or
 [reopening agents after a restart](#agents-after-a-restart) still uses them.
 Detection uses local
 process ownership, rather than terminal titles or text printed by a command.
@@ -261,18 +261,29 @@ default quiet period is 10 seconds; increase **Quiet seconds before badge** in
 **Settings → Agents** if an agent is being flagged during normal pauses. That
 threshold also applies to waiting notices.
 
-## The agents sidebar (preview)
+## The agents sidebar
 
-The agents sidebar is a preview, still being worked on, and off until you turn
-it on in **Settings → Agents → Agents sidebar (preview)**. Until then you won't
-see any of it: no button in the title bar, no sidebar and no status dots, and
-its two commands in the palette say where to turn it on.
+The agents sidebar is on by default, and **Settings → Agents → Agents
+sidebar** turns it off. Off, you won't see any of it: no agents button in the
+title bar, no sidebar and no agent status on pane icons, and its two commands
+in the palette are refused and say where to turn it on. If you had it off
+while it was a preview, the update to 0.3.10 turned it on once; turn it off
+after that and it stays off.
 
-Once it is on, a button in the title bar shows and hides a second sidebar, on
-the side the Files and Git sidebar is not. **Settings → General → Sidebar
-side** swaps the two. The button also counts the agents in this workspace that
-are blocked or done, so it tells you someone needs you while the sidebar is
-closed.
+The sidebar itself stays closed until you open it. The agents button in the
+title bar shows and hides it, as does **Settings → Agents → Show the agents
+sidebar**. It is a second sidebar, on the side the Files and Git sidebar is
+not, and **Settings → General → Sidebar side** swaps the two. The button also
+counts the agents in this workspace that are blocked or done, so it tells you
+someone needs you while the sidebar is closed. **Settings → Agents → Show the
+count on the agents icon** takes the number off; the button's tooltip still
+says how many agents want you.
+
+Right-click the button, or press <kbd>↓</kbd> with the keyboard on it, for a
+menu: **Show agents sidebar** (or **Hide agents sidebar**) and **View agent
+usage**, which opens the [usage popup](#agent-usage-preview) over the corner
+of the panes without opening the sidebar. A
+[server workspace](/docs/remote-workspaces/)'s window has no menu.
 
 Under the sidebar's title, **Current** and **All workspaces** choose what it
 lists. **Current**, the default, is every agent running in this workspace,
@@ -303,8 +314,18 @@ took. Click a row to go to the pane, off the stash shelf if it was there.
 A row in another workspace takes you to that workspace: its window comes to
 the front if it has one, and otherwise this window
 [switches to it](/docs/workspaces/), on that agent's pane. Looking at a done
-agent's pane settles it to idle. Each agent pane's header carries a dot for
-its state as well.
+agent's pane settles it to idle.
+
+Each agent's pane shows its state as well, on the icon at the left of its
+header. While the agent works, a reflection flows upward through the icon;
+once it is done, the icon glows steadily in the theme's attention color. A
+blocked or failed agent's icon keeps its usual colors unless you turn on
+**Warning and error glows** in **Settings → Agents → Terminal icons**; the
+sidebar and the icon's tooltip report both either way. The same settings hold
+**Working icon speed**, from **Off**, a steady glow, up to 200%, and **Done
+glow brightness**, from 0 to 100%, where 0 turns the glow off. With
+**Settings → Appearance → Chrome finish on logo** off, a working agent's icon
+keeps solid theme colors, with no reflection.
 
 A blocked agent is a card with its whole question. When Claude Code asks for
 permission to run something, the card has **Allow once** and **Deny**. They
@@ -346,8 +367,8 @@ when it reports its state itself. Any program can report its state, with
 <span id="antigravity-cli-status"></span>
 
 Antigravity CLI (`agy`) says what it is doing through its hooks instead.
-**Settings → Agents → Antigravity CLI status hooks**, there while the sidebar
-preview is on, has an **Add** button that writes TermHQ's entry into
+**Settings → Agents → Antigravity CLI status hooks**, there while the agents
+sidebar is on, has an **Add** button that writes TermHQ's entry into
 Antigravity's `~/.gemini/config/hooks.json`, beside any hooks of your own, and
 **Remove** takes it out again. If that file isn't valid JSON, TermHQ leaves it
 alone and says why. An `agy` session you start after that reports to the
@@ -365,6 +386,8 @@ workspace. Switch a window to another workspace and back, and the sidebar
 shows what changed meanwhile: an agent that finished while you were away is
 **Done**, and one you had already seen finish stays **Idle**. A workspace you
 open again starts from each agent's last report, rather than from nothing.
+With **All workspaces** on, the sidebar holds still through the switch, and
+the workspace you open shows its agents at once.
 
 <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd> (<kbd>⌘</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd>
 on macOS) shows and hides the sidebar: **Agents: Toggle the agents sidebar**.
@@ -375,12 +398,14 @@ one.
 ## Agent usage (preview)
 
 How much have your agents used today, and how close are you to a plan's
-limit? The agents sidebar's **Usage** button opens **Agent usage**, a popup
-beside the sidebar that answers both. It is a preview, and off until you turn
-it on: **Turn on usage tracking** in the popup, or **Settings → Agents → Agent
-usage tracking (preview)**. The button lives in the sidebar, so the
-[sidebar preview](#the-agents-sidebar-preview) needs to be on as well. A
-server workspace's window has no **Usage** button.
+limit? **Agent usage** is a popup that answers both. The
+[agents sidebar](#the-agents-sidebar)'s **Usage** button opens it beside the
+sidebar, and **View agent usage**, in the menu of the title bar's agents
+button, opens the same popup over the corner of the panes with the sidebar
+still closed. It is a preview, and off until you turn it on: **Turn on usage
+tracking** in the popup, or **Settings → Agents → Agent usage tracking
+(preview)**. Both ways in go away with **Settings → Agents → Agents sidebar**
+off. A server workspace's window has no **Usage** button and no menu.
 
 ### Tokens, from local logs
 
@@ -499,11 +524,13 @@ choosing **Update and restart**; see [Updating](/docs/installation/#updating).
 A restart of your computer, or an update, ends the agents in your terminals.
 The terminals come back as new shells in the same folders, and TermHQ
 remembers which agent ran in each. At the next launch it asks **Reopen 2
-agents?**, listing each agent with its folder and the command it will be
-started with. **Reopen** starts each one again in the terminal it ran in, with
-its launcher's command, as clicking its launcher there would; **Not now**
-leaves the terminals as they are; **Always reopen** does it now and from then
-on without asking.
+agents?**, listing each agent with its mark, its terminal's folder and the
+full command it will be started with. **Reopen all** (**Reopen**, for a single
+agent) starts each one again in the terminal it ran in, with its launcher's
+command, as clicking its launcher there would; **Skip** keeps the terminals
+as they are. Check **Always reopen agents** before you reopen, and TermHQ does
+it from then on without asking. The offer waits for one of the two buttons: a
+click outside it or <kbd>Esc</kbd> no longer dismisses it.
 
 Each agent starts a new conversation rather than resuming the one it had.
 **Settings → Agents → After a restart → Reopen agents** chooses **Ask** (the

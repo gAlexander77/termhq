@@ -159,9 +159,14 @@ Keys are camelCase.
   <kbd>Ctrl</kbd>+<kbd>B</kbd> (<kbd>⌘</kbd>+<kbd>B</kbd> on macOS) are the same
   switch, and wherever you leave it is where the next launch starts. It also
   follows the grid on its own: the file tree reads the focused terminal's
-  directory, so it leaves when your last terminal does and comes back with the
-  next one. Switching it off yourself outranks that — it then stays shut,
-  including while you move between terminals, until you switch it back on.
+  directory, so it leaves when your last terminal does, and the next one does
+  not bring it back until you open it again. Switched off by hand, it stays
+  shut as well, including while you move between terminals, until you switch
+  it back on.
+- **Keep sidebars open on an empty workspace** — default off. Without it, when
+  a workspace's last pane closes, both sidebars close, and the next pane does
+  not bring them back: open them with their buttons or shortcuts. On, an empty
+  workspace neither closes them nor keeps them shut.
 - **Sidebar side** — left or right. The sidebar button in the title bar mirrors
   itself to show which side the sidebar occupies.
 - **Sidebar extra width** — gives the Files and Source Control sidebar more
@@ -259,6 +264,8 @@ in, and it is not synced to windows already open.
   Marketplace & installed…**: a page inside Settings for theme packs from Open
   VSX. The **Appearance** link at its top, or <kbd>Esc</kbd>, returns to
   Appearance.
+- **Chrome finish on logo** — default on. Off gives the start screen's logo
+  and working agent icons solid theme colors, with no reflection.
 - **Background** — a picture, a GIF or a looping video behind your terminals.
   The card shows your backgrounds as tiles: **None**, each one you have added,
   and **Add…**, which copies a file into your `backgrounds/` folder and applies
@@ -577,16 +584,28 @@ after a restart, agent launchers and Open in IDE:
   still look for agents in this window's terminals.
   See [Recognizing a running agent](/docs/agents/#recognizing-a-running-agent)
   for supported destinations and limits.
-- **Agents sidebar (preview)** — default off. Turns on
-  [the agents sidebar](/docs/agents/#the-agents-sidebar-preview): its button
-  in the title bar, the status dots in pane headers and its two commands, and
-  shows four more rows in the card. **Show the agents sidebar** opens or closes it, as the
+- **Working icon speed** — in the same **Terminal icons** card: how fast the
+  reflection moves up a working agent's pane icon, from **Off**, a steady
+  glow, to 200%. Default 100%.
+- **Done glow brightness** — the glow behind a finished agent's pane icon, 0
+  to 100%, default 100%. 0 turns the glow off.
+- **Warning and error glows** — default off. On, a pane's icon glows when its
+  agent is blocked or has failed. The agents sidebar always shows these.
+- **Agents sidebar** — default on. Off takes away
+  [the agents sidebar](/docs/agents/#the-agents-sidebar): its button in the
+  title bar, the sidebar itself, the agent status on pane icons and its two
+  commands, which are refused. If it was off while it was a preview, the
+  update turns it on once; turned off after that, it stays off. While it is
+  on, the card shows five more rows. **Show the agents sidebar** opens or closes it, as the
   title bar's button does. Like the Files and Git sidebar it is part of a
   window's arrangement, so it is saved as the default for new windows and
   leaves other open windows alone. **Agents sidebar extra width** widens it;
   you can also drag its inner edge, and double-click the edge to reset it.
   **Turn the agents icon while agents work** (default on) turns the title
   bar's agents button while any agent is working; off, it stays still.
+  **Show the count on the agents icon** (default on) puts the number of
+  agents that want you on that button; off takes the number away, and the
+  button's tooltip still says how many.
   **Antigravity CLI status hooks** has **Add**, which writes a TermHQ entry
   into Antigravity CLI's `~/.gemini/config/hooks.json`, beside any hooks of
   your own, so `agy` reports working, blocked, done and error to the sidebar;
@@ -840,18 +859,21 @@ and create worktrees. These settings tune its defaults:
   pick one they stay hidden entirely, because vim in PowerShell helps nobody.
 
 Whether the sidebar shows, and its side and width, are under **General**.
-Files and Git share one header under their tabs. Its first line is the folder:
-a folder button to choose another, the path, and a button that copies it. The
-path stays on one line. Click a parent folder to browse there, or the current
-one to type a path, which <kbd>Enter</kbd> checks and opens and <kbd>Esc</kbd>
-puts back; a right-click on any folder in it offers that folder's actions. A
+Files and Git share one header under their tabs. It is one line, the folder:
+a folder button to choose another, the path, and the pin at its end. The path
+has no box until you click it to type. Click a parent folder to browse there,
+or the current one to type a path, which <kbd>Enter</kbd> checks and opens and
+<kbd>Esc</kbd> puts back; a right-click on any folder in it, or on the empty
+space after it, offers that folder's actions, **Copy path** among them. A
+folder's row in the tree has **Copy path** in its right-click menu too. A
 deep path folds its middle folders into a `…` button whose menu lists them.
 
-The line under the path says what the sidebar is following: the focused pane,
-or **Browsing folders** once you have gone elsewhere, with **Follow** to return
-to the focused pane's folder. The thumbtack at its end pins both tabs: Files
-stays on its folder and Git on that folder's repository, and the line reads
-**Pinned** until you click it again.
+The pin's tooltip says what the sidebar is following: the focused pane, by
+name, or **Browsing folders** once you have gone elsewhere, when a **Follow**
+button appears beside the pin to return to the focused pane's folder. The pin
+holds both tabs: Files stays on its folder and Git on that folder's
+repository. It is drawn in outline while the sidebar follows and filled once
+pinned, and its tooltip reads **Pinned** until you click it again.
 
 On the Files tab, one toolbar sits above the tree: a button carrying
 Obsidian's mark that opens the vault, first and only when the folder is an

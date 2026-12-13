@@ -39,7 +39,7 @@ stashed panes; temporary recovery controls do not split the two.
 closes it. You can also choose **Workspaces** from the command palette.
 
 On Windows and Linux, plain <kbd>Ctrl</kbd>+<kbd>W</kbd> opens it too, from a
-terminal or the welcome panel, as long as **Workspaces** keeps its default
+terminal or the start screen, as long as **Workspaces** keeps its default
 shortcut. Give **Workspaces** another shortcut, or none, in **Settings →
 Shortcuts** and <kbd>Ctrl</kbd>+<kbd>W</kbd> goes back to the shell; see
 [Keyboard shortcuts](/docs/keyboard-shortcuts/#five-defaults-that-take-a-key-from-your-shell).
@@ -294,9 +294,10 @@ workspace, so that is what you get.
 ## What a new workspace opens with
 
 One terminal, in your default shell. **Settings → Workspaces → Open a terminal in
-new workspaces** turns that off, and a new workspace then opens on the welcome
-panel instead: **New terminal**, **Find a command**, **Workspaces**, and any
-favorite directories. You can choose where to work before starting a shell.
+new workspaces** turns that off, and a new workspace then opens on the start
+screen instead, with a card for each way to begin — **New terminal**, **Find a
+command** and **Workspaces** — and any favorite directories. You can choose
+where to work before starting a shell.
 
 If all your panes are stashed, the empty view points you back to the stash shelf
 instead of making the workspace look as though it has lost them.

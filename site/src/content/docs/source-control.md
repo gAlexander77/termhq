@@ -16,28 +16,33 @@ off).
 To look at another repository without focusing a pane in it, browse there from
 the path: click a parent folder, click the current folder to type a full path
 (<kbd>Enter</kbd> opens it, <kbd>Esc</kbd> cancels), or use the folder button
-to choose one. The copy button beside the path copies it whole. The Git panel,
-its tab's count and the palette's Git actions all move to the folder you
-browse to, and the line under the path, which normally names the pane it
-follows, reads **Browsing folders**. **Follow** on that line returns to the
-focused pane's folder, as focusing another pane or changing directory in the
-focused one also does.
+to choose one. To copy the path, right-click any part of it, or the empty
+space after it, and choose **Copy path**. The Git panel, its tab's count and
+the palette's Git actions all move to the folder you browse to, and the
+tooltip of the pin at the end of the path, which normally names the pane the
+sidebar follows, reads **Browsing folders**. A **Follow** button appears
+beside the pin and returns to the focused pane's folder, as focusing another
+pane or changing directory in the focused one also does.
 
 A browser pane or an [SSH pane](/docs/ssh/) has no local folder, so the panel
 does not follow one: while it has focus, the sidebar stays on the folder it
-was showing. The pin at the end of the line under the path holds Files and Git
-on the current folder whatever you focus; the line reads **Pinned** until you
-click the pin again.
+was showing. The pin at the end of the path holds Files and Git on the current
+folder whatever you focus. It is drawn in outline while the sidebar follows
+the focused pane and filled once pinned, and its tooltip reads **Pinned**
+until you click it again.
 
-At the top of the panel, one band holds the repository's name, its branch, and
-the sync controls. Under it are two views:
+At the top of the panel, one row holds the branch, the sync controls and the
+**History** button. The path above the tabs names the folder, and the branch's
+tooltip names the repository. Under that row:
 
-- **Changes** is the working view: changed files, staging, commits, conflicts,
-  stashes and worktrees.
+- The panel itself is the working view: the commit box, changed files,
+  staging and conflicts.
 - **History** opens the commit graph and its search and file-history tools.
+- A strip at the bottom of the panel opens the repository's stashes and
+  worktrees.
 
-The refresh button beside those two reads the repository again right away
-instead of waiting for the next check.
+The refresh button at the end of that strip reads the repository again right
+away instead of waiting for the next check.
 
 ## Review and stage changes
 
@@ -54,7 +59,8 @@ open the file, discard, stage or unstage. Right-click any row for the full set �
 **Open the diff**, **Open the file**, **Stage** or **Unstage**, **Discard
 changes…**, **File history**, **Copy path**, and **Reveal in File Explorer**
 (**Reveal in Finder** on macOS). Hover or focus a group's header for its bulk
-actions, drawn as icons: stage all, unstage all and discard all.
+actions, drawn as icons: stage all, unstage all and discard all, with stash
+beside them on **Changes**.
 
 The file list takes a single Tab stop: the arrow keys, <kbd>Home</kbd> and
 <kbd>End</kbd> walk its rows, and <kbd>Enter</kbd> opens the one you are on. A
@@ -83,34 +89,38 @@ a whole.
 
 ## Commit what you staged
 
-The main **Commit** button records exactly what is in **Staged Changes**, and
-shows how many changes that is. <kbd>Ctrl</kbd>+<kbd>Enter</kbd>
-(<kbd>⌘</kbd>+<kbd>Enter</kbd> on macOS), shown beside the button, commits
-from the message box without reaching for the pointer. The box starts at one
-line and grows with your message, up to eight.
+The commit box is one line: the message field, with the commit button and its
+menu arrow at the end. The button, a check mark with the number of staged
+changes, records exactly what is in **Staged Changes**.
+<kbd>Ctrl</kbd>+<kbd>Enter</kbd> (<kbd>⌘</kbd>+<kbd>Enter</kbd> on macOS),
+named in the button's tooltip, commits from the message box without reaching
+for the pointer. The box grows with your message, up to eight lines.
 
-While a commit runs — your hooks, a signing prompt — the button reads
-**Committing…** and the box is read-only, so the same commit cannot start twice.
-A finished commit shows as a brief note rather than a banner.
+While a commit runs — your hooks, a signing prompt — the button spins and the
+box is read-only, so the same commit cannot start twice. A finished commit
+shows as a brief note rather than a banner.
 
-If the repository cannot be committed, the reason appears below the box — for
-example, nothing is staged, conflicts remain, or an operation is in progress.
-Beside "nothing staged", **Stage all and commit** does both at once. The menu
-beside Commit also offers:
+If the repository cannot be committed, the reason prints under the box once
+you have written a message — for example, nothing is staged, conflicts remain,
+or an operation is in progress. Before that, the disabled button's tooltip
+says why. Beside "nothing staged", **Stage all and commit** does both at once.
+The menu arrow beside the button also offers, each with its icon:
 
-- **Commit All (stage everything first)** — stages every change, untracked
+- **Commit all** (stages everything first) — stages every change, untracked
   files included, then commits it.
-- **Amend Last Commit** — switches the box to amending, marked by a chip above
+- **Amend last commit** — switches the box to amending, marked by a chip above
   it. An empty box gets the last commit's message, and a note warns that a
   commit you already pushed will need a force push. The chip's **×** returns to
   a normal commit and brings back the draft you had before.
-- **Undo Last Commit** — asks first, then removes the latest commit while
+- **Undo last commit** — asks first, then removes the latest commit while
   leaving all of its changes staged. Your files are not lost; the commit's
   message returns to an empty box, and a draft you were writing is kept.
 
 ## Browse history
 
-Choose **History** to see the repository's commit graph. Each row shows its
+Click **History** in the panel's header to open the repository's commit graph
+over the panes. The button stays pressed while History is open, and
+<kbd>Esc</kbd> walks back. Each row shows its
 branches and tags — two at most, then a count such as **+2** — its author with
 their picture, the message, and a relative time. The header counts what is
 loaded, such as "100+ commits" while there is more to scroll to. The arrow keys
@@ -156,7 +166,7 @@ file's right-click menu in the Files panel.
 
 ## Branches and syncing
 
-Click the branch in the top band for a searchable picker, with **Local** and
+Click the branch at the start of the header for a searchable picker, with **Local** and
 **Remote** branches in sections of their own and the most recently committed
 first by default (**Settings → Git → Branch order**). Each row shows its last
 commit's subject, and the branch you are on is badged **current**. From it you
@@ -172,9 +182,10 @@ second, explicit time. If uncommitted changes block a switch, the message that
 says so offers **Stash and switch**: it stashes them, untracked files too,
 switches, and leaves the stash in the list.
 
-Fetch, pull, and push sit at the end of the top band, with ahead and behind
-counts when there is something to push or pull. **Fetch** has an icon of its
-own, and each of them spins while it runs. The counts are only as fresh as the
+**Pull** and **Push** follow the branch in the header, each with the number of
+commits it would move — those you are behind and those you are ahead — when
+there is something to pull or push. **Fetch** comes after them, and each of
+the three spins while it runs. The counts are only as fresh as the
 last fetch, so their tooltips say when that was — and **Pull** stays enabled even
 when the last count said there was nothing to pull. **Push** is disabled when
 there is nothing to push. A branch without
@@ -216,12 +227,16 @@ you trust.
 
 ## Stashes
 
-Stash your working changes with **Stash…** on the **Changes** header — it
-appears only when there is something to stash — or with "Git: Stash Changes" in
-the command palette. The message is optional, and the **untracked** box starts
-checked, so files Git is not tracking yet go into the stash too.
+Stash your working changes with the stash icon on the **Changes** header — it
+appears beside discard all and stage all when you hover or focus the header —
+or with "Git: Stash Changes" in the command palette. The message is optional,
+and the **untracked** box starts checked, so files Git is not tracking yet go
+into the stash too.
 
-The **Stashes** section lists what you have. Expand a stash to review its files,
+Once the repository has a stash, the strip at the bottom of the panel shows a
+button that counts them, such as **2 stashes**. Click it to open the list over
+the changes; <kbd>Esc</kbd> or a click elsewhere closes it. Expand a stash to
+review its files,
 untracked ones included, and open their diffs, then apply, pop, or drop it. Each
 action works on exactly the stash you picked: if the list changed since it was
 shown, TermHQ reads it again and asks you to try once more instead of touching a
@@ -230,7 +245,10 @@ else.
 
 ## Worktrees
 
-The **Worktrees** section lists the repository's working folders. **add
+The **Worktrees** button in the strip at the bottom of the panel, which reads
+**3 worktrees**, for example, when the repository has more than one, opens the
+list of the repository's working folders over the changes; <kbd>Esc</kbd> or a
+click elsewhere closes it. **add
 worktree…** creates one on a new branch: type the branch name and the folder
 beside it fills in to match, until you edit the folder yourself. <kbd>Enter</kbd>
 creates it, and the button reads **Creating…** while Git works. Every other
@@ -260,7 +278,7 @@ keyboard shortcut by default, so they take no keys away from your shells.
 keyboard in the panel — in the message box, the branch picker or the stash
 form — so you can type right away.
 
-When Git refuses an action, the message appears beneath the repository header
+When Git refuses an action, the message appears beneath the panel's header
 with a plain-language summary and suggested next step, and its text can be
 selected and copied. Expand it when you need Git's complete response. Background
 fetch failures stay quiet while their ahead/behind counts are marked **stale**,
@@ -302,7 +320,9 @@ Windows git.
   followed by <kbd>Enter</kbd> changes nothing.
 - A bare repository is named as one: the panel says it has no working tree to
   show.
-- A clean working tree says so, and offers **View history**.
+- A clean working tree shows a check mark, **No changes** and **The working
+  tree is clean.**, centered, with a **View history** link and no empty
+  Changes header.
 
 ## Elsewhere in the app
 

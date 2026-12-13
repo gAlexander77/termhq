@@ -244,7 +244,7 @@ or exited, and brings them into view.
 
 ## Reporting to the agents sidebar
 
-The [agents sidebar](/docs/agents/#the-agents-sidebar-preview) knows what
+The [agents sidebar](/docs/agents/#the-agents-sidebar) knows what
 Claude Code and Codex are doing because they say so. Any agent or script in a
 TermHQ terminal can say so too, with `report`, as a tool or as the command:
 

@@ -10,6 +10,75 @@ versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Nothing yet.
 
+## 0.3.10 — 2026-12-13
+
+### Added
+
+- **The agents sidebar is out of preview.** The agents button is in the title
+  bar by default, and **Settings → Agents → Agents sidebar** turns it off. If
+  it was off while it was a preview, this update turns it on once; turn it
+  off and it stays off. The sidebar itself stays closed until you open it.
+  See [Agents](/docs/agents/).
+- **Agent usage from the title bar.** Right-click the agents button, or press
+  <kbd>↓</kbd> with the keyboard on it, for a menu: show or hide the sidebar,
+  or **View agent usage**. That opens the usage popup over the corner of the
+  panes without opening the sidebar.
+- **Agents show their state on the pane icon.** A working agent's icon carries
+  a reflection that flows upward, and a finished agent's icon glows in the
+  theme's attention color. The dot beside the pane's title is gone.
+  **Settings → Agents → Terminal icons** has **Working icon speed**, from a
+  steady glow to 200%, **Done glow brightness**, and **Warning and error
+  glows** for an agent that is blocked or has failed, which is off by default.
+- **Hide the count on the agents button.** **Settings → Agents → Show the
+  count on the agents icon** takes the number off the title bar's agents
+  button. Its tooltip still says how many agents want you.
+- **Keep the sidebars open on an empty workspace.** A new switch in
+  **Settings → General**, off by default. See *Changed* below for what the
+  sidebars do without it.
+- **Chrome finish on logo.** **Settings → Appearance** can turn off the
+  metallic finish and its reflection on the TermHQ logo and on working agent
+  icons, leaving solid theme colors.
+
+### Changed
+
+- **A new start screen.** An empty workspace opens on the TermHQ mark over a
+  stack of glass panes, in your theme's colors, with a card for each way to
+  begin. <kbd>Enter</kbd> opens the first card.
+- **Source Control has more room.** The Git tab's header is one row: the
+  branch, pull and push with the number of commits each would move, fetch,
+  and **History**. The commit box is one line that grows as you write, with
+  its button at the end. Stashes and worktrees open from a strip at the
+  bottom, so the list holds changes only, and a clean repository says **No
+  changes**. Every action works as before. See
+  [Source control](/docs/source-control/).
+- **The sidebar's folder is one line.** The pin sits at the end of the path,
+  and its tooltip says whether the sidebar is following a pane or pinned.
+  Right-click any part of the path, or a folder in the tree, for **Copy
+  path**.
+- **One terminal button.** Click the terminal icon in the title bar for your
+  default shell. Right-click it, or press <kbd>↓</kbd> with the keyboard on
+  it, to choose another; the menu lists your default first.
+- **Sidebars stay closed after the last pane closes.** When a workspace's last
+  pane closes, both sidebars still close, and the next pane no longer brings
+  them back. Open them with their buttons or shortcuts.
+- **The offer to reopen agents says more.** At launch it shows each agent's
+  mark, folder and command. **Skip** keeps the terminals, **Reopen** starts
+  fresh sessions and can remember that choice, and a click outside or
+  <kbd>Esc</kbd> no longer dismisses it.
+- **Swapping panes shows where they land.** Dragging a pane over another
+  shows the same tinted preview as a move or a resize.
+- **The agents sidebar holds still through a workspace switch.** With **All
+  workspaces** on, it no longer fades out and back, and the workspace you
+  open shows its agents at once.
+
+### Fixed
+
+- **No scrollbar flash while a sidebar slides.** The start screen no longer
+  shows a horizontal scrollbar for a moment as a sidebar opens or closes.
+- **The agents sidebar's count and switch line up.** The count sits in the
+  middle of its circle, and **Current** and **All workspaces** are equal
+  halves.
+
 ## 0.3.9 — 2026-12-12
 
 ### Added
@@ -146,7 +215,7 @@ Nothing yet.
   how long ago it finished. A working agent's row shows the last thing it did,
   read from its pane (Claude Code and Codex), and a finished one says how long
   its turn took. Under the title, a bar shows how many agents are in each
-  state. See [The agents sidebar](/docs/agents/#the-agents-sidebar-preview).
+  state. See [The agents sidebar](/docs/agents/#the-agents-sidebar).
 - **Answer an agent from the sidebar.** A blocked agent is a card with its
   whole question. When Claude Code asks permission to run something, the card
   has **Allow once** and **Deny**, which answer the prompt in its pane. Any
@@ -191,7 +260,7 @@ Nothing yet.
   not when one is waiting for you. Two new commands, **Agents: Toggle the agents
   sidebar** and **Agents: Go to the next agent**, have no shortcut until you
   assign one. It's still being worked on, and covers one workspace for now.
-  See [The agents sidebar](/docs/agents/#the-agents-sidebar-preview).
+  See [The agents sidebar](/docs/agents/#the-agents-sidebar).
 
 ### Fixed
 

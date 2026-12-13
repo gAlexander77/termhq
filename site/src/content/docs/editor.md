@@ -293,7 +293,7 @@ repository.
 
 Wandering the tree yourself is respected: nothing yanks the view back until the
 file you are editing actually changes. Browse to another folder from the path
-at the top of the sidebar, and **Follow**, on the line under the path, brings
+at the top of the sidebar, and **Follow**, at the end of the path, brings
 the view back to the file's repository. **Settings → Editor → Files panel
 shows the repo while editing** turns it off.
 
