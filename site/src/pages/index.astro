@@ -30,15 +30,15 @@ const workflows = [
     body: "Launch your installed coding agents in separate panes. Move a running terminal to another open workspace without restarting it, and notice when an agent goes quiet and needs your attention.",
     guide: "agents",
     link: "Running coding agents",
-    clip: { name: "01-hero-four-agents", label: "Claude Code and Codex working in four TermHQ panes at once." },
+    clip: { name: "agents-in-parallel", label: "Codex and Claude Code work on separate projects above two running terminals. The Agents sidebar tracks both tasks." },
   },
   {
     id: "persistent-work",
     label: "Pick up where you left off",
     title: "Close the window. Keep working.",
-    body: "Keep each project in its own workspace. Search for one, switch to it, or close its window from the keyboard while its shells keep running. Reopen it to pick up where you left off.",
+    body: "Close a workspace while its shells keep running. Even after a reboot, you can start fresh agent sessions in their original folders with one click.",
     guide: "workspaces",
-    clip: { name: "00-hero-open-start-stash", label: "Four running agents in a workspace, two stashed and then restored." },
+    clip: { name: "reopen-agents", label: "After a restart, Reopen all launches Codex and Claude Code in their original folders." },
     link: "Organize your workspaces",
   },
   {
@@ -48,17 +48,17 @@ const workflows = [
     body: "Keep an editor and a live browser beside your terminals. Move an editor's tabs and unsaved text to another open workspace, or stay put to check your preview and review a diff.",
     guide: "panes-and-layout",
     link: "Build your workspace",
-    clip: { name: "12-code-preview-and-review", label: "An agent edits code while a browser pane previews the result and the diff is reviewed." },
+    clip: { name: "12-code-preview-and-review", label: "Preview a local dashboard beside a terminal, then review the Git diff side by side and stacked." },
   },
 ];
 
 const motion = [
-  { name: "02-start-an-agent-with-a-click", title: "Start an agent with a click.", body: "Pick Claude Code or Codex from a pane's header." },
+  { name: "02-start-an-agent-with-a-click", title: "Start an agent with a click.", body: "Open a favorite folder and launch Claude Code from the pane header." },
   { name: "04-drag-a-pane-to-swap", title: "Drag a pane to swap it.", body: "Grab a header and drop it on another pane." },
-  { name: "05-stash-agents-while-they-work", title: "Stash agents while they work.", body: "Clear the screen. Stashed agents keep running." },
-  { name: "06-waiting-notice-and-shelf-restore", title: "See who needs you.", body: "The status bar shows when a stashed agent is waiting. Bring it back in one click." },
-  { name: "20-open-a-worktree-with-the-mouse", title: "Open any worktree.", body: "Every worktree in one list, ready to open in a shell." },
+  { name: "05-stash-agents-while-they-work", title: "Stash agents while they work.", body: "Stash two agents to watch the terminals, then bring both back from the shelf." },
+  { name: "18-shell-picker-and-favorites", title: "Choose a different shell.", body: "Right-click the terminal button to open Command Prompt beside PowerShell." },
   { name: "19-grid-columns-resize-maximize", title: "Arrange it your way.", body: "Grid or columns, drag a gutter, or double-click a header to fill the window." },
+  { name: "17-command-palette-themes", title: "Switch themes.", body: "Try Aurora, Abyss and Ember from the command palette, then switch back to Default." },
 ];
 
 const features = [

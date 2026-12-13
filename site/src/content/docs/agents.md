@@ -490,7 +490,7 @@ it at rather than reflowed afterwards.
 
 ## Watching several at once
 
-<figure class="clip"><video class="clip-video" src="/media/clips/03-four-agents-fill-the-grid.mp4" poster="/media/clips/03-four-agents-fill-the-grid.jpg" width="1280" height="720" muted loop playsinline preload="none" controls aria-label="Claude Code and Codex started from pane headers, filling a four-pane grid."></video><figcaption>Claude Code and Codex started from pane headers, filling a four-pane grid.</figcaption></figure>
+<figure class="clip"><video class="clip-video" src="/media/clips/agents-in-parallel.mp4" poster="/media/clips/agents-in-parallel.jpg" width="2560" height="1440" muted loop playsinline preload="none" controls aria-label="Follow Claude Code and Codex in the Agents sidebar while two terminals keep running."></video><figcaption>Follow Claude Code and Codex in the Agents sidebar while two terminals keep running.</figcaption></figure>
 
 Tiling is the point. Agents working means panes visible, not tabs where all but
 one are hidden. There is no cap on how many — the grid keeps growing, and when

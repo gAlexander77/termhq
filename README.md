@@ -27,11 +27,7 @@ SmartScreen and macOS Gatekeeper warnings before your first launch.
 
 ## See TermHQ
 
-Coding agents, an editor, and a live browser — together in one workspace.
-
-![TermHQ on Windows in its built-in Default theme, with coding agents, an editor, and a browser side by side.](site/src/assets/screenshots/termhq-default.png)
-
-*Shown in TermHQ’s own Default theme. All screenshots were captured on Windows.*
+![TermHQ restores four stashed panes. Claude Code explains a live dashboard while two terminals run benchmarks and log requests.](.github/termhq.gif)
 
 <details>
 <summary>More theme examples: Dracula and Monokai</summary>

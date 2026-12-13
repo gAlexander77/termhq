@@ -46,7 +46,7 @@ away instead of waiting for the next check.
 
 ## Review and stage changes
 
-<figure class="clip"><video class="clip-video" src="/media/clips/16-review-the-diff.mp4" poster="/media/clips/16-review-the-diff.jpg" width="1280" height="720" muted loop playsinline preload="none" controls aria-label="Reviewing an agent's changes in the diff view."></video><figcaption>Reviewing an agent's changes in the diff view.</figcaption></figure>
+<figure class="clip"><video class="clip-video" src="/media/clips/16-review-the-diff.mp4" poster="/media/clips/16-review-the-diff.jpg" width="2560" height="1440" muted loop playsinline preload="none" controls aria-label="Move to the next change in a Git diff and switch from side-by-side to stacked view."></video><figcaption>Move to the next change in a Git diff and switch from side-by-side to stacked view.</figcaption></figure>
 
 Files are grouped as **Merge Changes**, **Staged Changes**, and **Changes**;
 click a group's header to fold it. A partly staged file appears in both staged

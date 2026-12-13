@@ -93,7 +93,9 @@ export default async function checkWebsite(page, baseURL = "http://127.0.0.1:432
 
   assert(await page.locator('.hero-actions a[href="#screenshots"]').count() === 1, "Hero leads to actual application screenshots");
   assert((await page.locator("#screenshots-title").textContent()) === "This is TermHQ.", "First recording introduces the product, not just theming");
-  assert((await page.locator(".gallery-note").textContent()).includes("VS Code themes"), "Built-in themes are distinguished from marketplace ones");
+  assert((await page.locator(".gallery-note").textContent()).includes("Compact mode"), "Overview identifies the recorded layout");
+  assert(await page.locator('#screenshots a[href="/docs/panes-and-layout/#stashing"]').count() === 1, "Overview links to the restore instructions");
+  assert(await page.locator('.recordings video[src$="17-command-palette-themes.mp4"]').count() === 1, "Theme switching has its own demo");
   const clipsOk = (els) => els.every((v) => v.muted && v.loop && v.playsInline && v.getAttribute("preload") === "none" &&
     v.getAttribute("aria-label") && v.poster && v.width / v.height === 16 / 9 &&
     (!v.offsetWidth || Math.abs(v.getBoundingClientRect().width / v.getBoundingClientRect().height - 16 / 9) < .02));

@@ -15,7 +15,7 @@ the shells inside them are not owned by the window.
 
 ## Your first panes
 
-<figure class="clip"><video class="clip-video" src="/media/clips/18-shell-picker-and-favorites.mp4" poster="/media/clips/18-shell-picker-and-favorites.jpg" width="1280" height="720" muted loop playsinline preload="none" controls aria-label="Opening Command Prompt from the shell picker, then a favorite folder."></video><figcaption>Opening Command Prompt from the shell picker, then a favorite folder.</figcaption></figure>
+<figure class="clip"><video class="clip-video" src="/media/clips/18-shell-picker-and-favorites.mp4" poster="/media/clips/18-shell-picker-and-favorites.jpg" width="2560" height="1440" muted loop playsinline preload="none" controls aria-label="Open a favorite folder, then right-click the terminal button to start Command Prompt beside PowerShell."></video><figcaption>Open a favorite folder, then right-click the terminal button to start Command Prompt beside PowerShell.</figcaption></figure>
 
 The terminal button in the title bar is one button showing a terminal icon.
 A click opens another pane running your default shell. A right-click, or

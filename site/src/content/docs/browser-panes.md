@@ -16,7 +16,7 @@ the browser you already use.
 
 ## Opening one
 
-<figure class="clip"><video class="clip-video" src="/media/clips/13-browser-pane-preview.mp4" poster="/media/clips/13-browser-pane-preview.jpg" width="1280" height="720" muted loop playsinline preload="none" controls aria-label="A browser pane previewing a local app beside the terminals."></video><figcaption>A browser pane previewing a local app beside the terminals.</figcaption></figure>
+<figure class="clip"><video class="clip-video" src="/media/clips/13-browser-pane-preview.mp4" poster="/media/clips/13-browser-pane-preview.jpg" width="2560" height="1440" muted loop playsinline preload="none" controls aria-label="Open a local dashboard in a browser pane beside the terminal."></video><figcaption>Open a local dashboard in a browser pane beside the terminal.</figcaption></figure>
 
 Three ways, all equivalent:
 
