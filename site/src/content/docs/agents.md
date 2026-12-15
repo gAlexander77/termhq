@@ -40,8 +40,9 @@ identifies a running program; it does not indicate whether a task succeeded.
 A terminal pane's header has an **✳** button listing your agent commands —
 Claude Code, Codex, OpenCode, Antigravity, Grok Build, Gemini CLI, GitHub
 Copilot CLI, Cursor CLI, Muse Code, Hermes Agent and OpenClaw out of the box.
-Like the header's other tools, it shows on the focused pane, and on any other
-pane while the pointer is over it. Picking one types its command into that
+Like the header's other tools, it shows
+[while you use the mouse in that pane](/docs/panes-and-layout/#the-pane-header).
+Picking one types its command into that
 pane's shell and hands keyboard focus back to the terminal. The menu ends with
 **Manage agents…**, which opens **Settings → Agents**.
 
@@ -283,7 +284,8 @@ says how many agents want you.
 Right-click the button, or press <kbd>↓</kbd> with the keyboard on it, for a
 menu: **Show agents sidebar** (or **Hide agents sidebar**) and **View agent
 usage**, which opens the [usage popup](#agent-usage-preview) over the corner
-of the panes without opening the sidebar. A
+of the panes without opening the sidebar. Each row shows its shortcut, once it
+has one. A
 [server workspace](/docs/remote-workspaces/)'s window has no menu.
 
 Under the sidebar's title, **Current** and **All workspaces** choose what it
@@ -304,14 +306,19 @@ The number beside the title counts the agents listed; hover over it for how
 many are in each state. The **+** beside it lists your installed agents, to
 start one in a new terminal.
 
-Each row shows the pane's name, the agent's mark, its folder and a time that
-counts up: how long the agent has worked or waited, or how long ago it
-finished. A ring around the mark shows the state: an arc that travels around
+Every row is two lines beside the agent's mark. The first has the pane's name
+and a time that counts up: how long the agent has worked or waited, or how long
+ago it finished. A stashed pane has the shelf's icon beside the time. The
+second line has the agent's state, then its folder. When there is something to
+say, it takes the folder's place: the last thing a working agent did, one line
+read from its pane (Claude Code and Codex mark their work in a way TermHQ can
+read), or how long a finished turn took. Rest the pointer on a row for two
+seconds to read its full path.
+
+A ring around the mark shows the state: an arc that travels around
 the mark while the agent works, a closed ring when it is blocked, and a closed
-ring with a check when it is done. A working agent's row also shows the last
-thing it did, one line read from its pane (Claude Code and Codex mark their
-work in a way TermHQ can read). A finished agent's row says how long its turn
-took. Click a row to go to the pane, off the stash shelf if it was there.
+ring with a check when it is done. Click a row to go to the pane, off the stash
+shelf if it was there.
 A row in another workspace takes you to that workspace: its window comes to
 the front if it has one, and otherwise this window
 [switches to it](/docs/workspaces/), on that agent's pane. Looking at a done
@@ -328,7 +335,8 @@ glow brightness**, from 0 to 100%, where 0 turns the glow off. With
 **Settings → Appearance → Chrome finish on logo** off, a working agent's icon
 keeps solid theme colors, with no reflection.
 
-A blocked agent is a card with its whole question. When Claude Code asks for
+A blocked agent's row unfolds into a card with its whole question. When Claude
+Code asks for
 permission to run something, the card has **Allow once** and **Deny**. They
 answer the prompt in the agent's pane, with the number the prompt itself shows
 for yes or no, read from the screen when you click. Every other question, and
@@ -353,7 +361,7 @@ in a new terminal.
 Claude Code, Codex and GitHub Copilot CLI tell the terminal what they are
 doing, so their state is their own word, in either terminal engine. When
 Claude Code runs subagents or background tasks, its row shows the agent's own
-state, and counts it as working while any of them is. A badge beside its
+state, and counts it as working while any of them is. A count beside its
 name, such as **+2 tasks**, says how many are running; hover over it for the
 ones that gave a title. For an
 agent that doesn't say, TermHQ reads its output instead. That tells working
@@ -394,7 +402,9 @@ the workspace you open shows its agents at once.
 on macOS) shows and hides the sidebar: **Agents: Toggle the agents sidebar**.
 **Agents: Go to the next agent**, which steps through this workspace's agents
 in the list's order, blocked agents first, has no shortcut until you give it
-one.
+one. Neither has **Agents: Show agent usage**, which opens and closes the
+[usage popup](#agent-usage-preview) from anywhere. Give them keys in
+**Settings → Shortcuts**.
 
 ## Agent usage (preview)
 
@@ -403,9 +413,12 @@ limit? **Agent usage** is a popup that answers both. The
 [agents sidebar](#the-agents-sidebar)'s **Usage** button opens it beside the
 sidebar, and **View agent usage**, in the menu of the title bar's agents
 button, opens the same popup over the corner of the panes with the sidebar
-still closed. It is a preview, and off until you turn it on: **Turn on usage
+still closed. So does **Agents: Show agent usage**, once you give it a shortcut
+in **Settings → Shortcuts**: the same keys, or <kbd>Esc</kbd>, close it and put
+the keyboard back in the pane you were in. It is a preview, and off until you
+turn it on: **Turn on usage
 tracking** in the popup, or **Settings → Agents → Agent usage tracking
-(preview)**. Both ways in go away with **Settings → Agents → Agents sidebar**
+(preview)**. Every way in goes away with **Settings → Agents → Agents sidebar**
 off. A server workspace's window has no **Usage** button and no menu.
 
 ### Tokens, from local logs

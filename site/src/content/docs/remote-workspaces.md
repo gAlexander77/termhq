@@ -182,22 +182,24 @@ A badge on each of the other computer's workspaces says where it is:
 | **open here** | Already open in a window on this computer |
 
 A workspace from another computer opens in a window of its own, called a
-server workspace. Opened from the picker, the window first shows as many
-placeholder panes as the workspace has, each marked *Attaching*, while the
-other computer is asked. Then the real panes come in, and each one fills in as
-its own shell answers, so a slow shell shows which one it is.
+server workspace. Opened from the picker, the window first shows the outlines of
+its panes, where they stood the last time you had it open here, while the
+other computer is asked. Then each outline hands over to its real pane as that
+pane's shell answers, so a slow shell shows which one it is.
 
-A server workspace's title bar takes a faint tint of your theme's accent, and
-the other computer's name sits in it as a chip: a steady green dot while
-connected, a ring while it connects or the computer is away. Click the chip for
-a card about that computer. It leads with whether this window is connected and
-since when, then the computer's system, TermHQ version and pairing date, then
-what you can do: **Workspaces on** that computer opens the workspace picker,
-**Copy address** and **Copy fingerprint** each show what they copy, and
-**Settings → Remote** opens those settings. What runs on each computer is
-folded under **What runs where**. The arrow keys walk the card, and
-<kbd>Esc</kbd> closes it. A tag in the status bar names the computer too; hover
-it for its address. On macOS each server workspace runs as a process of its
+The other computer's name stands in the title bar, with a dot that says how the
+connection is: green while connected, a hollow ring while connecting, and your
+theme's warning color when the connection is lost or that computer turned this
+one away. *Connecting…*, *Reconnecting…* and *Back* slide out beside the name
+while they apply. **Settings → Remote → Connect to others → Show the workspace
+beside the computer's name** adds the workspace's name there.
+
+Click the name for a card: whether this window is connected and since when,
+**Workspaces on** that computer, which opens the workspace picker, and
+**Settings → Remote**. **Details** unfolds the rest: the computer's address and
+fingerprint, each with a copy button, its system and TermHQ version, when you
+paired, and what runs on each computer. The arrow keys walk the card, and
+<kbd>Esc</kbd> closes it. On macOS each server workspace runs as a process of its
 own, with its own Dock icon, unlike local workspaces, which share one.
 
 Inside a server workspace, everything that reads files or runs a program does
@@ -305,10 +307,10 @@ runs.
 Close the window, put the laptop to sleep, or walk out of Wi-Fi range:
 everything keeps running on the other computer.
 
-While the other computer can't be reached, a server workspace's window turns
-gray and dims, still readable, and a small panel at its foot says *Lost
-connection to* the computer, that your shells keep running there, since when,
-and why in a few words, such as *TermHQ there isn't sharing right now* or *no
+While the other computer can't be reached, a server workspace's window loses its
+color and dims, still readable, and a notice under the computer's name says *Lost
+connection to* it, that your shells keep running there, how long it has been
+away, and why in a few words, such as *TermHQ there isn't sharing right now* or *no
 answer: it may be asleep or on another network*; hover it for the network's
 own words. The window takes no typing meanwhile, so nothing you type is lost to
 a terminal that can't receive it. Shortcuts wait too: only the command
@@ -318,9 +320,9 @@ and closing it doesn't wait for the other computer. TermHQ reconnects by
 itself, so there is nothing to press. A drop is noticed at once when TermHQ on the other computer
 quits, and within 45 seconds when the computer or the network just vanishes.
 
-When the connection is back, the gray and the panel leave at once, the keyboard
-goes back where it was, and *Back on* the computer's name shows in the status
-bar for a moment. Whether it reconnects or you reopen the workspace later, the
+When the connection is back, the color returns at once, the keyboard
+goes back where it was, and *Back* shows beside the computer's name
+for a moment. Whether it reconnects or you reopen the workspace later, the
 output the shells printed meanwhile replays, up to the most recent output each
 one kept — the same as reopening a
 [persistent session](/docs/persistent-sessions/#coming-back) locally.
@@ -328,7 +330,7 @@ one kept — the same as reopening a
 A window opened while the other computer doesn't answer still opens, says it
 *Can't reach* that computer, and opens the workspace once it can. If the other
 computer turned this one away, because it removed this computer or the two run
-versions that can't work together, the panel says so, with its reason. TermHQ
+versions that can't work together, the notice says so, with its reason. TermHQ
 keeps trying, so pairing again or updating one side brings the window back by
 itself.
 
@@ -441,7 +443,7 @@ much as the one you share.
 
 ## When the other computer can't be reached
 
-The picker's header for that computer, and the panel on a gray server
+The picker's header for that computer, and the notice on a gray server
 workspace window, say which kind of trouble it is.
 
 - **Not sharing:** on the sharing computer, check that TermHQ is running, that

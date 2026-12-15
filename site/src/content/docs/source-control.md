@@ -9,7 +9,8 @@ Open the **Git** tab in the sidebar — or run "Git: Open the Git panel" from th
 command palette — to work with the repository belonging to the pane you are
 focused on. **Files** and **Git** share one folder, shown as a path at the top
 of the sidebar, and it follows the focused pane: move to a pane in another
-project and both tabs move with you. The tab counts the files that changed;
+project and both tabs move with you. The tab counts the files that changed, and
+the number rolls from one repository's to the next as you change panes;
 while files are conflicted, a badge with their count takes its place
 (**Settings → Git → Conflict count on the Source Control tab** turns the badge
 off).
@@ -327,13 +328,15 @@ Windows git.
 
 ## Elsewhere in the app
 
-- While the sidebar is open, the status bar shows the branch of the repository
-  the Git panel is showing — at its left, after the Worktrees item if you track
-  worktrees. Beside it, a dot in your theme's color counts changed files, and
+- The Source Control icon is first in the status bar. Point at it, or reach it
+  with <kbd>Tab</kbd>, and the branch slides out: the focused pane's, or while
+  the sidebar is open, the one of the repository the Git panel is showing.
+  Beside it, a dot in your theme's color counts changed files, and
   the push and pull arrows count commits ahead of and behind the upstream;
-  hover it for the counts in words. Click it to open the Git panel.
+  the tooltip has the counts in words. Click it to open the Git panel.
   **Settings → Git → Counts beside the branch in the status bar** turns the
-  counts off and keeps the branch.
+  counts off and keeps the branch, and **Always show the branch name in the
+  status bar** keeps the name in view.
 - Switching between the Files and Git tabs keeps the folder, your commit
   message, amend mode, and a push, pull or commit that is still running.
 - A file's right-click menu in the Files panel has **File history**, which opens

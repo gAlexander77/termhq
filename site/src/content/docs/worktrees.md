@@ -49,10 +49,10 @@ and add the folders that contain your repositories or worktrees. Type a path,
 or use **Choose folder…** to pick one with the system dialog. A folder that
 cannot be read is refused when you add it, with the reason.
 
-As soon as at least one root is set, **Worktrees** appears at the far left of the
-status bar with the number of checkouts found. It comes first in the bar, ahead
-of the focused repository's branch, so it stays put while the branch beside it
-changes with every pane you focus. No root means no scan and no status-bar item.
+As soon as at least one root is set, a **Worktrees** icon appears at the left of
+the status bar, after Source Control's. Point at it and the number of checkouts
+found slides out; click it to open the view. No root means no scan and no
+status-bar item.
 
 The scan looks for Git checkouts up to two levels beneath each root, which
 covers both common arrangements:

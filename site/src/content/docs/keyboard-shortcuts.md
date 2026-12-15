@@ -132,6 +132,7 @@ for good.
 | Files: Open the Files panel | *unassigned by default* |
 | Agents: Toggle the agents sidebar | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd> |
 | Agents: Go to the next agent | *unassigned by default* |
+| Agents: Show agent usage | *unassigned by default* |
 | Worktrees | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> |
 | Run an agent by number | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>, then <kbd>1</kbd>…<kbd>9</kbd>/<kbd>0</kbd> |
 | Open a favorite by number | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd>, then <kbd>1</kbd>…<kbd>9</kbd>/<kbd>0</kbd> |
@@ -217,8 +218,9 @@ in any letter case.
 
 On a terminal, a right-click on the header opens the pane's menu instead —
 Rename…, Copy path, Reveal in File Explorer (Finder on macOS), the header's
-buttons by name, Move to workspace… when another workspace is open, and Close.
-An editor header also has a menu for Rename… and Move to workspace….
+buttons by name, Move to workspace… when another workspace is open, Refresh, and
+Close. An editor header also has a menu for Rename… and Move to workspace…, with
+a tab's own actions first on a tab.
 <kbd>F2</kbd> never renames from inside the terminal
 itself, where it belongs to the program.
 
@@ -658,7 +660,7 @@ something you are more likely to want while typing:
 
 | Chord | The editor uses it for |
 |---|---|
-| <kbd>Ctrl</kbd>+<kbd>F</kbd> | Its own find widget, instead of terminal scrollback search |
+| <kbd>Ctrl</kbd>+<kbd>F</kbd> | Its own find bar, instead of terminal scrollback search |
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> | Select all occurrences, instead of the favorites picker |
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> | Reopen the last closed tab, instead of opening Worktrees |
 

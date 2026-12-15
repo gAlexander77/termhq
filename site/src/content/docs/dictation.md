@@ -113,6 +113,19 @@ Nothing is submitted for you. The words appear at the prompt as if typed, and
 Dictation goes directly to its destination. The large-paste and multi-line
 paste questions do not interrupt it.
 
+## Into other applications (preview)
+
+Turn on **Settings → Voice → Pop-out dictation (Preview)**, and a right-click on
+the mic button, or <kbd>↓</kbd> with the keyboard on it, offers **Pop out
+dictation**: a small bar that stays on top of other windows, in your theme and
+interface scale. It opens under the title bar; drag it wherever you like.
+
+Its mic starts and stops a recording. While it records, the bar shows the level
+and the time, and says whether the words have a text field to go to or will be
+kept for you to copy. When they arrive, they are typed into that field, and the
+bar shows what it heard, with **Copy**. If they could not be typed, the bar opens
+to the whole text and says why.
+
 ## The mic button shows it
 
 The mic button says what dictation is doing, wherever you started it from:

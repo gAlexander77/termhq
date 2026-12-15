@@ -10,6 +10,85 @@ versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Nothing yet.
 
+## 0.3.11 — 2026-12-15
+
+### Added
+
+- **Export and import, with a review first.** **Settings → General → Import and
+  export** lets you pick the sections to export, or only the settings you
+  changed, and save a file or copy it as JSON. An import lists every setting
+  with its value now and the value it would get, and a checkbox to leave it
+  out. Anything that can't be used is skipped with the reason, so a file from
+  an older or newer TermHQ still brings in the rest. The settings you had are
+  backed up before an import applies, and **Restore backup…** puts them back.
+- **Export and import shortcuts on their own**, from the same card or
+  **Settings → Shortcuts**. **Merge** keeps your other shortcuts, **Replace**
+  resets them, and **Remap Cmd and Ctrl** swaps the two between a Mac and a PC.
+  See [Configuration](/docs/configuration/#exporting-and-importing-settings).
+- **A README's own pictures show in the preview.** Images beside the file now
+  load, along with those from the web, and a GIF keeps playing while you type.
+- **Refresh a terminal that looks wrong.** Right-click a terminal's header and
+  choose **Refresh** for stale rows, broken characters or a half-drawn screen.
+  Your shell and its output are left alone.
+- **A shortcut for agent usage.** Give **Agents: Show agent usage** keys in
+  **Settings → Shortcuts** to open the usage popup from anywhere. The same keys
+  or <kbd>Esc</kbd> close it and return you to your pane.
+
+### Changed
+
+- **Editor tabs sit in the pane's header.** One row where there were two. Drag
+  a tab along the row to reorder it, or out of the row to move the pane, and
+  right-click one for **Close tab**, **Close other tabs**, **Close tabs to the
+  right** and **Copy path**. Find and replace, menus and suggestions in the
+  editor now wear your theme. See [The editor](/docs/editor/#files-are-tabs).
+- **The agents sidebar is easier to read.** Every agent is two lines with its
+  mark centered beside them. What an agent is doing takes the folder's place
+  while there is something to say; rest the pointer on a row for two seconds
+  for its full path. States roll from one to the next, and a blocked agent's
+  question unfolds. See [Agents](/docs/agents/#the-agents-sidebar).
+- **A pane's buttons come with the mouse.** They show in the pane you are using
+  the mouse in and go once it rests for five seconds, so a pane you are typing
+  in keeps its whole header for its name and path. Close is always there.
+  **Settings → Appearance → Always show pane buttons** keeps them out.
+- **Source Control and Worktrees are icons in the status bar.** Source Control
+  comes first. Point at either one and its branch and counts, or number of
+  worktrees, slide out. **Settings → Git → Always show the branch name in the
+  status bar** keeps the name in view.
+- **A remote workspace's window has a new title bar.** The tint is gone. The
+  other computer's name stands in the title bar with a dot for the connection,
+  and *Connecting…*, *Reconnecting…* and *Back* slide out beside it. Its card
+  is shorter, with the rest under **Details**, and a lost connection says how
+  long it has been away. A workspace you have opened before shows the outlines
+  of its panes while it connects. See
+  [Remote workspaces](/docs/remote-workspaces/).
+- **Dictation pops out from the mic's menu (preview).** The floating voice
+  widget is now **Pop-out dictation**: right-click the mic button and choose
+  **Pop out dictation** for a small bar, in your theme, that types into other
+  applications. See [Dictation](/docs/dictation/#into-other-applications-preview).
+- **Panes glide back to equal sizes** when you reset them or double-click a
+  divider, and the number on the Git tab rolls from one repository's to the
+  next.
+- **A click on a header's path no longer copies it.** Right-click the header
+  for **Copy path**.
+
+### Fixed
+
+- **TypeScript files without a language server** no longer underline every
+  import and JSX tag in red. They are checked for syntax only.
+- **Undo close keeps an agent's question.** An agent that was waiting for you
+  came back as idle.
+- **An agent you have seen finish stays seen**, in your other windows and after
+  switching workspaces in a window.
+- **An agent that crashes leaves the agents list** in your other windows and
+  when you reopen its workspace, and you can start another in that pane.
+- **Losing a remote computer's connection** no longer closes the sidebar in a
+  narrow window, or replaces the Files tree with an error.
+- **Opening or closing a pane after resizing** no longer makes the others jump.
+- **Settings search finds a setting by its full name**, such as "Counts beside
+  the branch in the status bar".
+- **Renaming an editor pane without changing the name** no longer fixes its
+  title to the file it had open.
+
 ## 0.3.10 — 2026-12-13
 
 ### Added

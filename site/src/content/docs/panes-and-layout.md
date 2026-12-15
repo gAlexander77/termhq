@@ -92,9 +92,17 @@ system settings turns it off too.
 ## The pane header
 
 Every header starts with a mark that says what the pane is: a prompt for a
-terminal, a globe for a browser, a page for an editor. It lights on the focused
-pane and pulses in the attention color when a run goes quiet. The focused pane
-keeps its header buttons in view; the others show theirs when you hover.
+terminal, a globe for a browser, and for an editor the icon of the file in its
+first tab. It lights on the focused
+pane and pulses in the attention color when a run goes quiet.
+
+The header's buttons come with the mouse. They show only in the pane you are
+using the mouse in, focused or not, and go once it has rested in one spot for
+five seconds or has left, so a pane you are typing in gives its name and path
+the whole header. Resting the pointer on the header itself keeps them, and so
+does an open menu. They also show when <kbd>Tab</kbd> reaches one, and Close is
+always there. **Settings → Appearance → Always show pane buttons** keeps them
+out in every pane.
 
 A terminal keeps the engine it was opened with. While that differs from the one
 **Settings → Terminal → Terminal engine** names, its header carries a small tag
@@ -102,7 +110,7 @@ saying which it runs, *xterm.js* or *Ghostty*; hover it for what that means.
 
 A terminal's header shows its whole working directory. When the path does not
 fit, the start gives way first and the folder's own name stays. Hover the path
-to read all of it, and click its text to copy it.
+to read all of it, and right-click the header for **Copy path**.
 
 - **Double-click the header**, name included, to
   [maximize](#maximize) the pane.
@@ -110,9 +118,14 @@ to read all of it, and click its text to copy it.
   a browser tab. It closes exactly the way the header's own close button does.
 - **Right-click a terminal's header** for **Rename…**, **Copy path**,
   **Reveal in File Explorer** (**Reveal in Finder** on macOS), the pane's own
-  actions, **Move to workspace…** when another workspace is open, and
-  **Close**. An editor's header menu offers **Rename…** and **Move to
-  workspace…**. A browser's header right-click renames it.
+  actions, **Move to workspace…** when another workspace is open,
+  **Refresh** and **Close**. An editor's header menu offers **Rename…** and
+  **Move to workspace…**, with a [tab's own actions](/docs/editor/#files-are-tabs)
+  first when you right-click a tab. A browser's header right-click renames it.
+- **Refresh** is for a terminal that looks wrong: stale rows, broken
+  characters, a half-drawn screen. It draws the terminal again from what it
+  holds, and asks a full-screen program to draw its own screen again. Your
+  shell and its output are left alone.
 - **<kbd>F2</kbd> renames** while the keyboard is on the header's buttons. In
   the terminal itself, <kbd>F2</kbd> stays with the program.
   **Rename the focused pane** does it from anywhere, once you give it a
@@ -239,7 +252,8 @@ Two ways, at two scales. **Double-clicking one boundary** levels the pair it
 separates. For the whole grid, a small **reset button appears in the title bar**
 beside the Grid/Columns switch.
 
-It is only there when there is something to reset — drag a pane off its equal
+Either way, the panes glide to their new sizes. The button
+is only there when there is something to reset — drag a pane off its equal
 share and it appears; level the grid again and it goes. That is deliberate on
 both counts: a button that spends most of its life doing nothing is furniture,
 and one that shows up only when the grid is custom answers "why is this pane
@@ -391,17 +405,21 @@ ends above it, so items appearing or disappearing do not cover your work or
 change the space available to panes.
 
 **Workspace** is at the far right, with **Stash** immediately beside it when
-panes are parked. **Worktrees** appears at the left when you have configured
-[worktree roots](/docs/worktrees/). **Undo close** and the waiting-pane list
+panes are parked. **Undo close** and the waiting-pane list
 appear as needed, before Stash and Workspace.
 
-Right after Worktrees — or at the far left without it — the focused pane's
-branch appears whenever that pane is inside a Git repository, with how many
-files have changed and how far the branch is ahead of or behind its upstream.
-Click it to open [Source Control](/docs/source-control/).
+At the far left are two icons: **Source Control**, then **Worktrees** when you
+have configured [worktree roots](/docs/worktrees/). Point at one, or reach it
+with <kbd>Tab</kbd>, and its words slide out beside it: the focused pane's
+branch, with how many files have changed and how far it is ahead of or behind
+its upstream, or the number of worktrees found. They stay out until the pointer
+leaves the pair, so neither icon moves out from under a click. Click one to open
+[Source Control](/docs/source-control/) or the Worktrees view. Outside a
+repository, the Source Control icon is faint. To keep the branch's name in view,
+turn on **Settings → Git → Always show the branch name in the status bar**.
 
-When something fails that can be tried again, the bar says so beside the
-branch, with the reason on hover and a **Retry** button: **Settings weren't
+When something fails that can be tried again, the bar says so beside those
+icons, with the reason on hover and a **Retry** button: **Settings weren't
 saved**, or a shell that did not start, such as *Git Bash didn't start*. Other
 short notices, such as why a dropped file was refused, appear in the same
 place. A notice with nothing to retry, which includes every dictation error and
@@ -437,8 +455,9 @@ pane if it has to. **Focus the previous pane** takes you back to where you
 were; it has no default shortcut, so give it one in **Settings → Shortcuts**
 or run it from the command palette.
 
-In a narrow window the branch and workspace items drop their names and the
-Undo chip drops the pane's; marks and counts stay.
+In a narrow window the workspace item drops its name and the Undo chip drops
+the pane's; marks and counts stay. The branch's name waits for the pointer
+there, even with **Always show the branch name in the status bar** on.
 
 ## Stashing
 

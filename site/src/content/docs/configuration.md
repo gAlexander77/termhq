@@ -51,6 +51,7 @@ Alongside it, in the same directory:
 | `recovery/` | Unsaved editor text, mirrored so a crash cannot take it |
 | `avatars/` | Committer pictures for Source Control's History, cached after the first fetch |
 | `ssh-profiles.json` | Saved SSH profiles and recent targets — hosts, users, ports and key file *paths*, never a password, passphrase or key |
+| `config.pre-import.json` | Your settings as they were before the last import, which **Restore backup…** puts back |
 | `config.json.broken-…` | A settings file TermHQ could not read, kept aside under the UTC time it was found (see below) |
 | `pty-host.log` | A log file, useful to attach to a bug report |
 
@@ -79,20 +80,37 @@ copy the same way before it writes a fresh file.
 
 ## Exporting and importing settings
 
-**Settings → General → Import and export** saves your preferences to one JSON
-file with **Export settings…**. Use **Import settings…** to restore that file
-or bring it to another installation. TermHQ checks the file before asking you
-to apply it. Cancel leaves your settings alone; confirming replaces only the
-settings included in the file, including any shortcuts and custom commands.
-Settings absent from the file stay as they are.
+**Settings → General → Import and export** moves your preferences between
+installations, or keeps a copy of them. **Export settings…** lets you pick the
+sections to include, can take the changed settings only, and saves a JSON file
+or copies it with **Copy JSON**.
 
-This is a settings backup, not a workspace or asset backup. Theme files,
-backgrounds, icon packs, speech models and workspaces are not included. Folder
-paths, commands and installed assets may need adjusting on another computer.
-Only import files you trust.
+**Import file…**, or **Paste** for JSON you copied, opens a review before
+anything changes. Each setting is listed by the name it has in Settings, with
+its value now and the value it would get, and a checkbox to leave it out.
+Launchers and language servers show the commands they bring, since TermHQ will
+run them: only import files you trust. Anything that can't be used is listed
+with the reason and skipped, so a file from an older or newer TermHQ still
+brings in the rest. Settings the file doesn't name stay as they are.
 
-[Remote](#remote) settings are left out of exports, and an import that names one
-is refused, so a settings file can never turn sharing on.
+The settings you had are backed up before an import applies. **Restore backup…**
+puts them back to just before the last import. There is one backup, the newest.
+
+What belongs to one computer never goes into a file, and never comes out of one:
+folders and favorites, the default shell, the microphone, the SSH client and
+everything under [Remote](#remote). A settings file can never turn sharing on.
+Theme files, backgrounds, icon packs, speech models and workspaces aren't
+included either.
+
+### Shortcuts on their own
+
+**Export shortcuts…**, in the same card and in **Settings → Shortcuts**, saves
+the shortcuts you changed (**Custom only**) or **All shortcuts**. **Import
+file…** and **Paste** beside it read that file, or take the shortcuts out of a
+whole settings file. **Merge** keeps your other shortcuts as they are;
+**Replace** puts them back to their defaults. When a file comes from a Mac and
+you are on a PC, or the other way around, **Remap Cmd and Ctrl** swaps the two.
+If two actions would end up on one chord, the review names both before you apply.
 
 ## Editing by hand
 
@@ -191,9 +209,9 @@ Keys are camelCase.
   version, which is how launches are counted. Off sends nothing, cancels a report still on its way, and stays
   off for every later start. See
   [What reaches the network](/docs/under-the-hood/#what-reaches-the-network).
-- **Import and export** — save or restore a settings file. See
+- **Import and export** — save, review and restore settings or shortcuts. See
   [Exporting and importing settings](#exporting-and-importing-settings) for
-  what it includes and how confirmation works.
+  what a file includes and how the review works.
 
 Grid or Columns is not a row here. It is the switch in the title bar, or the
 **Switch between Grid and Columns** action — unassigned by default, so bind it
@@ -244,6 +262,10 @@ in, and it is not synced to windows already open.
 - **Dim unfocused panes** — default off. Washes every pane but the focused one
   toward the theme's background, so the one you are typing into stands out even
   in a theme whose focus edge is subtle. The dimmed panes still take clicks.
+- **Always show pane buttons** — default off. A pane's header shows its buttons
+  while you use the mouse in that pane, and puts them away once the mouse has
+  rested in one spot for five seconds or has left. On, every pane shows them all
+  the time. See [The pane header](/docs/panes-and-layout/#the-pane-header).
 - **Backdrop blur** — how much the window behind softens while the command
   palette, the workspace picker, Settings, the [Worktrees](/docs/worktrees/)
   view, History or a Git diff is open: off to 12 px, default 2 px. Off keeps
@@ -783,8 +805,11 @@ and create worktrees. These settings tune its defaults:
   agent started in a background pane is visible while you are looking at
   Files.
 - **Counts beside the branch in the status bar** — default on: changed files,
-  commits to push and commits to pull, beside the branch name. Off leaves the
-  branch alone; hovering it still gives the counts.
+  commits to push and commits to pull, after the branch name when it slides out
+  of the Source Control icon. Off leaves the branch alone; its tooltip still
+  gives the counts.
+- **Always show the branch name in the status bar** — default off. On, the name
+  stays in view beside the icon and only its counts slide out.
 - **Diff layout** — unified (stacked) or side by side; the same toggle lives
   in the diff window's header, and under **Appearance** as **Git diff view**.
 - **Committer pictures in History** — default on. A picture beside each commit
@@ -797,9 +822,10 @@ and create worktrees. These settings tune its defaults:
 - **Voice dictation** — show the mic button and honor the dictation chord.
   Default on — but the button only exists once a speech model is installed,
   so a fresh install shows no voice controls at all until you download one.
-- **Floating voice widget (Preview)** — default off. An experimental floating
-  window for dictating into other applications, opened from a button beside
-  the title bar's mic button. Requires Voice dictation and a speech model.
+- **Pop-out dictation (Preview)** — default off. Adds **Pop out dictation** to
+  the mic button's right-click menu: a small bar that stays on top and types
+  what you say into other applications. Requires Voice dictation and a speech
+  model. See [Dictation](/docs/dictation/#into-other-applications-preview).
 - **Microphone** — which input to record from; **System default** unless you
   pick one, and the system default takes over if the chosen one is unplugged.
 - **Dictation language** — English by default, fifteen more (Arabic, Chinese,

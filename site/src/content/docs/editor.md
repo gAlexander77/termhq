@@ -10,12 +10,14 @@ empty editor pane, and it behaves like every other pane — drag it, stash it,
 maximize it, resize it, zoom its text, and find it where you left it when the
 workspace comes back.
 
-Its header works the way a terminal's does. A page mark stands where a terminal
-shows its prompt; double-click the header to maximize the pane, and right-click
+Its header works the way a terminal's does, with [its open files as
+tabs](#files-are-tabs) where a terminal has its name and path. Double-click the
+end of the header to maximize the pane, and right-click
 for **Rename…** or **Move to workspace…**. <kbd>F2</kbd> on the header renames
-the pane. The focused pane keeps its
-header tools — **Stash**, **Maximize**, and the reading view for a markdown
-file — in view, while other panes show theirs when the pointer is over them. On
+the pane. The
+header's tools — **Stash**, **Maximize**, and the reading view for a markdown
+file — show [while you use the mouse in that
+pane](/docs/panes-and-layout/#the-pane-header). On
 a narrow pane they move into a **⋯** menu, so Close is always in reach.
 
 TermHQ is still a terminal, not an IDE. The editor exists for the edit you make
@@ -68,14 +70,21 @@ picker, for when the Files panel is closed or showing the Git tab.
 
 ## Files are tabs
 
-Each editor pane has its own tab strip. Scroll it with the wheel, drag tabs to
-reorder them, middle-click to close one. The strip keeps the active tab in view,
-and fades at an edge where more tabs continue. Every tab carries the same
-file-type icon the Files panel uses, so the tree and the strip always show the
+An editor's open files are tabs in the pane's own header. The open one takes the
+page's color; the others are names, each with an **×** under the pointer. Drag a
+tab along the row to reorder it, or out of the row to move the whole pane. Click
+a tab with the scroll wheel to close it, or right-click it for **Close tab**,
+**Close other tabs**, **Close tabs to the right** and **Copy path**.
+
+More tabs than fit fade out at the end of the header. Scroll them with the wheel
+anywhere on the header, or by the thin bar that appears with the mouse; the row
+comes back to the open tab when you click or type in the file again. Every tab
+carries the same
+file-type icon the Files panel uses, so the tree and the tabs always show the
 same picture. Two tabs with the same name each show their parent folder, so
 `index.ts` from `src` and `index.ts` from `lib` can be told apart.
 
-The selected tab is exposed to accessibility tools. When the tab strip has
+The selected tab is exposed to accessibility tools. When the tabs have
 keyboard focus, the left/right arrows switch files, and <kbd>Home</kbd> or
 <kbd>End</kbd> selects the first or last tab. The shortcuts below still work
 from inside the editor.
@@ -135,19 +144,22 @@ soft word wrap and the minimap, both off by default, and a reference list of
 Monaco's own keys.
 
 The editor wears the active theme, including its surface, cursor, selections,
-widgets, diffs, and syntax. Built-in and hand-made themes draw syntax from the
+menus, suggestions, diffs, and syntax. Built-in and hand-made themes draw syntax
+from the
 terminal palette, so an editor and terminal beside each other belong to the same
 workspace. Themes imported from Open VSX keep their own editor colors and syntax
 rules. See [Theming](/docs/theming/).
 
-<kbd>Ctrl</kbd>+<kbd>F</kbd> opens Monaco's find widget while an editor is
-focused, rather than the terminal's scrollback search. That is one of a small set
+<kbd>Ctrl</kbd>+<kbd>F</kbd> opens find and replace while an editor is
+focused, in a bar that looks like a terminal's, rather than the terminal's
+scrollback search. That is one of a small set
 of chords the editor keeps for itself — see
 [Keyboard shortcuts](/docs/keyboard-shortcuts/#when-an-editor-pane-has-focus).
 
 For diagnostics, hover, completion, go-to-definition and formatting, see
 [Language servers](/docs/language-servers/). Those come from tools you install;
-TermHQ ships none.
+TermHQ ships none. Without one, TypeScript, JavaScript and JSON files are still
+checked for syntax errors.
 
 ## Saving cannot lose your work
 
@@ -247,7 +259,7 @@ Saving and closing work the same in every view, so
 <kbd>Ctrl</kbd>+<kbd>S</kbd> and <kbd>Ctrl</kbd>+<kbd>W</kbd> still do their jobs
 while you are reading. **Find is the one that moves you**: the rendered page has
 no search of its own, so <kbd>Ctrl</kbd>+<kbd>F</kbd> flips the tab back to
-source and opens the find widget there rather than appearing to do nothing.
+source and opens the find bar there rather than appearing to do nothing.
 
 **The two halves scroll together**, anchored on the source line each rendered
 block came from rather than on a percentage of the two heights, so a long table,
@@ -266,8 +278,9 @@ does not know simply renders plain. Relative links
 open as another tab in the same pane; web links open a
 [browser pane](/docs/browser-panes/).
 
-Two current limits: **relative images do not load**, and `[[wikilinks]]` render
-as plain text.
+**Images show**, from the web over `https` and from beside the file, such as
+`docs/logo.png`, and a GIF keeps playing while you type. One that isn't there
+leaves its description. One current limit: `[[wikilinks]]` render as plain text.
 
 > **A document is never trusted.** Real READMEs contain HTML, so the preview
 > keeps what merely presents — centered blocks, badge images, collapsible
@@ -277,8 +290,8 @@ as plain text.
 
 ## Images, binaries, and very large files
 
-Images (PNG, JPEG, GIF, WebP, SVG and friends) open in an image view inside the
-same tab strip. Binary files, anything that is not UTF-8 text, and files over
+Images (PNG, JPEG, GIF, WebP, SVG and friends) open in an image view, as a tab
+like any other file. Binary files, anything that is not UTF-8 text, and files over
 20 MB get a plain notice rather than a mangled buffer. SVG opens as a picture —
 to edit one as text, use the Files panel's **Open with** routes.
 
@@ -290,7 +303,9 @@ tree down to that file, and keeps its row highlighted — the shape VS Code's
 explorer uses. A file outside any
 repository falls back to the folder view, and terminals are never affected
 either way. The Git tab shares the Files panel's folder, so it shows the same
-repository.
+repository. The open file's is the only row that stays lit: the one under the
+pointer and the one you clicked last are lit while you use the mouse in the
+panel.
 
 Wandering the tree yourself is respected: nothing yanks the view back until the
 file you are editing actually changes. Browse to another folder from the path

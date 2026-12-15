@@ -95,8 +95,9 @@ focused pane" from the command palette — and your name sticks instead, the sam
 as a terminal. Clear the name to go back to the page's title. Double-clicking
 the header maximizes the pane.
 
-The focused pane keeps its speaker, **Stash** and **Maximize** in view. Other
-panes fold them away until the pointer is over them, and the page title glides
+The speaker, **Stash** and **Maximize** show [while you use the mouse in the
+pane](/docs/panes-and-layout/#the-pane-header), its page included. They fold
+away when you stop, and the page title glides
 into the space they were holding, un-truncating as far as the address bar can
 spare. The one thing that never folds is a **muted** page's speaker — it pins
 itself beside Close and stays visible, because silence with nothing on screen to
