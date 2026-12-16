@@ -21,6 +21,12 @@ Code trusts — with GPU rendering and modern Unicode widths on top. A second
 engine, the terminal core of [Ghostty](https://ghostty.org/), can be chosen in
 **Settings → Terminal** as a preview.
 
+Typing comes first. The marks that move while an agent works or waits are
+animated by the graphics card, so a window full of busy agents does not hold up
+your next key. Saving the layout happens on a thread of its own, the Files panel
+draws only the rows in view in a long folder, and a hidden terminal draws
+nothing until you bring it back.
+
 ## Two processes
 
 TermHQ runs as two pieces: the window you see, and a small headless Rust

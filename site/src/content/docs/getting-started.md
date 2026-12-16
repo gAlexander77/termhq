@@ -98,7 +98,10 @@ The same page can put a picture, a GIF or a looping video behind your
 terminals. **Background** keeps a small library — **Add…** copies a file in —
 and **Transparency** (25% by default), **Blur**, **Fit** and, for a video,
 **Speed** tune it. The text stays solid at any setting, and the background is
-the same in every workspace, like the theme.
+the same in every workspace, like the theme. **Show background in editor** lets
+your editor panes share it, and **Frosted glass** carries it, softly blurred,
+behind the sidebars, bars and pane headers; **Glass strength** sets how much of
+it comes through. Both switches start off.
 
 Two more switches live there. **Dim unfocused panes**, off by default, washes
 every pane but the one you are typing into toward the background. **Animate

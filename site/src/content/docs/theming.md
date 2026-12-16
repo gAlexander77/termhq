@@ -2,7 +2,7 @@
 title: "Theming"
 metaTitle: "Terminal themes and Open VSX import — TermHQ"
 weight: 90
-description: "Built-in themes, writing your own, theming the workbench and editor, splitting the terminal palette, and importing themes from Open VSX."
+description: "Built-in themes, writing your own, backgrounds and frosted glass, splitting the terminal palette, and importing and improving themes from Open VSX."
 ---
 
 TermHQ ships with ten built-in themes and will use any valid theme file you add.
@@ -79,9 +79,12 @@ background lies on the terminal palette's own `background` color, drawn at the
 `terminal.background` becomes the base color under the picture, and a picture
 set to **Fit** that does not fill the grid sits on that color.
 
-The rest of the theme draws as usual. Pane headers stay solid, so names, tools
-and the focused pane's edge read as before, and editor panes and web pages keep
-their own surfaces. Terminal text renders slightly softer while a background is
+The rest of the theme draws as usual. Pane headers stay solid unless
+[Frosted glass](#frosted-glass) is on, and web pages keep their own surfaces.
+Editor panes do too, until you turn on **Show background in editor**: they then
+share the picture with the terminals, at the same transparency, blur and fit,
+in Markdown reading and split views as well. Turn it off and the editor has its
+theme's background back. Terminal text renders slightly softer while a background is
 set, because the terminal then draws on a see-through surface; pick **None** and
 full sharpness returns.
 
@@ -96,6 +99,28 @@ A background belongs to the whole app, like the theme: one for every workspace,
 and a change reaches every open window at once. Files over 1 GB are refused.
 Blur, Fit and playback speed are covered under
 [Configuration](/docs/configuration/#appearance).
+
+## Frosted glass
+
+**Settings → Appearance → Frosted glass** carries the background under the rest
+of the window. Its colors show, heavily blurred, through the sidebars, the title
+bar, the status bar and the pane headers, and menus and Settings get a denser
+version of the same glass. It is off until you turn it on, and it works with
+every theme. Without a background, the glass takes a soft sheen from the theme's
+accent instead.
+
+**Glass strength** appears under the switch once a background is chosen. It sets
+how much of the picture's color comes through, from 0% (the plain theme color)
+to 40%, and starts at 18%. A light theme over a dark picture may need more
+before you notice it. As the glass clears, its gray text moves toward the
+theme's main text color so it stays readable; a very bright picture under a dark
+theme, or a very dark one under a light theme, can still make small text hard to
+read at the top of the range. A title bar or status bar with text colors of its
+own from the theme keeps a denser tint.
+
+Frosted glass steps aside when your system asks for reduced transparency, more
+contrast or forced colors. It has no effect on terminal text, and the editor
+keeps its own switch, **Show background in editor**.
 
 ## Backdrop
 
@@ -186,13 +211,14 @@ specific colors, focus rings, buttons, selected rows, links, and Git states use
 those instead of forcing the accent into every role. `panel` should sit slightly
 above `bg` in lightness; the hairlines are the borders everywhere.
 
-TermHQ keeps text readable whatever a palette says. `muted`, `faint`, `link`,
-`warn`, `ok` and the Git added, modified and deleted colors are raised toward
-`ink` until they reach a 4.5:1 contrast on the theme's own surfaces. The accent
-gets the same floor wherever it is read as text — a branch name, a selected
-tab — while buttons and other fills keep its exact color. The built-in themes
-already clear the floor; it matters most for imported light themes. The
-example's `faint` is chosen to clear it, which is why it reads `#7d7d86`.
+TermHQ keeps text readable in built-in and downloaded themes. `muted`, `faint`,
+`link`, `warn`, `ok` and the Git added, modified and deleted colors are raised
+toward `ink` until they reach a 4.5:1 contrast on the theme's own surfaces. The
+accent gets the same floor wherever it is read as text — a branch name, a
+selected tab — while buttons and other fills keep its exact color. In a theme
+you write, the colors you name are drawn exactly as written, and the floor
+covers only the ones you leave out. The example's `faint` clears 4.5:1 by
+itself, which is why it reads `#7d7d86`.
 
 ### The template is the contract
 
@@ -265,6 +291,39 @@ When Open VSX can't be reached, Browse says so, with **Try again** and **Show
 installed**; the packs you already have keep working without it. A search that
 finds nothing offers **Clear search**, and an empty Installed view offers
 **Browse packs**.
+
+### Improving a downloaded theme
+
+A downloaded theme was written for another editor's window, so some arrive with
+text you can't read, no visible highlight color, or an outline, a selected row
+or a button that disappears. TermHQ can improve such a theme as it draws it. It
+fixes only what is hard to see, with the theme's own colors, and never changes
+the theme's file. Backgrounds and syntax colors stay as the theme has them.
+
+When a pack you install has something to improve, the Marketplace asks:
+**Improve** or **Keep as downloaded**. Check **For every downloaded theme** to
+make that answer the rule from then on. A pack with nothing to improve installs
+without a question.
+
+You can change your mind at any time:
+
+- **On a tile** — in **Installed**, an improved variant wears an **Improved**
+  tag, and one that could be improved shows **Improve** under the pointer.
+  Click the tag to switch that variant. Its tip names what changes, such as
+  error text, terminal colors or the highlight color.
+- **For a pack** — its menu has **Improve every variant**, or **Show as
+  downloaded** once they all are.
+- **For the theme you are using** — a switch in **Settings → Appearance →
+  Theme**, named after the theme, lists what it fixes.
+- **For everything** — **Settings → Appearance → Improve downloaded themes**:
+  **Ask at each download** (the default), **Always** or **Never**. Always and
+  Never apply to every downloaded theme, and you can still switch one
+  afterwards.
+
+Themes you downloaded before stay as they were until you choose. Built-in themes
+and themes you make are never improved, and a theme with nothing to fix has no
+tag. A pack installed by a much older TermHQ has less to work from; **Update
+pack** downloads it again.
 
 ### How imported colors are used
 

@@ -76,7 +76,8 @@ permanently.
 
 Click a file to open its diff. It opens on the first change; step through the
 rest with the arrows either side of the **Change 1 of 7** list, or pick one from
-it. From an unstaged diff, click a change's gutter mark — or **Stage change** —
+it; <kbd>Esc</kbd> closes that list before it closes the diff. From an unstaged
+diff, click a change's gutter mark — or **Stage change** —
 to stage just that hunk; from a staged diff, the same gesture unstages it. Stage
 the last change and the overlay says **All staged.**, with **Next file** to move
 on. The overlay's header also stages or unstages the whole file, discards its
@@ -96,7 +97,8 @@ menu arrow at the end. The button, a check mark with the number of staged
 changes, records exactly what is in **Staged Changes**.
 <kbd>Ctrl</kbd>+<kbd>Enter</kbd> (<kbd>⌘</kbd>+<kbd>Enter</kbd> on macOS),
 named in the button's tooltip, commits from the message box without reaching
-for the pointer. The box grows with your message, up to eight lines.
+for the pointer. The box grows with your message, up to eight lines. A message
+you have started is still there if you close the sidebar and open it again.
 
 While a commit runs — your hooks, a signing prompt — the button spins and the
 box is read-only, so the same commit cannot start twice. A finished commit
@@ -278,7 +280,8 @@ palette's **Git** scope lists them, along with **Worktrees**. None has a
 keyboard shortcut by default, so they take no keys away from your shells.
 **Git: Commit**, **Git: Switch Branch** and **Git: Stash Changes** leave the
 keyboard in the panel — in the message box, the branch picker or the stash
-form — so you can type right away.
+form — so you can type right away. An action runs once, when you ask for it:
+one that can't run then is dropped rather than left to run later.
 
 When Git refuses an action, the message appears beneath the panel's header
 with a plain-language summary and suggested next step, and its text can be

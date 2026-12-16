@@ -266,6 +266,14 @@ in, and it is not synced to windows already open.
   while you use the mouse in that pane, and puts them away once the mouse has
   rested in one spot for five seconds or has left. On, every pane shows them all
   the time. See [The pane header](/docs/panes-and-layout/#the-pane-header).
+- **Frosted glass** — default off. Carries your background, softly blurred,
+  behind the sidebars, the title bar, the status bar and the pane headers, with
+  a denser glass on menus and Settings. Without a background it takes a soft
+  sheen from the theme's accent. See
+  [Frosted glass](/docs/theming/#frosted-glass).
+- **Glass strength** — shown while Frosted glass is on and a background is
+  chosen. How much of the picture's color comes through the glass: 0–40%,
+  default 18%. 0% is the plain theme color.
 - **Backdrop blur** — how much the window behind softens while the command
   palette, the workspace picker, Settings, the [Worktrees](/docs/worktrees/)
   view, History or a Git diff is open: off to 12 px, default 2 px. Off keeps
@@ -286,6 +294,14 @@ in, and it is not synced to windows already open.
   Marketplace & installed…**: a page inside Settings for theme packs from Open
   VSX. The **Appearance** link at its top, or <kbd>Esc</kbd>, returns to
   Appearance.
+- **Improve downloaded themes** — **Ask at each download** (the default),
+  **Always** or **Never**. Fixes text, outlines and buttons that are hard to see
+  in a downloaded theme, and a missing highlight color, with the theme's own
+  colors and without changing its file. Always and Never decide for every
+  download; one theme can still be switched after. While the theme you are using
+  has something to improve, a switch named after it sits above **Terminal
+  theme**. Themes you make are never changed. See
+  [Improving a downloaded theme](/docs/theming/#improving-a-downloaded-theme).
 - **Chrome finish on logo** — default on. Off gives the start screen's logo
   and working agent icons solid theme colors, with no reflection.
 - **Background** — a picture, a GIF or a looping video behind your terminals.
@@ -299,6 +315,9 @@ in, and it is not synced to windows already open.
   appear:
   - **Transparency** — how much of the background shows through the terminals,
     0–100%, default 25%. Text stays solid at any value.
+  - **Show background in editor** — default off. Editor panes share the same
+    background, transparency, blur and fit, in Markdown reading and split views
+    too. Off gives the editor its theme's background back.
   - **Improve text contrast** — default on. Makes faint text easier to read
     against the terminal theme while a background is showing. Off keeps the
     exact colors chosen by the CLI. It updates open terminals immediately;

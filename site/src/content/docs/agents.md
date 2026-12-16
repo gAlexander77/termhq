@@ -35,6 +35,10 @@ generic mark. On custom or older Windows shells, a background agent can sometime
 look active when the shell does not expose its prompt boundary. An icon
 identifies a running program; it does not indicate whether a task succeeded.
 
+Some agents turn a small spinner in front of their terminal title while they
+work. A pane's name leaves it out, since the pane's mark already says the agent
+is working.
+
 ## Launching one in the focused terminal
 
 A terminal pane's header has an **✳** button listing your agent commands —

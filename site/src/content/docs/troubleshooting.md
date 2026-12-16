@@ -133,6 +133,15 @@ has exited. If it cannot check that process, it still waits for the timeout.
 **Your work is not gone.** The terminals are still running. Quit and open TermHQ
 again, or open a second window, and they are adopted back.
 
+## Typing gets slow after hours of use
+
+Update to 0.4.0 or later. Earlier versions could slow down over a long day with
+several agents working, and 0.4.0 fixes the causes we found. On an older
+version, close the window and open the workspace again: your shells and agents
+[keep running](/docs/persistent-sessions/) in between. If 0.4.0 still slows
+down, [report it](#reporting-a-bug) with how many agents were working and how
+long the window had been open.
+
 ## TermHQ shows an error recovery card
 
 Choose **Reload**. The card replaces the old blank-screen failure mode and
@@ -402,6 +411,9 @@ Read what **Settings → Appearance → Background** says under the tiles:
   choose **Try again** after a passing failure.
 - **is no longer in the backgrounds folder, so nothing is shown** — the file was
   deleted or renamed in `backgrounds/`. Pick another, or add it again.
+
+An editor stays plain until you turn on **Settings → Appearance → Show
+background in editor**. Web pages never show the background.
 
 A file over 1 GB is refused when you add it, with its size in the message.
 

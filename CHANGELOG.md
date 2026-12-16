@@ -10,6 +10,62 @@ versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Nothing yet.
 
+## 0.4.0 — 2026-12-16
+
+### Added
+
+- **Frosted glass.** **Settings → Appearance → Frosted glass** carries your
+  background behind the sidebars, the title bar, the status bar and the pane
+  headers, softly blurred, with a denser glass on menus and Settings. It works
+  with every theme, and without a background it takes a soft sheen from the
+  theme's accent. Off by default. **Glass strength** sets how much of the
+  picture comes through. See [Theming](/docs/theming/#frosted-glass).
+- **Improve a downloaded theme.** Some downloaded themes arrive with text you
+  can't read, no visible highlight color, or an outline or button that
+  disappears. TermHQ can now fix just those parts with the theme's own colors.
+  It asks when you download one, marks what it changed with an **Improved** tag
+  you can click to switch back, and never edits the theme's file.
+  **Settings → Appearance → Improve downloaded themes** answers for every
+  download, and themes you make are never touched. See
+  [Theming](/docs/theming/#improving-a-downloaded-theme).
+- **Your background behind the editor.** **Settings → Appearance → Show
+  background in editor** lets editor panes share the picture or video behind
+  your terminals, in Markdown reading and split views too. Off by default.
+
+### Changed
+
+- **Typing stays quick while agents work.** 0.3.11 could get slow after hours
+  of use, in typing and in every click, until you closed the window and opened
+  it again. Working agents' icons, an agent's spinning title, long folders in
+  Files and saving the layout all took turns in front of your next key, and no
+  longer do. If it still slows down for you, please
+  [tell us](/docs/troubleshooting/#reporting-a-bug).
+- **A pane's name leaves out the agent's spinner.** The pane's icon already
+  shows that the agent is working.
+- **New app icons on Windows and macOS.** The TermHQ mark has a dark glass
+  finish, in a shape made for the taskbar on Windows and the Dock on macOS.
+
+### Fixed
+
+- **A Git action runs once.** Opening the sidebar could repeat your last Pull,
+  Push, Fetch or Stage All, or show "focus moved to another folder before this
+  ran" when you had asked for nothing.
+- **Git errors clear.** "git status failed" goes away once Git answers again,
+  and an error from one folder no longer shows up in the next.
+- **A commit message you have started is kept** when you close the sidebar.
+- **A terminal you bring back from the stash stays at its last line.** One that
+  came back smaller sat above the prompt and stopped following its output.
+- **The focused pane's outline is even in the Boxy pane style.** It got thinner
+  beside the header.
+- **Start an agent from a worktree's menu.** In Worktrees, the list of agents
+  beside **Open in** was cut off.
+- **Escape closes the list of changes in a diff** before it closes the diff.
+- **Find counts new matches while you are scrolled up**, in a terminal running
+  the Ghostty engine.
+- **A short list that opens upward stays beside its button** in Settings.
+- **Undo close** no longer opens a pane's name for editing or repeats its last
+  zoom.
+
 ## 0.3.11 — 2026-12-15
 
 ### Added

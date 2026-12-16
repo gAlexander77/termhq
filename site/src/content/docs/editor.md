@@ -148,7 +148,13 @@ menus, suggestions, diffs, and syntax. Built-in and hand-made themes draw syntax
 from the
 terminal palette, so an editor and terminal beside each other belong to the same
 workspace. Themes imported from Open VSX keep their own editor colors and syntax
-rules. See [Theming](/docs/theming/).
+rules; where TermHQ improves one, the parts that were hard to see are improved
+here too. See [Theming](/docs/theming/).
+
+A picture or video behind your terminals can sit behind the editor as well,
+including the Markdown views. Turn on **Settings → Appearance → Show background
+in editor**, a row that appears once you have chosen a background. It starts
+off, and it uses the same transparency as your terminals.
 
 <kbd>Ctrl</kbd>+<kbd>F</kbd> opens find and replace while an editor is
 focused, in a bar that looks like a terminal's, rather than the terminal's
