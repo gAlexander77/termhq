@@ -135,10 +135,11 @@ again, or open a second window, and they are adopted back.
 
 ## Typing gets slow after hours of use
 
-Update to 0.4.0 or later. Earlier versions could slow down over a long day with
-several agents working, and 0.4.0 fixes the causes we found. On an older
-version, close the window and open the workspace again: your shells and agents
-[keep running](/docs/persistent-sessions/) in between. If 0.4.0 still slows
+Update to 0.4.1 or later. Earlier versions could slow down over a long day with
+several agents working. 0.4.0 fixed several causes, and 0.4.1 fixes another: links
+that an agent prints again and again. On an older version, close the window and
+open the workspace again: your shells and agents
+[keep running](/docs/persistent-sessions/) in between. If 0.4.1 still slows
 down, [report it](#reporting-a-bug) with how many agents were working and how
 long the window had been open.
 
@@ -272,7 +273,9 @@ have more than one. The mini-waveform beside the mic button tells the same story
 live: it scrolls with real input, so a flat line means no audio is arriving.
 
 On macOS the permission matters twice over: without it, microphones do not
-enumerate at all, so the device list comes up empty rather than wrong.
+enumerate at all, so the device list comes up empty rather than wrong. Versions
+before 0.4.1 could never ask for it, and every recording failed at once. Update,
+and macOS asks the first time you dictate.
 
 When dictation cannot start or finish, the status bar says why; hover the
 notice for the fix:
@@ -298,7 +301,8 @@ notice for the fix:
 If it hears you but the words come out wrong, check the **dictation
 language** in Settings → Voice — and note that models labeled *English only*
 stay English whatever the language is set to; only multilingual models follow
-it.
+it. A [different model](/docs/dictation/#choosing-a-speech-model) may also hear
+you better.
 
 If the words landed in a different pane than you expected: they go to the
 terminal you started dictating in, whatever you clicked since. The full feature

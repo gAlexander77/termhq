@@ -76,7 +76,7 @@ Linux support is pending.
 
 ## Voice dictation
 
-Dictation runs on local Whisper models: transcription happens on your own
+Dictation runs on local speech models: transcription happens on your own
 machine.
 
 The installers ship **without a speech model**, which is most of why they are
@@ -86,12 +86,12 @@ nothing voice-related runs: nobody gets handed a hundred-megabyte AI download
 they did not ask for. On macOS the first recording asks for microphone
 permission, as any app does.
 
-Four models are offered, from a quick 78 MB English-only one to a 1.6 GB
-multilingual one — each labeled with its size and language coverage, and the
-panel says in plain text exactly where every download comes from. Models can
-be switched, deleted, or re-downloaded at any time, they survive app updates,
-and if you already have a compatible model file of your own, **Import** brings
-it in instead.
+Thirteen models are offered, from a quick 78 MB English-only one to a 1.6 GB
+multilingual one — each labeled with its size and language coverage, two of them
+marked **Recommended**, and the panel links the sources they come from. Models can
+be switched, deleted, or re-downloaded at any time, they survive app updates, and
+you can import a compatible model of your own instead.
+[Choosing a speech model](/docs/dictation/#choosing-a-speech-model) compares them.
 
 Dictation listens in **English** by default. **Settings → Voice** has a
 language dropdown with fifteen more, plus an auto-detect option that lets a

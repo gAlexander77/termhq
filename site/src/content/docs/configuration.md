@@ -851,22 +851,26 @@ and create worktrees. These settings tune its defaults:
   Dutch, French, German, Hindi, Italian, Japanese, Korean, Polish, Portuguese,
   Russian, Spanish, Turkish and Ukrainian), or **Auto-detect**, which lets a
   multilingual model identify the language per recording. English-only models
-  transcribe English regardless, and the panel warns about that combination
-  when you pick it.
+  transcribe English regardless, and the panel warns you when your model doesn't
+  cover the language you pick.
 - **Test microphone** — record a few seconds and play them back through the
   exact capture path dictation uses, with a verdict on the level — so "is my
   mic working?" gets answered before any words are spent on it.
 - **Speech model** — the models as one list, each row saying what its model is
-  good for, with its size and language coverage. **Download** fills that row
+  good for, with its size and language coverage. **All**, **ONNX** and
+  **Whisper** narrow the list to one kind. **Download** fills that row
   with how much is done and the time left; <kbd>Esc</kbd> or the row's × cancels
   it, and a finished download becomes the model dictation runs. Click a
   downloaded model to use it, or move with the arrows and press
   <kbd>Enter</kbd>, which also downloads a model that isn't here yet; a click
   on such a row does nothing, so a stray click never starts a download.
-  Deleting a model asks in its row, saying how much space it frees. **Import…**
-  brings in a file of your own. Every downloaded model records where it came
+  Deleting a model asks in its row, saying how much space it frees. The first
+  ONNX model also downloads the engine they share, which **Remove** under the list
+  deletes. **Import Whisper (.bin)…** and **Import ONNX folder…** bring in a model
+  of your own. Every downloaded model records where it came
   from and when, and the panel links its sources so you can verify them
-  yourself.
+  yourself. See
+  [Choosing a speech model](/docs/dictation/#choosing-a-speech-model).
 - **Hold to talk** — default off. Hold the key below in a terminal for a moment
   to start dictating; let go to transcribe. A character key types on the press;
   holding it takes the character back when recording starts. Off by default

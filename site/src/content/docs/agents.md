@@ -120,7 +120,8 @@ agents it could not find on your `PATH`.
 Opening TermHQ from Finder or the Dock should find the same agent CLIs as your
 terminal. TermHQ reads the `PATH` from your interactive login shell and caches
 it, including paths added by Homebrew, npm and shell startup files. IDE and file
-openers use that resolved path too. The initial launcher lookup runs in the
+openers use that resolved path too. If your shell takes several seconds to start,
+agents show up once it has answered. The initial launcher lookup runs in the
 background so it does not hold up the interface.
 
 If your shell's `PATH` changes while TermHQ is open — an installer adding a
@@ -602,7 +603,7 @@ space bar for a moment is the whole gesture, the way Claude Code's own
 dictation works, for every program; rebind it to a key of its own (Right Ctrl,
 say) and Claude Code's keeps working beside it.
 
-Transcription happens on your machine, on a local Whisper model you pick and
+Transcription happens on your machine, on a local speech model you pick and
 download once in **Settings → Voice** (or bring your own) — which matters for
 a tool sitting in front of proprietary source. English by default, fifteen
 other languages in the same panel. Linux support is pending. The whole feature

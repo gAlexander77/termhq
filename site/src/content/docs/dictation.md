@@ -2,12 +2,12 @@
 title: "Dictation"
 metaTitle: "Local voice dictation with Whisper — TermHQ"
 weight: 62
-description: "Talk into a terminal, a text field or a web page: on-device transcription with a local Whisper model, started from a button, a chord, or a held key."
+description: "Talk into a terminal, a text field or a web page: on-device transcription with a local speech model, started from a button, a chord, or a held key."
 ---
 
 TermHQ types what you say into a terminal, into one of its own text fields, or
 into a text field on a web page in a browser pane.
-Transcription happens on your own machine, on a Whisper model you download
+Transcription happens on your own machine, on a speech model you download
 once — nothing is sent anywhere, which matters for a terminal sitting in front
 of proprietary source. It exists because prompts to coding agents are long and
 typing them is the slow part, but it works at any shell prompt.
@@ -19,12 +19,13 @@ button at all. Open **Settings → Voice**, download a model (or import one you
 already have), close Settings, and the button appears in the title bar. The
 panel says at the top whether dictation can run on this build and whether a
 model is ready, before it offers anything to download.
-[Installation](/docs/installation/#voice-dictation) covers the models and their
+[Choosing a speech model](#choosing-a-speech-model) has the models and their
 sizes; **Test microphone** in the same panel plays a few seconds back through
 the exact capture path dictation uses, so a silent microphone is found before
 any words are spent on it.
 
-The speech models are one list. Choose a downloaded one to use it; on one that
+The speech models are one list, which **All**, **ONNX** and **Whisper** above it
+narrow to one kind. Choose a downloaded one to use it; on one that
 isn't here yet, press <kbd>Enter</kbd> or its **Download** button, and its own
 row fills as it downloads, saying how much is done and how long is left. A
 model you download becomes the one dictation uses. <kbd>Delete</kbd>, or a
@@ -173,19 +174,52 @@ tooltip says what to do:
 | Dictation: The microphone could not be opened | The tooltip carries the system's own reason. |
 | Dictation: No speech model is installed | Download one in **Settings → Voice**. |
 | Dictation: Nothing was heard | Speak a little longer, or check the level with **Settings → Voice → Test microphone**. |
-| Dictation: Transcription failed | The tooltip carries Whisper's own error. |
+| Dictation: Transcription failed | The tooltip carries the speech engine's own error. |
 
 At the same time, the mic button shows its warning mark for a moment, with
 *Dictation failed* beside it.
 The status bar message drains a bar along its bottom edge and disappears after 8
 seconds; hover it to hold it.
 
-## Language and models
+## Choosing a speech model
+
+**Settings → Voice** offers thirteen models, and every one runs on your own
+machine. Start with a **Recommended** one:
+
+| Model | Download | Languages | Good for |
+|---|---|---|---|
+| `parakeet-tdt-0.6b-v3` *(recommended)* | 672 MB | 25 European languages | Most people: quick, accurate and punctuated |
+| `moonshine-tiny-en` | 124 MB | English | The quickest, for short dictation |
+| `moonshine-base-en` | 287 MB | English | Sharper than tiny, and still very quick |
+| `canary-180m-flash` | 207 MB | English, Spanish, German, French | Punctuated dictation; slower on long recordings |
+| `sense-voice-small` | 240 MB | English, Chinese, Japanese, Korean | Quick and punctuated |
+| `tiny.en` | 78 MB | English | Short commands; the roughest |
+| `base.en` | 148 MB | English | Everyday dictation |
+| `small.en-q5_1` | 190 MB | English | Sharper than base, at a similar size |
+| `small.en` | 488 MB | English | Long sentences; slower |
+| `large-v3-turbo-q5_0` *(recommended)* | 574 MB | About 99 | Close to the best Whisper, at a third of the size |
+| `large-v3-turbo-q8_0` | 874 MB | About 99 | Close to the full Turbo, at about half the size |
+| `large-v3-q5_0` | 1.1 GB | About 99 | Noisy or accented speech; the slowest |
+| `large-v3-turbo` | 1.6 GB | About 99 | The full-size Turbo |
+
+The first five are **ONNX** models and the rest are **Whisper** models. The engine
+for Whisper comes with TermHQ. The ONNX models share one called
+[sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), between 30 and 64 MB
+depending on your computer, which downloads with the first of them. TermHQ checks
+it against a known checksum before using it, and **Remove** under the list deletes
+it again.
+
+To use a model of your own, choose **Import Whisper (.bin)…** for a file
+whisper.cpp can load, or **Import ONNX folder…** for the folder of a sherpa-onnx
+model.
+
+## Language
 
 Dictation listens in English by default. **Settings → Voice → Dictation
 language** offers fifteen more and an auto-detect option that lets a
 multilingual model identify the language per recording; models labeled
-*English only* stay English whatever this says. Models can be switched, deleted
+*English only* stay English whatever this says, and the panel warns you when the
+model you use doesn't cover the language you picked. Models can be switched, deleted
 or re-downloaded at any time, and they survive updates.
 
 When something is wrong — no button, a flat waveform, the wrong words — see

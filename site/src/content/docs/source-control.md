@@ -123,8 +123,8 @@ The menu arrow beside the button also offers, each with its icon:
 ## Browse history
 
 Click **History** in the panel's header to open the repository's commit graph
-over the panes. The button stays pressed while History is open, and
-<kbd>Esc</kbd> walks back. Each row shows its
+over the panes, on its newest commit. The button stays pressed while History is
+open, and <kbd>Esc</kbd> walks back. Each row shows its
 branches and tags — two at most, then a count such as **+2** — its author with
 their picture, the message, and a relative time. The header counts what is
 loaded, such as "100+ commits" while there is more to scroll to. The arrow keys
@@ -138,7 +138,8 @@ changes. With **Settings → Appearance → Animate panes** off, or reduced moti
 in your system settings, they simply appear.
 
 Select a commit for its full message — selectable, so you can copy from it —
-and its changed files, then open any file to compare that version with its
+and its changed files, the first 300 of them in a very large commit with a button
+for the rest. Then open any file to compare that version with its
 parent. The diff opens on its first change, and the arrows either side of the
 **Change 1 of 7** list step through the rest. From a commit's diff, **open
 current file** opens the file as it is in your working tree today, not that
@@ -161,9 +162,13 @@ walks that branch too. Nothing is checked out: a **back to** link, such as
 **back to main**, returns to the branch you are on, and History always opens
 there. <kbd>Esc</kbd> closes the list before it closes History.
 
-From a selected commit you can **copy id**, **branch from here**, or — when
-TermHQ recognizes the remote's host, such as GitHub or GitLab — **open on** that
-host, which opens the commit's page in a [browser pane](/docs/browser-panes/).
+A selected commit has three buttons. **Copy id** copies its full ID. **New
+branch…** creates a branch at that commit and switches to it. The third has the
+name and mark of the site your remote is on, such as **GitHub**, and opens the
+commit's page in a [browser pane](/docs/browser-panes/). TermHQ knows GitHub,
+GitLab, Bitbucket, Azure DevOps, Codeberg and Gitea, and a company's own GitHub,
+GitLab or Gitea when its address says which it is. For any other site there is no
+button, because the link would be a guess.
 **File history** follows a file through renames and shows the path it had at
 each commit. Open it from a changed file's right-click menu here, or from any
 file's right-click menu in the Files panel.

@@ -462,6 +462,12 @@ working.
 | Interrupt | <kbd>Ctrl</kbd>+<kbd>C</kbd> *(with no selection)* |
 | Paste | <kbd>Ctrl</kbd>+<kbd>V</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>, or <kbd>Shift</kbd>+<kbd>Insert</kbd> |
 
+On macOS, <kbd>⌘</kbd>+<kbd>V</kbd> pastes and <kbd>Ctrl</kbd>+<kbd>V</kbd> goes to
+the program in the terminal: visual block in Vim, or an image into Claude Code.
+<kbd>Option</kbd>+<kbd>←</kbd> and <kbd>Option</kbd>+<kbd>→</kbd> move by a word,
+and holding a letter repeats it. The accent picker does not open in TermHQ; accents
+typed with <kbd>Option</kbd> work as usual.
+
 ## Voice
 
 | Action | Shortcut |
@@ -720,8 +726,8 @@ Two ways out:
 1. **Rebind or clear** the TermHQ action in **Settings → Shortcuts**.
 2. **Ultra focus** (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd>) — hands every
    keystroke to the terminal and turns TermHQ's shortcuts off. That includes
-   <kbd>Ctrl</kbd>+<kbd>V</kbd>, which normally pastes, so Vim can receive it to
-   enter visual block mode.
+   <kbd>Ctrl</kbd>+<kbd>V</kbd>, which normally pastes on Windows, so Vim can
+   receive it to enter visual block mode. On macOS it always reaches Vim.
 
 Two things stay TermHQ's by design even in ultra focus:
 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> still pastes — it is not a control

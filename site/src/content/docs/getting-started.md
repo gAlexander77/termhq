@@ -183,6 +183,8 @@ This is the behavior Windows Terminal uses.
 
 Paste is <kbd>Ctrl</kbd>+<kbd>V</kbd>,
 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> or <kbd>Shift</kbd>+<kbd>Insert</kbd>.
+On macOS it is <kbd>⌘</kbd>+<kbd>V</kbd>, and <kbd>Ctrl</kbd>+<kbd>V</kbd> goes to
+the program.
 What a right-click does is up to **Settings → Terminal → Right-click in a
 terminal**. The default, **Automatic**, opens a menu on macOS — Copy, Paste,
 Select all, Clear and Find — and on Windows copies the selection if there is

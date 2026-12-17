@@ -9,7 +9,7 @@ shells and their PTYs, keeping sessions alive after the window closes, reading
 and writing files — are native Rust code. Where a proven tool already does a
 job, TermHQ drives that tool instead of rewriting it: git runs through the `git`
 program installed on your machine, dictation through the whisper.cpp engine
-bundled with TermHQ, and SSH through the OpenSSH client already on your machine.
+bundled with TermHQ or sherpa-onnx if you choose one of its models, and SSH through the OpenSSH client already on your machine.
 
 The interface is rendered by your operating system's own webview through
 [Tauri](https://v2.tauri.app/), not by a bundled browser. That one choice is
@@ -91,8 +91,8 @@ Where a piece of the stack is the acknowledged best tool, TermHQ uses it and
 says so: terminals are drawn by xterm.js and files edited in
 [Monaco](https://microsoft.github.io/monaco-editor/), the two engines VS Code
 itself uses; dictation runs on
-[whisper.cpp](https://github.com/ggml-org/whisper.cpp), entirely on your
-machine; git operations run through the `git` already on your `PATH`, with your
+[whisper.cpp](https://github.com/ggml-org/whisper.cpp) or
+[sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), entirely on your machine; git operations run through the `git` already on your `PATH`, with your
 credentials, hooks, and configuration; SSH connections run through the OpenSSH
 client already on your machine, with your keys, agent and `ssh_config`, nothing
 installed on either side and no secret stored by TermHQ; language intelligence
@@ -102,8 +102,8 @@ you install yourself; themes and icon packs install from
 
 ## What reaches the network
 
-With local Whisper models, dictation is processed on your machine; downloads
-— a theme, an icon pack, a speech model — happen when you ask for them, from
+Dictation is processed on your machine; downloads — a theme, an icon pack, a
+speech model and the engine it needs — happen when you ask for them, from
 sources the interface names. Three things reach the network without a
 separate request, and each has a switch:
 

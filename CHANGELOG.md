@@ -10,6 +10,84 @@ versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Nothing yet.
 
+## 0.4.1 — 2026-12-17
+
+### Added
+
+- **Nine more speech models.** Dictation is no longer only Whisper.
+  **Settings → Voice** adds Parakeet, our pick for most people, with punctuation
+  and 25 European languages, as well as Moonshine, Canary, SenseVoice and smaller
+  versions of the large Whisper models. They all run on your computer. The first
+  of the new ONNX models also downloads the engine they share. See
+  [Dictation](/docs/dictation/#choosing-a-speech-model).
+- **Import an ONNX model folder of your own**, beside the Whisper files you could
+  already import.
+
+### Changed
+
+- **Git History has a new look.** It now matches the Worktrees view: columns that
+  line up, the branch and the search in the header, and a commit's details with
+  real buttons. It opens on the newest commit. See
+  [Source control](/docs/source-control/#browse-history).
+- **Git History knows where your repository lives.** A commit's link carries the
+  name and mark of its site, for GitHub, GitLab, Bitbucket, Azure DevOps, Codeberg
+  and Gitea, and so do that remote's branches.
+- **On macOS, the keyboard follows Mac terminals.** <kbd>Ctrl</kbd>+<kbd>V</kbd>
+  goes to the program, for visual block in Vim or an image in Claude Code, and
+  <kbd>⌘</kbd>+<kbd>V</kbd> pastes. <kbd>Option</kbd>+<kbd>←</kbd> and
+  <kbd>→</kbd> move by a word. Holding a letter repeats it instead of opening the
+  accent picker.
+
+### Fixed
+
+- **A terminal no longer slows down by the hour.** Each time an agent redrew a
+  link, its terminal kept a little more to check, until a burst of output could
+  hold up the whole window. 0.4.0 still had this.
+- **Files opened at the same moment all open**, as tabs of one editor. Some lost
+  their tab or came up in panes that could not be closed.
+- **Edits you give up stay given up.** After **Switch without saving**, they came
+  back with the workspace.
+- **A pane opened right after you close another** is no longer invisible.
+- **Dictation works when your Windows user name has an accent in it.**
+- **The editor's cursor keeps up** while you drag a selection.
+- **Git History stays quick on huge commits.** Scrolling past one with thousands
+  of files could take seconds.
+- **Go to definition goes there** when a language server has the answer, instead
+  of offering a list of two, and hovering no longer says things twice.
+- **Find from rendered Markdown** types into the search, not into the file.
+- **The editor's menus** open at the pointer, show over a web page beside them and
+  match light themes, and a folder's menu in Files scrolls when the window is too
+  short for it.
+- **Files stays steady.** It no longer blinks empty between panes in different
+  folders, and it comes back when the agents sidebar closes in a narrow window.
+- **A pane keeps following its program's name** if you open the name for editing
+  and leave it as it was.
+- **A video background holds still** when your system asks for less motion.
+- **The command palette opens smoothly**, and switching to columns no longer ends
+  with a jump.
+
+### Fixed on macOS
+
+- **Dictation can ask for the microphone.** No released version could, so every
+  recording failed at once. macOS asks the first time you dictate.
+- **Closing a terminal no longer runs a half-typed line.**
+- **macOS no longer rewrites what you type.** Quotes stay straight, two hyphens
+  stay two hyphens, and its Services no longer take TermHQ's shortcuts.
+- **<kbd>⌘</kbd>+<kbd>W</kbd> behind a dialog** no longer closes the terminal
+  under it, and <kbd>⌘</kbd>+<kbd>C</kbd> copies from a terminal running the
+  Ghostty engine.
+- **Keys typed after <kbd>Enter</kbd> or <kbd>Esc</kbd>** could be held back for up
+  to five seconds outside a terminal.
+- **Agents are found even when your shell is slow to start**, and shells have a
+  UTF-8 locale when you open TermHQ from Finder.
+- **Web pages with a frame in them stay open** instead of turning into **Page
+  unavailable** after 30 seconds, and the address follows the page.
+- **Deleting a file works** without permission to control Finder, and names with
+  accents are found in Files.
+- **Remove? in Settings takes the click.**
+- **Frosted glass follows Reduce Transparency**, and a GIF background follows
+  Reduce Motion.
+
 ## 0.4.0 — 2026-12-16
 
 ### Added
