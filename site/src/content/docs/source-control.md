@@ -74,17 +74,27 @@ A discard confirmation tells you what the file will return to. Untracked files
 go to the operating system's recycle bin or trash rather than disappearing
 permanently.
 
-Click a file to open its diff. It opens on the first change; step through the
-rest with the arrows either side of the **Change 1 of 7** list, or pick one from
-it; <kbd>Esc</kbd> closes that list before it closes the diff. From an unstaged
-diff, click a change's gutter mark — or **Stage change** —
-to stage just that hunk; from a staged diff, the same gesture unstages it. Stage
-the last change and the overlay says **All staged.**, with **Next file** to move
-on. The overlay's header also stages or unstages the whole file, discards its
-changes (asking first), steps to the previous or next file in the group, and
-switches that diff between side by side and stacked; **Settings → Git → Diff
-layout** chooses which one diffs open in. If the file changed after the diff
-opened, TermHQ refreshes instead of applying an action to stale content.
+Click a file to open its diff. The header shows the file's icon, its name with
+the lines it gained and lost, and under it the folder and what is compared. The
+diff opens on its first change, already compared and in color; step through the
+rest with the arrows either side of **Change 1 of 7**, or with the keys listed
+at the foot of the popup, the same as VS Code's. The change you are on has a bar
+down its margin, and putting the caret in a change selects it. From an unstaged
+diff, click a change's plus in the gutter — or **Stage change** — to stage just
+that hunk; from a staged diff, its minus or **Unstage change** unstages it.
+Stage the last change and the popup says **All staged**, with **Next file** to
+move on. The header's buttons also stage or unstage the whole file, discard its
+changes (asking first), switch between side by side and one column, fold the
+unchanged lines, open the file in an editor pane, and step to the previous or
+next file in the group (**File 2 of 9**). **Settings → Git → Diff layout** and
+**Fold unchanged lines in a diff** choose how a diff opens. A change in
+whitespace alone is a change. If the file changed after the diff opened, TermHQ
+refreshes instead of applying an action to stale content.
+
+Git sometimes lists a file as modified when its text is the same as what is
+staged: only its line endings, its permissions or its timestamp changed. Its
+diff says **No changes in the text** and why, and staging the file takes it off
+the list.
 
 Binary files and files too large to preview are labeled rather than shown as
 garbled text. New files appear as additions, and deleted files can be staged as
@@ -132,18 +142,21 @@ move between commits, and <kbd>Home</kbd> and <kbd>End</kbd> jump to the ends of
 what is loaded.
 
 History rises into place with the rest of the window dimmed and softened behind
-it, and fades as it closes; a diff does the same. **Settings → Appearance →
+it, and fades as it closes; a diff opened from the Git panel does the same. **Settings → Appearance →
 Backdrop blur** and **Backdrop darkness** set how much the window behind
 changes. With **Settings → Appearance → Animate panes** off, or reduced motion
 in your system settings, they simply appear.
 
 Select a commit for its full message — selectable, so you can copy from it —
 and its changed files, the first 300 of them in a very large commit with a button
-for the rest. Then open any file to compare that version with its
-parent. The diff opens on its first change, and the arrows either side of the
-**Change 1 of 7** list step through the rest. From a commit's diff, **open
-current file** opens the file as it is in your working tree today, not that
-commit's version.
+for the rest. Then open any file to compare that version with its parent. The
+diff opens inside History's own card, under the same backdrop: the commits slide
+away and the diff comes in. The back arrow, its X, <kbd>Esc</kbd> or a click
+outside brings History back as you left it, with its commit, scroll and search.
+The diff opens on its first change, the arrows either side of **Change 1 of 7**
+step through the rest, and those either side of **File 2 of 9** step through
+the commit's files. Its open button opens the file as it is in your working
+tree today, not that commit's version.
 
 Committer pictures come from GitHub for noreply addresses and from Gravatar
 otherwise, cached after the first fetch; **Settings → Git → Committer pictures

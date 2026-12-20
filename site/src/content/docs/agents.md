@@ -418,13 +418,15 @@ limit? **Agent usage** is a popup that answers both. The
 [agents sidebar](#the-agents-sidebar)'s **Usage** button opens it beside the
 sidebar, and **View agent usage**, in the menu of the title bar's agents
 button, opens the same popup over the corner of the panes with the sidebar
-still closed. So does **Agents: Show agent usage**, once you give it a shortcut
+still closed. **Usage** in the status bar, after Worktrees, opens it above the
+bar's left end; **Settings → Agents → Usage in the status bar** takes that item
+away. So does **Agents: Show agent usage**, once you give it a shortcut
 in **Settings → Shortcuts**: the same keys, or <kbd>Esc</kbd>, close it and put
 the keyboard back in the pane you were in. It is a preview, and off until you
 turn it on: **Turn on usage
 tracking** in the popup, or **Settings → Agents → Agent usage tracking
-(preview)**. Every way in goes away with **Settings → Agents → Agents sidebar**
-off. A server workspace's window has no **Usage** button and no menu.
+(preview)**. The sidebar's button and the title bar's menu go away with
+**Settings → Agents → Agents sidebar** off. A server workspace's window has no **Usage** button and no menu.
 
 ### Tokens, from local logs
 

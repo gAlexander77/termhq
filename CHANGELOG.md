@@ -10,6 +10,55 @@ versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Nothing yet.
 
+## 0.4.2 — 2026-12-19
+
+### Added
+
+- **Usage in the status bar.** A **Usage** item after Worktrees opens the usage
+  popup above the bar, with the agents sidebar open or shut. **Settings → Agents
+  → Usage in the status bar** takes it away. See
+  [Agents](/docs/agents/#agent-usage-preview).
+- **Fold a diff's unchanged lines**, leaving each change and a few lines around
+  it: a button in the diff's header, and **Settings → Git → Fold unchanged lines
+  in a diff** for how diffs open.
+
+### Changed
+
+- **The Git diff has a new look**, in the style of Git History. One header with
+  the file's icon, its name with the lines it gained and lost, a stepper for the
+  changes and one for the files, and **Stage change** beside them. The change you
+  are on is marked down its margin, the caret selects the change it is in, and the
+  keys that step through changes are VS Code's. See
+  [Source control](/docs/source-control/#review-and-stage-changes).
+- **A file opened from Git History opens in History.** The diff slides in inside
+  History's own card, with no second backdrop, and its X, <kbd>Esc</kbd> or a click
+  outside brings History back as you left it.
+- **Each file arrives whole.** A diff opens already compared, in color, on its
+  first change. Stepping through files changes the name, counts and text in one
+  go, with no blank between files and nothing jumping in the header, however fast
+  you click.
+- **Remote workspaces hold up better across networks**: over Tailscale and IPv6,
+  reconnecting at once when a link drops, and never running a command twice when
+  a reply is lost on the way.
+- **Settings opens faster**, by about a tenth of a second.
+
+### Fixed
+
+- **A change in whitespace alone shows in a diff.** An indent-only change showed
+  nothing, the diff said everything was staged, and staging a change beside it
+  could leave it out.
+- **A file Git lists with no change in its text explains itself.** When only its
+  line endings, permissions or timestamp changed, its diff flashed and then said
+  there was nothing to show. It now says **No changes in the text**, and why.
+- **Menus open where they belong**: in the workspace picker with the glass theme,
+  and in a dialog or sidebar that was still moving into place.
+- **Dialogs and menus fade all the way out**, and the keyboard goes back to where
+  you were when one closes on a click outside.
+- **The shortcut recorder stops when you click away** instead of recording your
+  next shortcut.
+- **A shared computer with a custom name** lists addresses the other computer can
+  reach.
+
 ## 0.4.1 — 2026-12-17
 
 ### Added

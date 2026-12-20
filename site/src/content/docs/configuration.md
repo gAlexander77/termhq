@@ -670,6 +670,9 @@ after a restart, agent launchers and Open in IDE:
   The popup's **Compact** / **Detailed** switch is saved too, as
   `usageCompact` in `config.json`; it has no row here, and **Detailed** is the
   default.
+- **Usage in the status bar** — default on. A **Usage** item at the left of the
+  status bar, after Worktrees, opens the usage popup above the bar. Off removes
+  the item; the agents sidebar's **Usage** button stays.
 - **Reopen agents** — in the **After a restart** card: what the next launch
   does with the agents a restart of the computer or an update ended. **Ask**
   (the default) lists them first, **Always** starts each again in the terminal
@@ -831,6 +834,9 @@ and create worktrees. These settings tune its defaults:
   stays in view beside the icon and only its counts slide out.
 - **Diff layout** — unified (stacked) or side by side; the same toggle lives
   in the diff window's header, and under **Appearance** as **Git diff view**.
+- **Fold unchanged lines in a diff** — default off. On, a diff opens with the
+  lines that did not change folded away, leaving each change and a few lines
+  around it. The diff's header has the same toggle for the one you are reading.
 - **Committer pictures in History** — default on. A picture beside each commit
   in History: a GitHub noreply address names its account, anything else asks
   Gravatar by email digest, cached after the first fetch. Off shows initials
