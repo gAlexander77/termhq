@@ -7,7 +7,7 @@ description: "Connect Claude Code, Codex and other agents to TermHQ, so they can
 
 An agent running in one of TermHQ's terminals can do more than type into its
 own. Through TermHQ it can list the panes in your workspace, read what another
-terminal shows, start a second agent beside itself and hand it a task, open a
+terminal shows, hand a task to a second agent and get its answer back, open a
 file in an editor tab, tell the agents sidebar what it is doing, or ask you a
 question. Agents reach these tools in two ways. Every terminal TermHQ opens has
 a `termhq` command. TermHQ also offers
@@ -18,24 +18,26 @@ default.
 
 ## Connecting an agent
 
-**Settings → MCP → Connect agents** has a tile each for Claude Code, Codex and
-Antigravity, each saying where that agent stands: **Not installed**, **Not
-added**, **Waiting for its first call** or **Connected**.
+**Settings → MCP → Connect agents** lists the agents installed on this computer.
+TermHQ can connect Claude Code, Codex, Antigravity, Grok Build, GitHub Copilot,
+Gemini CLI and Qwen Code. Choose one, and beside the list you see where it
+stands, what to do next and when it last used TermHQ. In the list, a lit dot
+marks a connected agent and a ring one that is ready for its next session.
 
-- **Add** registers TermHQ's tools with that agent, for all your projects. It
-  runs the agent's own command for it, shown on the tile, so the change is the
-  agent's usual configuration and nothing hidden. The command fits on one line;
-  hover over it to read the whole of it.
-- **Agent sessions you start after that have the tools.** A session that was
-  already running picks them up when you restart it.
-- **Connected** shows only once the agent has actually called TermHQ, and the
-  tile says when its last call came and from which pane. Until then it reads
-  **Waiting for its first call**.
+- **Connect** registers TermHQ's tools with that agent, for all your projects.
+  It runs the agent's own command for it, so the change is the agent's usual
+  configuration and nothing hidden. **What this runs** shows the command; hover
+  over it to read the whole of it, or copy it.
+- **Agent sessions you start after that have the tools.** Until you start one,
+  the agent reads **Ready next session**. A session that was already running
+  picks them up when you restart it.
+- **Connected** shows once a session of that agent has started with TermHQ's
+  tools, whether or not it has used one yet.
 - **Remove** takes them away again.
-- **An agent that isn't installed** says so. Install it, then add TermHQ from
-  the same tile.
+- **An agent that isn't installed** stays out of the list, and joins it once
+  you install it. Searching Settings for its name still finds it and says so.
 
-**Codex.** Add also writes two lines Codex's own command can't:
+**Codex.** Connect also writes two lines Codex's own command can't:
 
 - a longer tool timeout, since Codex normally gives up on a tool after 60
   seconds, which is less than an approval can wait for you;
@@ -44,16 +46,18 @@ added**, **Waiting for its first call** or **Connected**.
 
 A line you already set in that entry is left as it is.
 
-**Antigravity.** Its tile adds TermHQ through Antigravity CLI's own
-`agy mcp add`, which keeps the entry in `~/.gemini/config/mcp_config.json`.
-That gives `agy` the tools. For the agents sidebar to show what it is doing,
-add its [status hooks](/docs/agents/#antigravity-cli-status) as well.
+**Antigravity.** Connect uses Antigravity CLI's own `agy mcp add`, which keeps
+the entry in `~/.gemini/config/mcp_config.json`. That gives `agy` the tools. For
+the agents sidebar to show what it is doing, add its
+[status hooks](/docs/agents/#antigravity-cli-status) as well.
 
-**Other agents** that speak MCP have a tile of their own. **Show
-configuration** lays out TermHQ's server as **JSON**, for that agent's MCP
-settings or its `mcp.json` file, or as a **Command** line, for an agent that
-asks for one. **Copy** it from there. It is the same server the other tiles
-add.
+**Other agents** that speak MCP are set up by hand. **Another agent**, last in
+the list, lays out TermHQ's server as **JSON**, for that agent's MCP settings or
+its `mcp.json` file, or as a **Command** line, for an agent that asks for one.
+Copy it from there. It is the same server the other agents get. An agent that
+passes only part of its environment to its tools has to pass on `TERMHQ_PANE`,
+`TERMHQ_WORKSPACE` and `TERMHQ_APP`. Without them TermHQ can't tell which pane
+it is in, and it gets no messages.
 
 ## Deciding what agents may do
 
@@ -112,8 +116,8 @@ workspace:
   For a new terminal, the row is the folder it will open in.
 - **Where,** when it acts on a workspace other than this window's.
 
-**Heavy requests stand out.** A request that types, presses keys, starts or
-closes a pane, or changes a workspace wears a warning edge and names what it
+**Heavy requests stand out.** A request that types, presses keys, hands over a
+task, starts or closes a pane, or changes a workspace wears a warning edge and names what it
 does, such as **Closes a pane**, and, for a pane, what runs in it now.
 Starting an agent shows the exact command its launcher will type, flags
 included, so allowing "start Claude Code" never quietly allows flags you
@@ -130,6 +134,13 @@ checked when the card arrives. Check it, and **Allow and remember** lets that
 tool, from that pane to that pane, run without asking until either pane
 closes. It holds in this window only and changes nothing in Settings. A second
 target still asks.
+
+**A permission prompt is yours to answer.** When the agent in a pane says it is
+stopped at a permission or sign-in prompt, `send` and `key` into that pane
+always show the card, even when they are set to **Allowed**. The card says what
+that agent is stopped at, and you can only allow it once, so one agent can't
+approve another's request for you. TermHQ can't know about a prompt in an agent
+that never says what it is doing.
 
 **It never interrupts your typing:**
 - The card doesn't take the keyboard, so you keep typing where you were.
@@ -163,7 +174,7 @@ The tools appear in Settings in these groups, with the same words:
 | `workspaces` | List your workspaces and how many shells each is running. |
 | `panes` | List a workspace's panes, with their folders and the agents running in them. |
 | `read` | Read what other terminals show. |
-| `wait` | Watch a terminal until some text appears or it goes quiet. |
+| `wait` | Watch a terminal until its agent finishes, some text appears or it goes quiet. |
 | **Showing you things** — allowed by default | |
 | `open` | Open files in editor tabs, folders in new terminals, and web pages in browser panes. |
 | `focus` | Bring a pane into view. Your keyboard stays where you are typing. |
@@ -172,11 +183,12 @@ The tools appear in Settings in these groups, with the same words:
 | `report` | Report its own status (working, blocked, done, error, or idle) to the Agents sidebar. |
 | `ask` | Ask you a question, with a few answers to click. |
 | **Talking to other agents** — allowed by default | |
-| `message` | Leave messages for the agents in other panes. Nothing is typed into those panes. |
-| `inbox` | Read the messages other agents leave for it. |
+| `message` | Leave messages for the agents in other panes. Waking one to read it types a line there, which follows the setting for typing. |
+| `inbox` | Read the messages other agents leave for it, and wait for them. |
 | `note` | Read and write notes that every agent in the workspace shares. |
 | `claim` | Mark the files it is editing, so other agents leave them alone. |
 | **Typing, starting and closing panes** — ask first by default | |
+| `delegate` | Hand a task to another agent: start one or use one already running, type the task, and wait for its answer. |
 | `send` | Type text into other terminals, and press Enter. |
 | `key` | Press keys in other terminals, such as Enter, Escape, the arrows or Ctrl+C. |
 | `new` | Open new terminals, and start commands or agents in them. |
@@ -190,14 +202,21 @@ terminals, read them, and type a single line into one.
 
 ## Agents working together
 
-An agent can hand another a task without reading its screen:
+Agents can work together without reading each other's screens:
 
+- **`delegate`** hands another agent a task and can wait for the answer. See
+  [Handing off a task](#handing-off-a-task).
 - **`message`** leaves a message in another pane's inbox, or in every other
-  pane's in the workspace. Nothing is typed into those panes, so the agent
-  there sees it only when it checks. The answer says how many messages now
-  wait unread there, and **`panes`** shows each terminal's unread count, so a
-  sender can tell when the agent there has taken them.
-- **`inbox`** collects this pane's messages, and can wait for one.
+  pane's in the workspace. Nothing is typed into those panes: an agent at work
+  hears of it at its next TermHQ call, an idle one when it next checks. With
+  `--wake`, TermHQ also types one line into an idle agent's prompt telling it to
+  look, which follows the setting for `send`. The answer says how many messages
+  now wait unread there, and **`panes`** shows each terminal's unread count, so
+  a sender can tell when the agent there has taken them.
+- **`inbox`** collects this pane's messages, and can wait for one. With
+  `--from`, it waits on the panes it names, several at once, and also ends as
+  soon as one of those agents stops without sending anything, with its last
+  lines.
 
 Each message says which pane, and which workspace, it came from. An agent can
 answer one that came from another workspace by naming that workspace.
@@ -209,19 +228,39 @@ whole line, or click it to put it away.
 - **Notes** are a workspace's shared memory: a key and a value that every agent
   there can read and change. Each note says which pane set it last, and when.
 - **Claims** mark the files an agent is about to edit, across all your
-  workspaces. Claiming a file another pane holds fails and names that pane. A
-  claim is a courtesy agents check, not a lock on the file.
+  workspaces. An agent claims all the files of an edit in one call, and gets
+  all of them or none: a file another pane holds fails the claim and names that
+  pane. A claim is a courtesy agents check, not a lock on the file.
 
 A pane's messages and claims go when its shell ends, and all of them go when
 TermHQ's terminal host restarts, as it does for an update.
 
 ### Handing off a task
 
-TermHQ tells a connected agent how to hand work to another: start it with
-`new`, wait for its pane to go quiet, send the task with Enter along with its
-own pane id and a request to answer with `termhq message`, then wait on
-`inbox`. Watching the other pane instead doesn't work, since it stays busy the
-whole time it works.
+With `delegate`, an agent hands a task over in one call. TermHQ starts the
+agent, or takes one already running in a pane, waits until it can take a
+prompt, types the task with a few lines on how to answer, and checks that work
+began. Told to wait, for up to ten minutes, it returns the answer too.
+
+- **You see the whole text first.** `delegate` asks first by default, and its
+  card shows everything that will be typed, TermHQ's own lines included.
+- **It types only where an agent is ready.** It refuses a pane whose agent is
+  still working or stopped at a prompt, and one with no agent in it. Where
+  TermHQ can't tell, or a new agent asks whether you trust the folder, nothing
+  is typed, and the agent that asked gets that pane's last lines to look at.
+  Answer the folder question yourself, and it can hand the task over again.
+- **It follows the other settings too.** With `send` set to **Off**, `delegate`
+  is refused, and with `new` set to **Off** it can't start an agent.
+- **Several helpers at once** take one `delegate` each, then one `inbox` with
+  `--from` that waits on all of them.
+
+**Waits go by the agent's own word.** `wait` on its own, `send` with `--wait`
+and `inbox` with `--from` end when the agent there says its turn is over, or
+that it has stopped at a prompt, and answer with its last lines. Claude Code,
+Codex and GitHub Copilot say so by themselves, and Antigravity does with its
+[status hooks](/docs/agents/#antigravity-cli-status). An agent that doesn't,
+such as Gemini CLI, counts as finished once its screen has been still for a few
+seconds.
 
 - **`new` with an agent** answers with the new pane's id and the command its
   launcher typed, flags included, so the agent that asked knows which model it
@@ -286,10 +325,13 @@ in every terminal TermHQ opens. A few things it does:
 ```sh
 termhq panes                        # the panes in this workspace
 termhq read 3                       # what pane 3 shows
+termhq read 3 --find error          # only the lines that mention an error
 termhq send 3 "npm test" --enter    # type into pane 3, then press Enter
+termhq wait 4                       # until the agent in pane 4 finishes
 termhq new --agent "Claude Code"    # a new terminal running an agent
 termhq open src/app.ts:12           # an editor tab, at line 12
 termhq message 4 "tests pass"       # a message for the agent in pane 4
+termhq claim src/a.ts src/b.ts      # mark two files as being edited
 ```
 
 Pointed at as Git's editor, it opens a commit message as an editor tab, and
@@ -337,6 +379,8 @@ once it passes a megabyte.
 - **Type into, press keys in, or close their own pane.**
 - **Type into a pane you typed in during the last three seconds,** so their
   text can't land in the middle of yours.
+- **Type into a pane stopped at a permission or sign-in prompt** without
+  [asking you](#the-approval-card), whatever the tool's setting.
 - **Close an editor with unsaved changes.** You close those yourself.
 - **Send control characters as text.** Ctrl+C or Escape goes through `key`,
   which has a setting of its own.

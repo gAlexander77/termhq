@@ -258,13 +258,25 @@ the same keys and buttons as this computer's own (see
   first on its row, listing what goes: its window, wherever it is, the shells
   still running in it, and its panes and saved layout. **Delete** closes that
   window, then deletes the workspace. If that window stays open to ask about
-  unsaved editor work, the workspace is kept and the status bar says why.
+  unsaved editor work, the workspace is kept and a notice says why.
 - **Close its window** with the picker's close key, wherever that window is.
   Its shells keep running on that computer, and its badge turns from open to
   **running**.
 
 An action the other computer's TermHQ is too old for stays in place, faded, and
 its tip says to update TermHQ there.
+
+## Looking at files
+
+Double-click a file in a server workspace's Files panel and it opens here, with
+nothing to download first: text, pictures, PDFs, video, sound, and a CSV
+[as a table](/docs/editor/#csv-files-as-tables). A video or a sound is fetched a
+piece at a time as it plays, so skipping ahead in a long one doesn't wait for the
+rest. If the connection drops, the tab says so, and carries on from where it was
+once the other computer is back.
+
+What TermHQ can't show, such as an Office document, is what **Download…** is for.
+See [Video, sound and PDF](/docs/editor/#video-sound-and-pdf) for what plays.
 
 ## Downloading a file
 
@@ -279,12 +291,17 @@ saved, the note shows the full path and **Show in File Explorer** (**Show in
 Finder** on a Mac), and the note and the row say *Saved* for a few seconds
 before they clear.
 
-Downloads queue, one running at a time. A transfers item in the status bar
-shows the current file and its percentage from any tab, even with the sidebar
-hidden. Click it for the list. A running download's row fills behind the file
-as it comes down, with its percentage, speed and time left, and **Cancel**,
-which a waiting one has too. A saved one shows a check, the folder it went to
-and **Show**. A failed one says why in a few words (hover for the whole
+Downloads queue, one running at a time. An item in the status bar shows the
+current file and its percentage from any tab, even with the sidebar hidden, with
+a line filling along its foot and **Cancel**. Several at once read as
+*Downloading 3 of 30*, with **Cancel all**. Once a file is saved, the item shows
+a check and **Show** over a green highlight that drains for 8 seconds. A download
+that failed stays there with **Retry**.
+
+Click the item, or the count beside it, for the list. A running download's row
+has the same line along its foot, with its percentage, speed and time left, and
+an **×** that cancels it, which a waiting one has too. A saved one shows a check,
+the folder it went to and **Show**. A failed one says why in a few words (hover for the whole
 sentence) and offers **Retry**, which downloads the same file to the same place
 again. A canceled one folds away by itself. The foot has **Cancel all** and
 **Clear finished**. While the other computer is away, the list says so once,

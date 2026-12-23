@@ -154,7 +154,7 @@ Keys are camelCase.
 - **Undo closing a terminal** — which close paths park a terminal instead of
   ending it: **Shortcut and the pane's × button** (the default), **Keyboard
   shortcut only**, or **Off — close immediately**. A parked terminal keeps
-  running out of sight, so **Undo close** in the status bar brings back the
+  running out of sight, so **Undo** in the status bar brings back the
   program and its scrollback exactly as they were.
 - **Undo window** — shown while undo is on: how many seconds, 3 to 60, a
   parked terminal waits before its shell is actually killed. Default 5. A
@@ -320,8 +320,10 @@ in, and it is not synced to windows already open.
     too. Off gives the editor its theme's background back.
   - **Improve text contrast** — default on. Makes faint text easier to read
     against the terminal theme while a background is showing. Off keeps the
-    exact colors chosen by the CLI. It updates open terminals immediately;
-    a bright picture may still need less transparency.
+    exact colors chosen by the CLI. With **Show background in editor** on, the
+    editor's comments and line numbers get the same help, and the background is
+    toned down behind its text. It updates open panes immediately; a bright
+    picture may still need less transparency.
   - **Blur** — 0–20 px, default off.
   - **Fit** — **Fill** (the default) covers the grid and crops what does not
     fit; **Fit** shows all of it, on the terminal's background color.
@@ -333,7 +335,8 @@ in, and it is not synced to windows already open.
 - **Pane style** — how terminals sit in the grid: **Spaced** (small gaps and
   rounded corners, the default) or **Boxy** (no gaps, square corners — the
   tiling-window-manager look). Borders stay in both, so two terminals never
-  read as one.
+  read as one. In Boxy the sidebars line up with the panes, and Files and Git are
+  square tabs.
 - **Resize panes by dragging** — default on. Off gives every pane an equal share
   and takes the handles away, which is the grid exactly as it was before the
   feature existed. Your proportions are remembered either way, so turning it
@@ -699,7 +702,7 @@ after a restart, agent launchers and Open in IDE:
   the digits**; an entry whose program is not on `PATH` is left out of the menu,
   and the next one takes its number.
 - **Open in IDE** — in a card of its own: the editor **Open in IDE** uses, from
-  the `</>` button or anywhere else it is offered. The list holds the supported
+  a pane header's right-click menu or anywhere else it is offered. The list holds the supported
   editors installed on this machine, each with its mark. **Automatic**, the
   default, takes the first one found; an editor you pick stays picked, and if
   it goes missing, Open in IDE is unavailable rather than opening another. The

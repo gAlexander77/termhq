@@ -2,7 +2,7 @@
 title: "The editor"
 metaTitle: "Code editor panes with VS Code keys — TermHQ"
 weight: 36
-description: "Editor panes: files as tabs, saving that cannot lose work, reading markdown, and the keys a VS Code hand already knows."
+description: "Editor panes: files as tabs, saving that cannot lose work, reading markdown and CSV, video, sound and PDF, and the keys a VS Code hand already knows."
 ---
 
 A pane can hold a file. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> opens an
@@ -16,7 +16,7 @@ end of the header to maximize the pane, and right-click
 for **Rename…** or **Move to workspace…**. <kbd>F2</kbd> on the header renames
 the pane. The
 header's tools — **Stash**, **Maximize**, and the reading view for a markdown
-file — show [while you use the mouse in that
+or CSV file — show [while you use the mouse in that
 pane](/docs/panes-and-layout/#the-pane-header). On
 a narrow pane they move into a **⋯** menu, so Close is always in reach.
 
@@ -154,7 +154,9 @@ here too. See [Theming](/docs/theming/).
 A picture or video behind your terminals can sit behind the editor as well,
 including the Markdown views. Turn on **Settings → Appearance → Show background
 in editor**, a row that appears once you have chosen a background. It starts
-off, and it uses the same transparency as your terminals.
+off, and it uses the same transparency as your terminals. With **Improve text
+contrast** on, as it is by default, comments and line numbers are kept readable
+over it, and the background is toned down behind the text.
 
 <kbd>Ctrl</kbd>+<kbd>F</kbd> opens find and replace while an editor is
 focused, in a bar that looks like a terminal's, rather than the terminal's
@@ -294,12 +296,43 @@ leaves its description. One current limit: `[[wikilinks]]` render as plain text.
 > could run, embed, restyle or navigate somewhere of its own accord. Link
 > destinations are limited to safe ones.
 
+### CSV files as tables
+
+A `.csv` or `.tsv` file opens as text, and the same header button, or
+<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> (<kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>
+on macOS), shows it as a table; press it again to go back to the text. The
+heading row and the row numbers stay in place while you scroll, and numbers line
+up at the right. TermHQ works out by itself whether commas, semicolons or tabs
+separate the columns. The table shows your unsaved edits too, but it is for
+reading: make changes in the text.
+
+## Video, sound and PDF
+
+Double-click a video, a sound file or a PDF in the Files panel and it opens in a
+tab like any other file. If the file changes on disk, it is loaded again.
+
+- **Video and sound** get a player with volume, speed and full screen.
+  <kbd>Space</kbd> plays and pauses, and the arrow keys skip. Nothing starts by
+  itself, and hiding the pane pauses it. Come back to the tab and it is where you
+  left it, at the volume you last chose.
+- **PDFs** open in your system's own viewer, inside the pane. TermHQ's shortcuts
+  still work while the keyboard is in it.
+
+The player is the one built into your system, so what plays depends on the
+computer. MP4 is the safe choice; MOV, MKV and H.265 play on some computers and
+not on others. A file it can't play says so and offers **Open in the default
+app**.
+
+In a [server workspace](/docs/remote-workspaces/#looking-at-files), all of this
+works on the other computer's files, with nothing to download first.
+
 ## Images, binaries, and very large files
 
 Images (PNG, JPEG, GIF, WebP, SVG and friends) open in an image view, as a tab
-like any other file. Binary files, anything that is not UTF-8 text, and files over
-20 MB get a plain notice rather than a mangled buffer. SVG opens as a picture —
-to edit one as text, use the Files panel's **Open with** routes.
+like any other file, large ones included. Other binary files, anything that is
+not UTF-8 text, and text files over 20 MB get a plain notice rather than a mangled
+buffer. SVG opens as a picture — to edit one as text, use the Files panel's
+**Open with** routes.
 
 ## The Files panel while you edit
 

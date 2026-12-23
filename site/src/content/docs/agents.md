@@ -222,8 +222,8 @@ one parked on the stash shelf. A pane you can see, focused or not, never counts.
 
 Waiting panes collect in the bottom status bar as a count — **N waiting** —
 that stays as long as anything is waiting. For a few seconds after a new pane
-goes quiet, a chip joined to its left names that pane under a draining bar;
-click the chip to jump straight to it. Click the count to open the list,
+goes quiet, a chip joined to its left names that pane, with **Show**, over a
+highlight that drains away; click the chip to jump straight to it. Click the count to open the list,
 newest first, laid out like the stash shelf's: each entry shows what kind of
 pane it is, its name and its folder — followed by **· stashed** when it is
 parked on the shelf — and, at the right, the time it went quiet, such as
@@ -430,7 +430,7 @@ tracking** in the popup, or **Settings → Agents → Agent usage tracking
 
 ### Tokens, from local logs
 
-Usage tracking reads the logs Claude Code, Codex, Gemini CLI and Grok Build
+Usage tracking reads the logs Claude Code, Codex, Grok Build and GitHub Copilot
 already keep on your computer, so it counts every session on this computer,
 including ones run outside TermHQ. It reads files and nothing else: no
 sign-in, no network, no program run. TermHQ remembers how far it has read
@@ -451,7 +451,12 @@ resets, or its tokens today. Click an agent's heading for the rest: its full
 report in Compact, and in either layout its own token history. TermHQ
 remembers the layout. **Token history**, below the cards, adds up every
 agent's tokens: today, the last 7 and 30 days, and a chart of the last 14
-days. Days are counted in UTC.
+days. Today starts at midnight on your computer's clock.
+
+Codex packs its finished sessions into compressed files, and those count too.
+Versions before 0.4.3 missed them, so your Codex totals may go up after the
+update. Gemini CLI no longer has a card; its
+[launcher](#launching-one-in-the-focused-terminal) is still there.
 
 Codex also writes its plan limits into its logs, so its card can show them
 with nothing more turned on. A reading from a log says when it was recorded,
@@ -466,25 +471,27 @@ than read files. **TermHQ never reads an agent's sign-in token.** It runs each
 agent's own program instead, which signs in as it always does and contacts its
 own service:
 
-- **Claude Code**: its built-in `/usage` report. TermHQ starts Claude Code out
-  of sight, in its safe mode and with no tools, in the folder of a Claude Code
-  terminal you have open or else the last one Claude Code worked in. It types
-  `/usage`, reads the report and closes it. It never answers a prompt to trust
-  a folder or to sign in, and leaves your status line and settings alone.
+- **Claude Code**: asked for its usage in a session of its own, in its safe
+  mode, that isn't saved. It opens no terminal, and leaves your status line and
+  settings alone.
 - **Antigravity**: `agy usage --json`.
 - **Codex**: `codex app-server`, asked once for its rate limits. Its card also
   says how many resets you have available, when it reports any.
-- **Grok**: `grok usage --json`.
-- **GitHub Copilot**: nothing is run. TermHQ reads the quota Copilot's own CLI
-  last saved on your computer; running `copilot` refreshes it.
+- **Grok Build**: `grok usage --json`, or, where that declines, the way code
+  editors ask it.
+- **GitHub Copilot**: `copilot`, asked for the quota of the account that is
+  signed in. If it can't answer, TermHQ shows the quota Copilot last saved on
+  your computer, and how old it is.
+
+None of them is sent a prompt, so asking uses none of your plan. The limits are
+the ones each agent reports, under its own names, so a new limit or model shows
+up without a TermHQ update.
 
 TermHQ asks when the popup opens and when you press **Refresh usage**, never
 on a timer. Opening the popup again within a minute shows the answers it
 already has; **Refresh usage** always asks again. Each agent's limits appear
 as its program answers, and replace any reading from a log. TermHQ writes none
-of them to disk. With plan limits on, a Claude Code `/usage` report or a
-Gemini CLI `/model` quota table already on screen in one of your terminals
-counts as a reading too.
+of them to disk.
 
 Each limit is a bar, with how long until it resets. **Used** and **Left**, at
 the top of the popup while any agent shows a limit, choose which side of the
@@ -576,15 +583,16 @@ guessing whether an agent is running there.
 Files follows WSL directories too, and Source Control opens repositories inside
 WSL with that distribution's own git.
 
-The `</>` button in the pane header opens that directory in your editor, for the
-moments when the right move is to take over by hand. For a smaller
+**Open in IDE**, in the menu you get by right-clicking a pane's header, opens
+that directory in your editor, for the moments when the right move is to take
+over by hand. For a smaller
 intervention — one line in a config, a typo in a prompt file — an
 [editor pane](/docs/editor/) opens the file right there in the grid, beside the
 agent that is waiting on it. A file an agent rewrites while you have it open
 reloads on its own, or asks first if you have unsaved edits of your own.
 
-The editor the `</>` button opens is the one chosen in **Settings → Agents →
-Open in IDE**, and the same choice serves every **Open in IDE** in the app. The
+The editor it opens is the one chosen in **Settings → Agents → Open in IDE**,
+and the same choice serves every **Open in IDE** in the app. The
 picker lists the supported editors installed on this machine, each under its
 mark: Visual Studio Code, Visual Studio (on Windows), Cursor, Antigravity IDE,
 Windsurf, VSCodium, Zed, IntelliJ IDEA, PyCharm and WebStorm. **Automatic** uses
@@ -592,8 +600,8 @@ the first one listed. An editor you pick stays picked, and if it goes missing it
 is marked *not found* rather than swapped for another. **Use IDE command…**, at
 the end, runs a command of your own, flags included; a configuration from before
 the picker starts there, so its command keeps working. With no supported editor
-found, the picker says so and there is no `</>` button: install one and press
-the refresh button under the picker, or give a command of your own.
+found, the picker says so and the menus leave **Open in IDE** out: install one
+and press the refresh button under the picker, or give a command of your own.
 
 ## Dictating to an agent
 

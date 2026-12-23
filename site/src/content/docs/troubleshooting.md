@@ -42,11 +42,12 @@ an unknown-command error, that terminal was open before the install and its
 shell still has the old `PATH`. Open a new terminal, or keep launching the agent
 from TermHQ, which types its full path there.
 
-## The Open in IDE button is missing
+## Open in IDE is missing
 
-The `</>` button in a terminal's header, and **Open in IDE** in the app's menus,
-open the editor chosen in **Settings → Agents → Open in IDE**. They are left out
-while that choice has nothing to open:
+**Open in IDE** is in the right-click menu of a terminal's header and of a folder
+in the Files panel; since 0.4.3 it is no longer a button in the header. It opens
+the editor chosen in **Settings → Agents → Open in IDE**, and is left out while
+that choice has nothing to open:
 
 - **Automatic (no IDE found)** — none of the
   [editors TermHQ recognizes](/docs/agents/#directory-awareness) is installed
@@ -56,7 +57,7 @@ while that choice has nothing to open:
   found it, and TermHQ does not swap in a different one. Pick another, or press
   the refresh button once it is back.
 
-An [SSH pane](/docs/ssh/) never has the button: its folder is on the far host.
+An [SSH pane](/docs/ssh/) never has it: its folder is on the far host.
 
 ## I cannot find the waiting-pane list
 
@@ -277,20 +278,20 @@ enumerate at all, so the device list comes up empty rather than wrong. Versions
 before 0.4.1 could never ask for it, and every recording failed at once. Update,
 and macOS asks the first time you dictate.
 
-When dictation cannot start or finish, the status bar says why; hover the
-notice for the fix:
+When dictation cannot start or finish, a notice over the window's bottom right
+corner says why, with the fix beside it; hover it for the whole reason:
 
-- **Dictation: The microphone is blocked** — allow microphone access for TermHQ
+- **The microphone is blocked** — allow microphone access for TermHQ
   in your system's privacy settings, then try again.
-- **Dictation: No microphone was found** — plug one in, or pick another in
+- **No microphone was found** — plug one in, or pick another in
   **Settings → Voice**.
-- **Dictation: The microphone is busy** — another app may be holding it; close
+- **The microphone is busy** — another app may be holding it; close
   that app, then try again.
-- **Dictation: No speech model is installed** — download one in
+- **No speech model is installed** — download one in
   **Settings → Voice**.
-- **Dictation: Transcription failed** — the hover text carries the
+- **Transcription failed** — the hover text carries the
   transcriber's own reason.
-- **Dictation: No speech detected** — the recording completed but contained
+- **No speech detected** — the recording completed but contained
   no recognized words. Speak before releasing the hold key, or check the level
   with **Settings → Voice → Test microphone**.
 - **Nothing to dictate into** — the words need somewhere to go. Focus a
@@ -551,9 +552,9 @@ The × hides the line until the folders it lists change, and the header's
 
 ## A status-bar message disappeared
 
-A notice with nothing to retry, such as a dictation error, leaves the status bar
-on its own after 8 seconds. Hover it to keep it up. One with **Retry** stays until
-you use it or dismiss it.
+A notice over the bottom right corner with nothing to retry, such as a dictation
+error, leaves on its own after 8 seconds. Hover it to keep it up. One with
+**Retry** stays until it is dealt with.
 
 ## An update cannot finish
 

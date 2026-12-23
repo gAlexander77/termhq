@@ -163,23 +163,25 @@ Reduced-motion settings still the animations and keep the block.
 
 ## When it fails
 
-A dictation that cannot finish says why in the status bar, and the message's
-tooltip says what to do:
+A dictation that cannot finish says why in a notice over the window's bottom
+right corner, with the fix beside it in a few words. Hover it for the whole
+reason:
 
-| The status bar says | What to do |
+| The notice says | What to do |
 |---|---|
-| Dictation: The microphone is blocked | Allow microphone access for TermHQ in the system's privacy settings, then try again. |
-| Dictation: No microphone was found | Plug one in, or pick another in **Settings → Voice**. |
-| Dictation: The microphone is busy | Another app may be holding it — close that app, then try again. |
-| Dictation: The microphone could not be opened | The tooltip carries the system's own reason. |
-| Dictation: No speech model is installed | Download one in **Settings → Voice**. |
-| Dictation: Nothing was heard | Speak a little longer, or check the level with **Settings → Voice → Test microphone**. |
-| Dictation: Transcription failed | The tooltip carries the speech engine's own error. |
+| The microphone is blocked | Allow microphone access for TermHQ in the system's privacy settings, then try again. |
+| No microphone was found | Plug one in, or pick another in **Settings → Voice**. |
+| The microphone is busy | Another app may be holding it — close that app, then try again. |
+| The microphone could not be opened | The hover text carries the system's own reason. |
+| No speech model is installed | Download one in **Settings → Voice**. |
+| No speech detected | Speak before you stop, or check the level with **Settings → Voice → Test microphone**. |
+| No terminal was left to type into | The pane closed while your words were being transcribed. The hover text has what you said. |
+| Transcription failed | The hover text carries the speech engine's own error. |
 
 At the same time, the mic button shows its warning mark for a moment, with
 *Dictation failed* beside it.
-The status bar message drains a bar along its bottom edge and disappears after 8
-seconds; hover it to hold it.
+The notice has a line along its foot that runs out, and leaves after 8 seconds;
+hover it to hold it.
 
 ## Choosing a speech model
 

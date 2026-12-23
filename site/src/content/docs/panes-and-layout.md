@@ -65,7 +65,9 @@ The grid has two looks, chosen in **Settings → Appearance → Pane style**.
 their corners. **Boxy** removes both — terminals meet edge to edge with
 square corners, the tiling-window-manager look. Borders stay on in either
 style, so two terminals never blur into one, and switching is instant: no
-pane reflows or resizes, only the chrome around it changes.
+pane reflows or resizes, only the chrome around it changes. The sidebars follow
+the style: in Boxy, Files and Git are square tabs, and both sidebars' headers
+line up with the panes'.
 
 Either way, the boundary between two panes is a resize handle; boxy simply puts
 it on the seam where they meet instead of in a gutter.
@@ -130,6 +132,12 @@ to read all of it, and right-click the header for **Copy path**.
   the terminal itself, <kbd>F2</kbd> stays with the program.
   **Rename the focused pane** does it from anywhere, once you give it a
   shortcut in **Settings → Shortcuts**.
+
+- **The star** opens a menu of one row, **Add to favorites** or **Remove from
+  favorites**, so a stray click changes nothing. It is solid when the pane's
+  folder is a favorite.
+- **Open in IDE** is in the right-click menu, and opens the pane's folder in
+  [the editor you chose](/docs/agents/#directory-awareness).
 
 ## Rearranging with the mouse
 
@@ -405,8 +413,8 @@ ends above it, so items appearing or disappearing do not cover your work or
 change the space available to panes.
 
 **Workspace** is at the far right, with **Stash** immediately beside it when
-panes are parked. **Undo close** and the waiting-pane list
-appear as needed, before Stash and Workspace.
+panes are parked. **Undo**, for a pane you just closed, and the waiting-pane
+list appear as needed, before Stash and Workspace.
 
 At the far left are two icons: **Source Control**, then **Worktrees** when you
 have configured [worktree roots](/docs/worktrees/). Point at one, or reach it
@@ -418,21 +426,22 @@ leaves the pair, so neither icon moves out from under a click. Click one to open
 repository, the Source Control icon is faint. To keep the branch's name in view,
 turn on **Settings → Git → Always show the branch name in the status bar**.
 
-When something fails that can be tried again, the bar says so beside those
-icons, with the reason on hover and a **Retry** button: **Settings weren't
-saved**, or a shell that did not start, such as *Git Bash didn't start*. Other
-short notices, such as why a dropped file was refused, appear in the same
-place. A notice with nothing to retry, which includes every dictation error and
-a failed IDE launch, drains a bar along its bottom edge and disappears after 8
-seconds; hover it to hold it. A notice with **Retry** stays until you use it or
-dismiss it.
+When something fails, a notice appears over the window's bottom right corner,
+just above the bar. It says what happened and, in a few words, what to do about
+it, such as *The microphone is blocked · Allow it in privacy settings*; hover it
+for the whole reason. Other short notices, such as why a dropped file was
+refused, appear in the same place. One with nothing to retry, which includes
+every dictation error and a failed IDE launch, has a line along its foot that
+runs out, and leaves after 8 seconds; hover it to hold it. One that can be tried
+again, such as **Settings weren't saved** or *Git Bash didn't start*, has a
+**Retry** button and stays until it is dealt with.
 
 The waiting item is a count — **N waiting** — that stays as long as anything
 is waiting. Only a pane out of sight counts: one behind another pane's
 maximize, or one parked on the shelf. A pane on screen, focused or not, never
-does. For a few seconds after a new pane goes quiet, a chip joined to
-its left names that pane under a draining bar; click the chip to jump straight
-there, the way **Undo close** restores. The count is hidden when empty unless
+does. For a few seconds after a new pane goes quiet, an item joined to
+its left names that pane, with **Show**, over a highlight that drains as its time
+runs out; click it to jump straight there. The count is hidden when empty unless
 you enable **Settings → Agents → Always show it, even when nothing is
 waiting**, in which case it reads **0 waiting**. See
 [When a pane needs your attention](/docs/agents/#when-a-pane-needs-your-attention)
@@ -455,8 +464,8 @@ pane if it has to. **Focus the previous pane** takes you back to where you
 were; it has no default shortcut, so give it one in **Settings → Shortcuts**
 or run it from the command palette.
 
-In a narrow window the workspace item drops its name and the Undo chip drops
-the pane's; marks and counts stay. The branch's name waits for the pointer
+In a narrow window the workspace item drops its name and keeps its icon. The
+branch's name waits for the pointer
 there, even with **Always show the branch name in the status bar** on.
 
 ## Stashing
@@ -530,15 +539,17 @@ The status bar itself stays in place.
 ## Undoing a close
 
 Closing a terminal removes its pane immediately, but the **shell underneath keeps
-running** during the undo window. **Undo close** in the status bar restores the
+running** during the undo window. **Undo** in the status bar restores the
 most recently closed terminal in one click, and names the pane it will bring
-back; the closed-pane count opens the full list. These controls appear before
+back; the closed-pane count opens the full list. A closed agent keeps its own
+icon there until its time is up. These controls appear before
 Stash and Workspace, keeping that pair together at the far right.
 
-On **Undo close**, a draining bar shows how long that shell will remain
-available. The list looks and works like the [stash shelf](#stashing)'s,
+A highlight behind the pane's name drains to show how long that shell will
+remain available, and **Undo** stays in the same spot while you close one pane
+after another. The list looks and works like the [stash shelf](#stashing)'s,
 newest first: each row has the pane's kind, its name, its folder and the
-seconds it has left, with its own bar draining along its bottom edge. Click a
+seconds it has left, with the same highlight draining behind it. Click a
 row, or press <kbd>Enter</kbd> on it, to bring that terminal back; its **×**,
 <kbd>Delete</kbd> or a middle click closes it now. With two or more closed,
 **Restore all** and **Close all now** sit at the foot of the list. A row that
@@ -574,8 +585,8 @@ The behavior is configurable in **Settings → General**:
 - whether the feature is on at all
 
 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> — **Restore last closed terminal**
-— undoes without reaching for the mouse, the same restore as **Undo close** in
-the status bar.
+— undoes without reaching for the mouse, the same restore as **Undo** in the
+status bar.
 
 ## Ultra focus
 

@@ -35,7 +35,7 @@ update and restart rows. Sleep can drop the connection even though the `ssh`
 program itself keeps running, and after an update or a restart an SSH pane
 comes back disconnected rather than connecting again on its own.
 
-A terminal you have already closed is different too. While its **Undo close**
+A terminal you have already closed is different too. While its **Undo**
 countdown runs, its shell is still alive, and closing the window or quitting
 TermHQ ends it there and then, rather than leaving it running out of sight.
 
@@ -147,8 +147,8 @@ Two settings, under **Settings → Workspaces**:
 
 ## If you want everything gone
 
-Close the panes. That is the reliable route. With **Undo close** on — the
-default — a closed terminal's shell keeps running until its countdown ends,
+Close the panes. That is the reliable route. With **Undo closing a terminal**
+on — the default — a closed terminal's shell keeps running until its countdown ends,
 5 seconds unless you changed it in **Settings → General**. **Close now** in the
 undo list ends it at once, and so does closing the window.
 
