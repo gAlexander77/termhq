@@ -10,6 +10,60 @@ versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Nothing yet.
 
+## 0.4.3 — 2026-12-22
+
+### Added
+
+- **Watch, listen and read without leaving TermHQ.** Double-click a video, a
+  sound or a PDF in Files and it opens in a tab. Pictures of any size open too,
+  and a CSV can be read as a table. In a server workspace they play and open
+  straight from the other computer, with nothing to download first. See
+  [The editor](/docs/editor/).
+- **Agents can hand work to each other in one step.** The new `delegate` tool
+  starts an agent, or takes one already running, gives it a task and returns its
+  answer. Waiting now ends when the agent says its turn is over. See
+  [Agent tools](/docs/agent-tools/).
+- **Connect Grok Build, GitHub Copilot, Gemini CLI and Qwen Code** from
+  **Settings → MCP**.
+- **A usage card for Grok Build.**
+
+### Changed
+
+- **The notices at the bottom right have a new look.** A closed or waiting pane
+  shows its time left as a highlight behind its name. Each is as wide as its
+  name and glides between sizes, and **Undo** never moves.
+- **Downloads can be canceled, shown and retried from the status bar**, with a
+  line for progress and a check once the file is saved.
+- **Errors say what to do about them**, in a capsule over the corner that leaves
+  on its own.
+- **Connecting an agent is simpler.** **Settings → MCP** lists the agents on
+  this computer beside the one you choose.
+- **The star in a pane's header asks first**, with a menu to add or remove the
+  folder. **Open in IDE** moved from the header to its right-click menu.
+- **With boxy panes, the sidebars line up with them**, and Files and Git are
+  square tabs.
+- **Usage follows your agents more closely.** Limits carry the names the agents
+  give them, and today starts at your midnight. Gemini CLI is no longer in the
+  popup; its launcher stays.
+
+### Fixed
+
+- **Codex token counts were far too low** where Codex had packed its finished
+  sessions.
+- **A closed agent keeps its icon** until its time to undo is up.
+- **The Git sidebar no longer goes blank** when you move between panes in
+  different folders.
+- **A message between agents could be lost** when the one reading it was
+  interrupted.
+- **An agent can't answer another agent's permission prompt** without you
+  approving it.
+- **A connected agent no longer reads "Waiting for its first call"** in
+  **Settings → MCP**.
+- **Comments and line numbers read over a background picture** in the editor
+  with **Improve text contrast** on.
+- **Icons follow Interface scale** in the status bar, Settings and the workspace
+  picker, and a shortened path ends in an ellipsis, not half a word.
+
 ## 0.4.2 — 2026-12-19
 
 ### Added
