@@ -10,6 +10,26 @@ versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Nothing yet.
 
+## 0.4.4 — 2026-12-23
+
+### Changed
+
+- **The header stays put in Git History.** Opening a file's diff no longer moves
+  the X or the title bar.
+
+### Fixed
+
+- **Ctrl+Shift+R, Ctrl+R and F5 no longer refresh the app.**
+- **Ctrl+Left, Ctrl+Right and similar keys no longer type `;5D` or `;5C`** in a
+  terminal.
+- **Picking a local workspace from a server workspace's window opens it in the
+  window you used last**, instead of a new one.
+- **A server workspace's window follows settings you change in other windows**,
+  the theme included.
+- **Source Control says when a computer can't start any more programs**, and
+  **Retry** shows that it's trying.
+- **On a Mac, programs TermHQ starts are cleaned up when they end.**
+
 ## 0.4.3 — 2026-12-22
 
 ### Added
