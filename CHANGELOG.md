@@ -10,6 +10,58 @@ versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Nothing yet.
 
+## 0.4.5 — 2026-12-27
+
+### Added
+
+- **Your computer stays awake while an agent works**, in any workspace, even
+  with its window closed. Once every agent has finished or is waiting for you,
+  it can go to sleep again. The display still turns off. **Settings → Agents →
+  Keep awake while an agent works** turns this off.
+- **Copy, cut, paste and drag files** between the Files sidebar and File
+  Explorer or Finder. Drop files on a folder to copy them into it, or drag one
+  out of the window to copy it somewhere else. See
+  [The editor](/docs/editor/#files-to-and-from-the-desktop).
+- **Open files and folders in TermHQ** from File Explorer or Finder, and run
+  `termhq .` or `termhq notes.md` from any terminal. See
+  [Getting started](/docs/getting-started/#from-outside-termhq).
+- **A badge on the taskbar or the Dock** when an agent needs an answer and you
+  are in another app.
+- **Windows open where you left them**, each workspace at its own place and
+  size.
+- **A tray icon** with your workspaces, off by default: **Settings → General →
+  System tray icon**. On a Mac, the Dock icon's menu lists them too.
+- **Update TermHQ on another computer from this one.** Settings says when two
+  connected computers run different versions, and **Update** brings the older
+  one up to date and reconnects. See
+  [Remote workspaces](/docs/remote-workspaces/#updating-the-other-computer).
+- **Download a file from its tab.** In a server workspace, right-click an
+  editor tab and choose **Download…**.
+
+### Changed
+
+- **Settings opened in a server workspace reach the other computer** where they
+  are about it: agent launchers, **Open with** programs, connected agents, what
+  agents may do, and usage tracking.
+- **Agent usage works in a server workspace**, showing the agents on that
+  computer.
+- **A computer's workspaces share one window** when **Open workspaces in** is
+  set to **This window**.
+- **Right-click the empty space in Files** for the folder's own menu.
+
+### Fixed
+
+- **A file opened at a line stopped short of it.**
+- **The agents sidebar offers Claude Code's answers again**, after an update to
+  Claude Code changed how it asks.
+- **Files: an interrupted drag no longer leaves the file's name on the
+  pointer.**
+- **Picking a shell for terminal openers in a server workspace** changed this
+  computer's setting instead.
+- **A computer that stops sharing is noticed at once**, not after 45 seconds.
+- **After an update on a Mac, sharing runs the new version** without being
+  turned off and on.
+
 ## 0.4.4 — 2026-12-23
 
 ### Changed

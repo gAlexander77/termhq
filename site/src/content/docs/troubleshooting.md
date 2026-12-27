@@ -484,7 +484,8 @@ The whole feature is on the [Remote workspaces](/docs/remote-workspaces/) page.
   Each names a different problem, with the fix beside it; see
   [When the other computer can't be reached](/docs/remote-workspaces/#when-the-other-computer-cant-be-reached).
 - **Download…, deleting or closing a workspace there is faded.** The other
-  computer runs an older TermHQ. Its tip says so; update TermHQ there.
+  computer runs an older TermHQ. Its tip says so; see
+  [Updating the other computer](/docs/remote-workspaces/#updating-the-other-computer).
 - **A download stopped with "The file changed while it downloaded".** A
   program was still writing the file. Try again once it is done; nothing was
   saved, and a file it would have replaced is as it was.

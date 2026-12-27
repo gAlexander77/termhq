@@ -320,7 +320,10 @@ where a line for every tool call would bury the rest.
 ## The `termhq` command
 
 The command is there for scripts, for agents that don't use MCP, and for you,
-in every terminal TermHQ opens. A few things it does:
+in every terminal TermHQ opens. To open files and folders with it from other
+terminals too, see
+[From outside TermHQ](/docs/getting-started/#from-outside-termhq). A few things
+it does:
 
 ```sh
 termhq panes                        # the panes in this workspace
@@ -400,8 +403,8 @@ your instructions.
 
 In a [server workspace](/docs/remote-workspaces/), the terminals and the agents
 in them run on the other computer. They connect to TermHQ there and follow that
-computer's **Settings → MCP**, not this window's. **Connect agents** in such a
-window still lists this computer's agents. A message landing in one of its
+computer's settings. **Settings → MCP** in such a window is that computer's
+page: the agents on it, what they may do, and what they asked for. A message landing in one of its
 panes slides down under the pane's header as it does locally, when the other
 computer runs TermHQ 0.3.3 or later; with an older one the agent there still
 gets it in its inbox, and nothing shows.

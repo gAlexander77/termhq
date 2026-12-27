@@ -87,6 +87,33 @@ make a new file or folder, find files by name, fold every folder and refresh
 the tree. A folder that is slow to read shows a single thin progress line
 until it arrives.
 
+The files themselves can be copied, pasted and dragged between the tree and
+File Explorer or Finder; see
+[Files to and from the desktop](/docs/editor/#files-to-and-from-the-desktop).
+
+## From outside TermHQ
+
+- **A file in File Explorer or Finder:** choose **TermHQ** from its **Open
+  with** menu to open it in the editor. TermHQ never makes itself the default
+  app for anything.
+- **A folder or a drive on Windows:** right-click it, or the empty space inside
+  a folder, and choose **Open in TermHQ** for a terminal there. On Windows 11
+  it is under **Show more options**. On a Mac, use the folder's **Open With**
+  menu.
+- **Any other terminal:** press **Install in PATH** in **Settings → General →
+  Desktop integration**, open a new terminal, and `termhq .` opens that folder,
+  `termhq notes.md` a file, and `termhq app.ts:42` a file at a line.
+
+What you open goes to the open workspace that already has it, or that works
+nearest to it, and otherwise to the window you used last. If TermHQ isn't
+running, it starts. It never goes to a
+[server workspace](/docs/remote-workspaces/), because the file is on this
+computer.
+
+Links work too: `termhq://` links open a file, a folder or a workspace on this
+computer, and can do nothing else. A link never runs a command, types into a
+terminal, or opens a file on the network.
+
 ## Make the interface comfortable
 
 In **Settings → Appearance**, choose **Compact** or **Comfortable** interface

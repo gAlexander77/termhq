@@ -204,6 +204,13 @@ Keys are camelCase.
   number — so there is never a second ordering to keep in sync. Favorites are
   stored shell-agnostically: opening one spawns whatever your default shell is
   at the time you click, not the one that starred it.
+- **System tray icon** — in the **Desktop integration** card, default off. An
+  icon in the system tray (the menu bar on a Mac) with your workspaces, **New
+  workspace** and **Quit**. A click brings back the window you used last.
+- **Install `termhq` command in PATH** — **Install in PATH** makes `termhq .`
+  and `termhq <file>` work in terminals outside TermHQ, and **Remove from
+  PATH** takes it out again. Remove it before you uninstall TermHQ. See
+  [From outside TermHQ](/docs/getting-started/#from-outside-termhq).
 - **Send startup reports** — under **Privacy**, on by default. Each start sends
   one anonymous report naming only the operating system and the app's
   version, which is how launches are counted. Off sends nothing, cancels a report still on its way, and stays
@@ -572,11 +579,11 @@ Paired computers and this computer's certificate are kept in their own files
 beside `config.json`, never in it.
 
 In a server workspace, Settings changes the settings of the computer you are
-sitting at, with one exception: **Default shell**, **Default terminal folder**,
-**Favorite directories**, **Worktree roots** and **Not scanned** are the other
-computer's own, saved on it, so every computer that opens its workspaces gets
-the same ones. Each of those rows says so. When the other computer runs an
-older TermHQ that can't keep them, the rows say that instead.
+sitting at, except those about what is on the other computer or runs there.
+Those are the other computer's own, saved on it, and each of their rows says so.
+[Whose settings apply](/docs/remote-workspaces/#whose-settings-apply) lists them.
+When the other computer runs a TermHQ too old for one, its row is grayed out,
+and the page says why, with an **Update…** button.
 
 ### Editor
 
@@ -676,6 +683,11 @@ after a restart, agent launchers and Open in IDE:
 - **Usage in the status bar** — default on. A **Usage** item at the left of the
   status bar, after Worktrees, opens the usage popup above the bar. Off removes
   the item; the agents sidebar's **Usage** button stays.
+- **Keep awake while an agent works** — in the **Sleep** card, default on. The
+  computer doesn't go to sleep on its own until every agent has finished or is
+  waiting for you. The display still turns off, and closing the lid still puts a
+  laptop to sleep. See
+  [Long jobs survive you leaving](/docs/agents/#long-jobs-survive-you-leaving).
 - **Reopen agents** — in the **After a restart** card: what the next launch
   does with the agents a restart of the computer or an update ended. **Ask**
   (the default) lists them first, **Always** starts each again in the terminal
@@ -734,6 +746,9 @@ The **Idle agents** card holds the rest:
 - **Always show it, even when nothing is waiting** — default off. Appears while
   waiting notifications are enabled. On keeps a muted **0 waiting** item in the
   bar when the list is empty; off hides it until a pane needs your attention.
+- **Taskbar / Dock attention badge** — default on. A badge on the taskbar button
+  or the Dock icon, with one flash, when an agent needs an answer while you are
+  in another app. It clears when you come back.
 - **Notification color** — the color every attention surface draws from.
   Defaults to the active theme's accent; a preset (amber, white, red, green,
   blue) or **Custom…** pins it across all themes.
@@ -906,7 +921,9 @@ and create worktrees. These settings tune its defaults:
   same). Rename edits the name in place with the name preselected and the
   extension kept; Delete asks first and moves the item to the Recycle Bin or
   Trash, never deleting outright. The panel's root and the folders above it
-  offer neither. Two more entries appear on their own rather than from
+  offer neither. **Cut**, **Copy** and **Paste** are for the file itself, to and
+  from [File Explorer or Finder](/docs/editor/#files-to-and-from-the-desktop).
+  Two more entries appear on their own rather than from
   this list: **Open in IDE**,
   and **Open in Obsidian** for a folder that is actually a vault on a machine
   that actually has Obsidian. A folder counts as a vault once it contains the
@@ -980,5 +997,7 @@ The last category: what this copy of TermHQ is, and its updates.
 - **Report a problem** — opens a new issue on GitHub with the version and
   system details filled in. Nothing is sent until you submit it there.
 
-In a [server workspace](/docs/remote-workspaces/) window, About says updates
-belong to this computer's own windows, and offers none.
+In a [server workspace](/docs/remote-workspaces/) window, About shows both
+computers' versions and offers to
+[update the other one](/docs/remote-workspaces/#updating-the-other-computer)
+when it is older. This computer's own updates install from its own windows.

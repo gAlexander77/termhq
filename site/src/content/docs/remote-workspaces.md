@@ -182,7 +182,8 @@ A badge on each of the other computer's workspaces says where it is:
 | **open here** | Already open in a window on this computer |
 
 A workspace from another computer opens in a window of its own, called a
-server workspace. Opened from the picker, the window first shows the outlines of
+server workspace, or, when **Settings → Workspaces → Open workspaces in** is
+**This window**, in the one you already have open on that computer. Opened from the picker, the window first shows the outlines of
 its panes, where they stood the last time you had it open here, while the
 other computer is asked. Then each outline hands over to its real pane as that
 pane's shell answers, so a slow shell shows which one it is.
@@ -266,6 +267,27 @@ the same keys and buttons as this computer's own (see
 An action the other computer's TermHQ is too old for stays in place, faded, and
 its tip says to update TermHQ there.
 
+## Updating the other computer
+
+When two connected computers run different versions, one line at the top of
+Settings names both and says which is older. Settings the older one can't keep
+stay in place, grayed out, with the reason. **Settings → Remote**,
+**Settings → About** and the card under the computer's name show the versions
+too.
+
+**Update** opens a sheet with what is new and how many terminals and windows
+the update ends there. The other computer then downloads its own signed release,
+installs it and starts again, and your workspaces on it open here by themselves,
+with their layouts and new shells. If a window there has unsaved files, the
+update stops before anything is lost.
+
+- **The first time, update it there.** A version before 0.4.5 can't be updated
+  from another computer.
+- **A Mac may ask someone at it** to allow TermHQ through its firewall after an
+  update.
+- **When this computer is the older one**, the sheet leads to its own **Settings
+  → About**.
+
 ## Looking at files
 
 Double-click a file in a server workspace's Files panel and it opens here, with
@@ -280,9 +302,11 @@ See [Video, sound and PDF](/docs/editor/#video-sound-and-pdf) for what plays.
 
 ## Downloading a file
 
-In a server workspace, right-click a file in the Files panel and choose
-**Download…** to save a copy on this computer. This computer's save dialog
-opens in its Downloads folder, so you choose where the copy goes.
+In a server workspace, right-click a file in the Files panel, or its tab in the
+editor, and choose **Download…** to save a copy on this computer. This
+computer's save dialog opens in its Downloads folder, so you choose where the
+copy goes. The copy is of the file as saved there, without edits you haven't
+saved yet.
 
 While it downloads, a note under the Files panel's path bar shows the file, how
 far along it is (*7.7 of 18.4 MB · from* the computer's name), **Cancel** and a
@@ -416,17 +440,30 @@ theme, background, shortcuts, voice and the rest. Settings opened from it
 change this computer's settings, and Settings → Remote there says so. How the
 other computer shares is set in its own Settings.
 
-The settings that name the other computer's folders and programs are the
-exception: the default shell, the default terminal folder, favorites, and the
-worktree roots with the checkouts they leave out. In a server workspace those
-are the other computer's own, saved on it, and Settings says so under each.
+The settings about what is on the other computer, or runs there, are the
+exception:
+
+- the default shell, the default terminal folder and favorites;
+- the worktree roots with the checkouts they leave out;
+- agent launchers, the **Open with…** programs, and the shell terminal ones run
+  in;
+- **Settings → MCP**: which agents are connected, and what they may do;
+- usage tracking and plan limits;
+- **Keep awake while an agent works**.
+
+In a server workspace those are the other computer's own, saved on it, and
+Settings says so under each.
 Set them once and every computer that opens its workspaces gets the same ones:
 a folder starred from the laptop is a favorite there for the next computer
 too, and a change shows up at once in the other computer's own windows and in
 every window open on its workspaces.
 
-When the other computer runs an older TermHQ, which can't keep them, those rows
-say so instead, and its new terminals start in its home folder.
+When the other computer runs a TermHQ too old for one of them, its row is grayed
+out, and the page says why, with an **Update…** button
+([Updating the other computer](#updating-the-other-computer)).
+
+**Usage** in a server workspace shows the agents on the other computer, from the
+logs there.
 
 Sharing settings are never included in a [settings
 export](/docs/configuration/#exporting-and-importing-settings), so importing a
@@ -474,6 +511,7 @@ workspace window, say which kind of trouble it is.
   if it removed this computer; remove it and pair again if its identity
   changed, as it does after a reinstall.
 - **Needs an update**, or a message naming two versions: update the older one.
+  From 0.4.5 on, **Update** does it from here.
 - If the sharing computer does not use port 47120, type its port in the Port
   field when you add it.
 
@@ -488,7 +526,7 @@ workspace window, say which kind of trouble it is.
 - **Not inside a server workspace:** SSH connections, moving a pane to another
   workspace, and opening its files in other apps (Reveal in File Explorer, Open
   in IDE, the default app).
-- **Files dragged in from this computer's disk** are refused. Paths dragged
+- **Files dragged or pasted from this computer** are refused. Paths dragged
   from the Files panel still work.
 - **Files go one way.** **Download…** copies a file from the other computer to
   this one; folders can't be downloaded, and nothing copies a file from this
@@ -497,8 +535,5 @@ workspace window, say which kind of trouble it is.
   workspace.
 - **Windows of other apps.** A program started in a server workspace that opens
   a window of its own opens it on the other computer's screen.
-- **Updates** install from one of this computer's own windows, not from a
-  server workspace.
-- **Settings changed in another window** on this computer reach an open server
-  workspace when you reopen it. The other computer's folders and shell are the
-  exception: a change to those arrives at once.
+- **This computer's own updates** install from one of its own windows, not from
+  a server workspace.

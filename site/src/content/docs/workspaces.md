@@ -172,9 +172,12 @@ other way that once — **Open in this window** or **Open in a new window** —
 or highlight it and press <kbd>Ctrl</kbd>+<kbd>Enter</kbd>
 (<kbd>⌘</kbd>+<kbd>Enter</kbd> on macOS). A workspace that is already open in
 a window offers only **Go to its window**: it is never open twice. The
-taskbar's jump list and the `termhq workspace` command always open a window,
-and so does a pick made in a [server workspace](/docs/remote-workspaces/)'s
-window, which belongs to the other computer.
+taskbar's jump list and the `termhq workspace` command always open a window.
+
+With a paired computer, **This window** means one window for each computer. A
+[server workspace](/docs/remote-workspaces/)'s window switches between that
+computer's workspaces, and a pick that belongs to the other side goes to the
+window you used last there. A new window opens only when there is none.
 
 If TermHQ cannot open or bring forward a workspace, the picker stays open and
 shows the reason, so a failed action does not disappear without explanation.
@@ -285,12 +288,21 @@ nothing. <kbd>Enter</kbd> opens the highlighted workspace, and <kbd>Esc</kbd>
 clears a search if you typed one, then opens the most recent workspace. A new
 workspace made here, named or not, opens in this window.
 
+## Windows come back where you left them
+
+Each workspace remembers its window's place and size, and whether it was
+maximized, and opens there next time. If that monitor is gone, the window moves
+to one you have. Switching workspaces inside one window leaves the window where
+it is.
+
 ## From the taskbar
 
 On Windows, right-clicking TermHQ in the taskbar lists recent workspaces in the
 jump list. Clicking one opens it directly, or raises it if it is already open. A
 jump-list click outranks the startup setting — you asked for a specific
-workspace, so that is what you get.
+workspace, so that is what you get. On a Mac, the Dock icon's menu lists them,
+with **New workspace**. **Settings → General → System tray icon** puts the same
+list in the system tray or the menu bar.
 
 ## What a new workspace opens with
 

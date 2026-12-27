@@ -208,6 +208,8 @@ will need to be started again. Later updates use the corrected window count.
 
 ## Uninstalling
 
-Use the platform's normal uninstall route. The configuration directory above is
+If you installed the `termhq` command, choose **Remove from PATH** in
+**Settings → General → Desktop integration** first; uninstalling leaves that
+entry behind. Then use the platform's normal uninstall route. The configuration directory above is
 left in place; delete it by hand if you want TermHQ's settings, themes, saved
 workspaces, backgrounds and SSH profiles gone too.

@@ -365,6 +365,30 @@ down am I on this side" is answerable at a glance.
 Saving a file refreshes its row in the tree, so a size shown there is the size
 on disk rather than the size from the last listing.
 
+## Files to and from the desktop
+
+A file in the Files panel is the same file your system's file manager shows, and
+it moves between the two the usual way:
+
+- **Copy, cut and paste.** **Cut**, **Copy** and **Paste** in the right-click
+  menu, or <kbd>Ctrl</kbd>+<kbd>X</kbd>, <kbd>C</kbd> and <kbd>V</kbd>
+  (<kbd>⌘</kbd> on macOS) on the selected row. Copy in the panel and paste in
+  File Explorer or Finder, or the other way round. **Paste** is in a folder's
+  menu and in the empty space below the rows. A file you cut and paste keeps its
+  open editor tabs. **Copy path** still copies the path as text.
+- **Drag files in.** Drop them on a folder, or on the space below the rows; the
+  folder they will go into lights up.
+- **Drag a file out.** Drag it past the edge of the window and drop it on the
+  desktop, in a folder or in another app.
+
+Dragging always copies; to move a file, cut and paste it. Nothing is replaced
+without asking. Windows shows its own progress and asks when a name is already
+taken, and on a Mac the new file becomes "name copy".
+
+In a [server workspace](/docs/remote-workspaces/) the files are on the other
+computer, so these are not offered. Use
+[**Download…**](/docs/remote-workspaces/#downloading-a-file) there.
+
 ## What it does not do yet
 
 - No creating, renaming or deleting files from the editor — the Files panel's

@@ -251,6 +251,11 @@ is empty by default. To keep it visible, enable **Settings → Agents → Always
 show it, even when nothing is waiting**. It then reads **0 waiting**, and opening
 the empty list shows **Nothing waiting right now.**
 
+When an agent asks for permission or an answer while you are in another app,
+TermHQ puts a badge on its taskbar button (its Dock icon on a Mac) and flashes
+once. The badge goes when you come back. **Taskbar / Dock attention badge** in
+**Settings → Agents** turns it off.
+
 When TermHQ is in the background, a pane out of sight that goes quiet also sends
 a native OS notification, and the in-app entry is waiting for you when you
 return. **Show
@@ -290,8 +295,7 @@ Right-click the button, or press <kbd>↓</kbd> with the keyboard on it, for a
 menu: **Show agents sidebar** (or **Hide agents sidebar**) and **View agent
 usage**, which opens the [usage popup](#agent-usage-preview) over the corner
 of the panes without opening the sidebar. Each row shows its shortcut, once it
-has one. A
-[server workspace](/docs/remote-workspaces/)'s window has no menu.
+has one.
 
 Under the sidebar's title, **Current** and **All workspaces** choose what it
 lists. **Current**, the default, is every agent running in this workspace,
@@ -426,7 +430,11 @@ the keyboard back in the pane you were in. It is a preview, and off until you
 turn it on: **Turn on usage
 tracking** in the popup, or **Settings → Agents → Agent usage tracking
 (preview)**. The sidebar's button and the title bar's menu go away with
-**Settings → Agents → Agents sidebar** off. A server workspace's window has no **Usage** button and no menu.
+**Settings → Agents → Agents sidebar** off.
+
+In a [server workspace](/docs/remote-workspaces/) the popup is headed with the
+other computer's name and shows the agents on that computer, once it runs
+TermHQ 0.4.5 or later.
 
 ### Tokens, from local logs
 
@@ -543,6 +551,13 @@ terminal does not.
 Agents run long. Because shells live in a separate process
 ([Persistent sessions](/docs/persistent-sessions/)), you can quit TermHQ while
 an agent is mid-task and pick it up later with its output intact.
+
+The computer doesn't go to sleep on its own while an agent works, in any
+workspace, whether its window is open or not. Once every agent has finished or
+is waiting for you, it can sleep again within about a minute. The display still
+turns off, closing the lid still puts a laptop to sleep, and on battery Windows
+may sleep anyway. An agent that shows nothing new for ten minutes no longer
+counts. **Settings → Agents → Keep awake while an agent works** turns this off.
 
 Installing an update restarts the shells, however. Finish important jobs before
 choosing **Update and restart**; see [Updating](/docs/installation/#updating).
