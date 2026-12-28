@@ -19,7 +19,7 @@ The gallery sits immediately after the hero: this is the visitor's first view of
 ## Playback and accessibility
 
 - Prefer compressed WebM/MP4 over GIF. Use real poster frames and reserve the player’s aspect ratio to avoid layout shifts.
-- Give users play/pause and fullscreen controls. Never autoplay audio or run multiple competing animations.
+- Homepage recordings loop like GIFs: no play bar, but click, Space or Enter pauses them. Docs recordings show native controls on hover or focus. Never autoplay audio.
 - Defer below-the-fold media loading. Offer a static poster for reduced-motion preferences.
 - Caption narration and provide a text summary. Crop recordings so terminal text remains readable on a phone; allow expansion for detail.
 - Keep thumbnails and video URLs stable. Consider a dedicated watch page for the overview if video search visibility becomes a goal; do not add video structured data before footage and metadata exist.

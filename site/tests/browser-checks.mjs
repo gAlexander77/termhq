@@ -109,6 +109,17 @@ export default async function checkWebsite(page, baseURL = "http://127.0.0.1:432
   await page.locator("#screenshots video").scrollIntoViewIfNeeded();
   await page.waitForFunction(() => !document.querySelector("#screenshots video").paused);
   assert(await page.locator("#screenshots video").evaluate((v) => !v.controls), "An on-screen recording plays without controls");
+  const showcase = page.locator("#screenshots video");
+  await showcase.hover();
+  await showcase.focus();
+  assert(await showcase.evaluate((v) => !v.controls && !v.paused), "Hover and focus leave a homepage recording playing without controls");
+  for (const [name, toggle] of [["Click", () => showcase.click()], ["Space", () => page.keyboard.press("Space")]]) {
+    await toggle();
+    assert(await showcase.evaluate((v) => v.paused && !v.controls), `${name} pauses a homepage recording`);
+    await toggle();
+    await page.waitForFunction(() => !document.querySelector("#screenshots video").paused);
+    assert(await showcase.evaluate((v) => !v.controls), `${name} resumes a homepage recording`);
+  }
   await page.locator(".closing-cta").scrollIntoViewIfNeeded();
   await page.waitForFunction(() => document.querySelector("#screenshots video").paused);
   await page.locator('input[name="recording"]').first().focus();

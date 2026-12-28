@@ -1,4 +1,4 @@
-/** Autoplay only visible demos. Native controls work without JS and take over on pause. */
+/** Play visible demos like GIFs. Click, Space or Enter pauses one; docs clips show native controls instead. */
 export function initClips(): () => void {
   const clips = [...document.querySelectorAll<HTMLVideoElement>("video.clip-video")];
   if (!clips.length || !("IntersectionObserver" in window)) return () => {};
@@ -7,12 +7,13 @@ export function initClips(): () => void {
   const visible = new Set<HTMLVideoElement>();
   const manual = new Set<HTMLVideoElement>();
   const exposed = new Set<HTMLVideoElement>();
+  const play = (video: HTMLVideoElement) => video.play().catch(error => {
+    if (error.name !== "AbortError") video.controls = true;
+  });
   const sync = (video: HTMLVideoElement) => {
     video.controls = reduced.matches || exposed.has(video);
     if (!visible.has(video) || document.hidden || reduced.matches) video.pause();
-    else if (!manual.has(video)) video.play().catch(error => {
-      if (error.name !== "AbortError") video.controls = true;
-    });
+    else if (!manual.has(video)) play(video);
   };
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
@@ -26,14 +27,31 @@ export function initClips(): () => void {
   const events = new AbortController();
   const options = { signal: events.signal };
   clips.forEach(video => {
-    // Reveal the native seek, pause and fullscreen controls on interaction.
-    const enable = () => {
-      exposed.add(video);
-      video.controls = true;
-    };
     video.tabIndex = 0;
-    video.addEventListener("focus", enable, options);
-    video.addEventListener("pointerenter", enable, options);
+    if (video.closest(".prose")) {
+      // Readers following a guide get the native seek, pause and fullscreen controls.
+      const enable = () => {
+        exposed.add(video);
+        video.controls = true;
+      };
+      video.addEventListener("focus", enable, options);
+      video.addEventListener("pointerenter", enable, options);
+    } else {
+      const toggle = () => {
+        if (video.controls) return; // Native controls already handle this input.
+        if (video.paused) play(video);
+        else {
+          manual.add(video);
+          video.pause();
+        }
+      };
+      video.addEventListener("click", toggle, options);
+      video.addEventListener("keydown", event => {
+        if (video.controls || event.repeat || (event.key !== " " && event.key !== "Enter")) return;
+        event.preventDefault();
+        toggle();
+      }, options);
+    }
     // A pointer passing over a demo should not cancel future playback.
     video.addEventListener("pause", () => {
       if (visible.has(video) && !document.hidden && !reduced.matches && video.controls) manual.add(video);
