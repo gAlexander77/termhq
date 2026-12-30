@@ -107,3 +107,130 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Notify IndexNow after Pages has published. Search engines that support
+  # the protocol can recrawl changed URLs without waiting for the next
+  # sitemap fetch. This job is deliberately independent of deploy success
+  # signaling: a third-party outage must never fail a site release.
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Skip IndexNow while the site is pre-release
+        id: gate
+        run: |
+          if grep -qE '^export const PRE_RELEASE = true' site/src/config.ts; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "PRE_RELEASE is true — not submitting URLs to IndexNow."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Submit sitemap URLs to IndexNow
+        if: steps.gate.outputs.skip != 'true'
+        continue-on-error: true
+        run: |
+          python3 - <<'PY'
+          import json
+          import pathlib
+          import sys
+          import time
+          import urllib.error
+          import urllib.request
+          import xml.etree.ElementTree as ET
+
+          HOST = "termhq.dev"
+          SITEMAP_INDEX = f"https://{HOST}/sitemap-index.xml"
+          ENDPOINT = "https://api.indexnow.org/indexnow"
+          NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+          PUBLIC = pathlib.Path("site/public")
+
+          keys = sorted(
+              p for p in PUBLIC.glob("*.txt")
+              if len(p.stem) == 32 and all(c in "0123456789abcdef" for c in p.stem)
+          )
+          if len(keys) != 1:
+              raise SystemExit(f"expected one IndexNow key file in {PUBLIC}, found {len(keys)}")
+          key = keys[0].read_text(encoding="utf-8").strip()
+          if key != keys[0].stem:
+              raise SystemExit("IndexNow key file contents must match the filename")
+          key_location = f"https://{HOST}/{key}.txt"
+
+          def fetch(url, attempts=12, delay=5):
+              last_error = None
+              for attempt in range(1, attempts + 1):
+                  try:
+                      req = urllib.request.Request(
+                          url,
+                          headers={"User-Agent": "termhq-indexnow", "Cache-Control": "no-cache"},
+                      )
+                      with urllib.request.urlopen(req, timeout=30) as response:
+                          if response.status == 200:
+                              return response.read()
+                          last_error = f"HTTP {response.status}"
+                  except Exception as exc:  # noqa: BLE001 — retry any fetch failure
+                      last_error = exc
+                  print(f"waiting for {url} ({attempt}/{attempts}): {last_error}")
+                  time.sleep(delay)
+              raise RuntimeError(f"failed to fetch {url}: {last_error}")
+
+          # Pages can take a few seconds to serve the just-deployed key file.
+          published_key = fetch(key_location).decode("utf-8").strip()
+          if published_key != key:
+              raise SystemExit(f"{key_location} did not return the expected key")
+
+          def locs(xml_bytes):
+              root = ET.fromstring(xml_bytes)
+              return [el.text.strip() for el in root.findall(".//sm:loc", NS) if el.text]
+
+          index_locs = locs(fetch(SITEMAP_INDEX))
+          sitemap_urls = [u for u in index_locs if u.endswith(".xml")]
+          page_urls = [u for u in index_locs if not u.endswith(".xml")]
+          if not sitemap_urls:
+              sitemap_urls = [f"https://{HOST}/sitemap-0.xml"]
+          for sitemap_url in sitemap_urls:
+              page_urls.extend(locs(fetch(sitemap_url)))
+
+          # Keep host-local https URLs only, stable order, no duplicates.
+          seen = set()
+          url_list = []
+          for url in page_urls:
+              if url.startswith(f"https://{HOST}/") and url not in seen:
+                  seen.add(url)
+                  url_list.append(url)
+          if not url_list:
+              raise SystemExit("sitemap contained no URLs to submit")
+
+          payload = json.dumps({
+              "host": HOST,
+              "key": key,
+              "keyLocation": key_location,
+              "urlList": url_list,
+          }).encode("utf-8")
+          req = urllib.request.Request(
+              ENDPOINT,
+              data=payload,
+              method="POST",
+              headers={
+                  "Content-Type": "application/json; charset=utf-8",
+                  "User-Agent": "termhq-indexnow",
+              },
+          )
+          try:
+              with urllib.request.urlopen(req, timeout=30) as response:
+                  body = response.read().decode("utf-8", "replace")
+                  print(f"IndexNow HTTP {response.status}: submitted {len(url_list)} URLs")
+                  if body:
+                      print(body)
+                  if response.status not in (200, 202):
+                      raise SystemExit(f"unexpected IndexNow status {response.status}")
+          except urllib.error.HTTPError as exc:
+              detail = exc.read().decode("utf-8", "replace")
+              print(f"IndexNow HTTP {exc.code}: {detail}", file=sys.stderr)
+              raise
+          PY
