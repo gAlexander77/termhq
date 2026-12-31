@@ -100,6 +100,26 @@ Binary files and files too large to preview are labeled rather than shown as
 garbled text. New files appear as additions, and deleted files can be staged as
 a whole.
 
+## Comment on a diff
+
+When an agent's change isn't what you wanted, say so on the lines themselves:
+
+1. Select lines in a diff, on either side, and choose **Comment**, or press
+   <kbd>Ctrl</kbd>+<kbd>Enter</kbd> (<kbd>⌘</kbd>+<kbd>Enter</kbd> on macOS). With
+   nothing selected, the comment is on the caret's line.
+2. Write what should change and choose **Add comment**. Do the same in as many
+   files as you like: the comments gather under the diff, and picking one shows
+   its lines again.
+3. Choose the agent and press **Send comments**. They go into its prompt as one
+   message, each with its file, its line numbers, the lines and what you wrote.
+   Read it there and press <kbd>Enter</kbd> yourself; TermHQ never does.
+
+Agents working in this repository come first in the list. An agent that is
+waiting for an answer can't be sent to, because your text would become the
+answer. **Copy** takes the same message anywhere else. Comments work in diffs
+opened from History too, and stay until you send them, remove them or quit
+TermHQ.
+
 ## Commit what you staged
 
 The commit box is one line: the message field, with the commit button and its
@@ -272,11 +292,13 @@ The **Worktrees** button in the strip at the bottom of the panel, which reads
 list of the repository's working folders over the changes; <kbd>Esc</kbd> or a
 click elsewhere closes it. **add
 worktree…** creates one on a new branch: type the branch name and the folder
-beside it fills in to match, until you edit the folder yourself. <kbd>Enter</kbd>
-creates it, and the button reads **Creating…** while Git works. Every other
+beside it fills in to match, until you edit the folder yourself. The form says which
+local files it will copy and which setup command it will run
+([A worktree that starts ready](/docs/worktrees/#a-worktree-that-starts-ready)).
+<kbd>Enter</kbd> creates it, and the button reads **Creating…** while Git works. Every other
 checkout has a button that opens a terminal there. Removing a linked worktree
-asks first — its folder is deleted, while the branch and its commits stay — and
-one with uncommitted changes asks a second time, with **Force remove**, because
+asks first — its folder is deleted, with the files Git ignores in it, while the
+branch and its commits stay — and one with uncommitted changes asks a second time, with **Force remove**, because
 those changes would be lost.
 
 For a view across several repositories, press

@@ -569,13 +569,25 @@ The terminals come back as new shells in the same folders, and TermHQ
 remembers which agent ran in each. At the next launch it asks **Reopen 2
 agents?**, listing each agent with its mark, its terminal's folder and the
 full command it will be started with. **Reopen all** (**Reopen**, for a single
-agent) starts each one again in the terminal it ran in, with its launcher's
-command, as clicking its launcher there would; **Skip** keeps the terminals
-as they are. Check **Always reopen agents** before you reopen, and TermHQ does
+agent) starts each one again in the terminal it ran in; **Skip** keeps the
+terminals as they are. Check **Always reopen agents** before you reopen, and TermHQ does
 it from then on without asking. The offer waits for one of the two buttons: a
 click outside it or <kbd>Esc</kbd> no longer dismisses it.
 
-Each agent starts a new conversation rather than resuming the one it had.
+Claude Code can go on with the conversation it had. Choose **Add** once, in
+**Settings → Agents → After a restart → Continue Claude Code's conversations**.
+It adds three hooks to Claude Code's own `settings.json`, beside any of yours,
+that tell TermHQ which conversation each terminal has open, so two agents in one
+folder each get their own back. A conversation is known from its next message
+on. **Remove** takes the hooks out again.
+
+Each row in the question then has a choice:
+
+- **Continue its conversation** — the one that terminal had.
+- **Choose a conversation** — opens the agent's own list. Claude Code and Codex
+  have this choice without any setup.
+- **Start fresh** — a new conversation. Other agents always start this way.
+
 **Settings → Agents → After a restart → Reopen agents** chooses **Ask** (the
 default), **Always** or **Never**. Remembering which agent ran where uses the
 same check as [the agent icons](#recognizing-a-running-agent), so it runs even

@@ -162,8 +162,11 @@ agent in it. In the details, the arrow beside **Open terminal here** opens the
 same list of shells.
 
 Every removal asks first, and says what it means: the worktree's folder is
-deleted, while the branch and its commits stay. Answer **Keep it** or **Remove
-worktree**. A checkout with uncommitted changes gets a second, separate
+deleted, while the branch and its commits stay. It also names the files Git
+ignores that go with the folder, such as `.env`, and any program still running
+there. Answer **Keep it** or **Remove
+worktree**. On Windows, a worktree a program is using isn't removed at all until
+you close that program, so it is never left half deleted. A checkout with uncommitted changes gets a second, separate
 question, because those changes would be lost — **Force remove** is the only way
 past it. The primary checkout is never offered for removal here. A locked
 worktree's **Remove worktree…** is off, because Git keeps a locked worktree
@@ -184,13 +187,20 @@ and press <kbd>Shift</kbd>+<kbd>F10</kbd>) and its details offer **New
 worktree…** too. The form takes the place of the details:
 
 - **Branch** — the new branch's name. A name that is already one of your local
-  branches checks that branch out as it is.
+  branches checks that branch out as it is, and one that only a remote has
+  becomes a local branch that tracks it.
 - **Folder** — fills in as you type the branch: beside the repository's other
   worktrees, named after the repository and the branch, such as
   `myapp-feature-login`. Edit it and it stays as you typed it; clear it and it
   follows the branch again.
 - **Start from** — the branch to start from, at first the one the primary
   checkout is on. Its list searches your local and remote branches.
+- **Copy** — the files Git ignores that the new worktree will be given, such as
+  `.env`. Shown when there are any.
+- **Setup command** — optional, such as `npm ci`.
+
+The last two are explained in
+[A worktree that starts ready](#a-worktree-that-starts-ready).
 
 The line under the form says what **Create worktree** will do, or why it cannot
 yet: a name Git would refuse, a branch already checked out in another worktree,
@@ -200,6 +210,25 @@ Git itself refuses, its reason takes that line. <kbd>Tab</kbd> moves between
 fields, <kbd>Enter</kbd> creates the worktree and <kbd>Esc</kbd> cancels. The
 search clears, the new worktree appears selected in its card, and the note
 that confirms it offers **Open terminal**.
+
+### A worktree that starts ready
+
+Git leaves the files it ignores behind, so a new worktree would normally have no
+`.env` and nothing installed. TermHQ takes care of both:
+
+- **Local files.** Every `.env` and `.env.*` file that Git ignores is copied in.
+  To choose the files yourself, add a `.worktreeinclude` file at the top of the
+  repository, written like a `.gitignore`: the ignored files it matches are
+  copied instead. Nothing already in the new worktree is replaced. Hover the
+  checkbox to see the files, or uncheck it to go without. **Settings → Git →
+  Copy local files into a new worktree** sets how it starts.
+- **Setup command.** What you type runs in the new worktree's own terminal, which
+  opens for it. TermHQ remembers the command for that repository, on this
+  computer; clear the field to forget it. It never takes a command from the
+  repository itself.
+
+If a file couldn't be copied, the note says which, and **Run setup** waits for
+you instead of running on its own.
 
 ## Refresh and change the roots
 
@@ -251,7 +280,8 @@ view instead.
 For the repository you are already reviewing, open the **Worktrees** section in
 the Git panel's **Changes** view. You can create a sibling checkout on a new
 branch, open a terminal in an existing one, or remove a linked worktree without
-leaving the panel — with the same questions before a removal.
+leaving the panel — with the same local files and setup command, and the same
+questions before a removal.
 
 The global tracker is a view across repositories; it does not replace this
 repository-specific section.

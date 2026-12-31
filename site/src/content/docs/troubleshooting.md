@@ -517,6 +517,13 @@ palette or bind it in **Settings → Shortcuts**. To even up just one pair,
 double-click the boundary between them, or <kbd>Tab</kbd> to it and press
 <kbd>Enter</kbd>.
 
+## Windows asks which app to open a batch file with
+
+Update to 0.4.6. Version 0.4.5 added TermHQ to the **Open with** menu of `.bat`,
+`.cmd` and `.pyw` files, and Windows then asks which app to use instead of
+running them. A game or a program that starts through a batch file doesn't start
+at all. Installing the update repairs it.
+
 ## Windows warns about the installer
 
 SmartScreen warns on the first install of a build that is not code-signed. See

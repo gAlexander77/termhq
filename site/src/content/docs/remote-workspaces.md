@@ -147,14 +147,14 @@ listed in the same rows as yours, found by the same search and reached by the
 same keys, followed by **New workspace on** that computer. A search that
 matches nothing offers **New workspace named "…" on** that computer too.
 
-With a computer paired, a strip under the picker's search chooses whose
-workspaces show: **All**, the default, then this computer (*This PC*, or *This
-Mac* on a Mac) and each paired computer. Each says how many workspaces it has,
-or, for a computer that can't be reached, what kept it away. Picking one
-computer lists only its workspaces, with no headers to read past; if its list
-couldn't be had, the middle of the list says what happened and offers the fix
-from the table below. The left and right arrow keys move along the strip, and
-the up and down arrow keys go back to the list.
+With a computer paired, a **Computers** column down the picker's side chooses
+whose workspaces show: this computer (*This PC*, or *This Mac* on a Mac), each
+paired computer, or **All workspaces** at the foot. The picker opens on the
+computer its window is on. Each says how many workspaces it has, or, for a
+computer that can't be reached, what kept it away. Picking one computer lists
+only its workspaces; if its list couldn't be had, the middle of the list says
+what happened and offers the fix from the table below. The left and right arrow
+keys move between computers.
 
 While a computer's list loads, its header says *Looking…*. One whose list
 can't be had says what kind of trouble it is, why in a few words (hover it for
@@ -188,8 +188,8 @@ its panes, where they stood the last time you had it open here, while the
 other computer is asked. Then each outline hands over to its real pane as that
 pane's shell answers, so a slow shell shows which one it is.
 
-The other computer's name stands in the title bar, with a dot that says how the
-connection is: green while connected, a hollow ring while connecting, and your
+The other computer's name stands in the middle of the title bar, with a dot that
+says how the connection is: green while connected, a hollow ring while connecting, and your
 theme's warning color when the connection is lost or that computer turned this
 one away. *Connecting…*, *Reconnecting…* and *Back* slide out beside the name
 while they apply. **Settings → Remote → Connect to others → Show the workspace
@@ -202,6 +202,9 @@ fingerprint, each with a copy button, its system and TermHQ version, when you
 paired, and what runs on each computer. The arrow keys walk the card, and
 <kbd>Esc</kbd> closes it. On macOS each server workspace runs as a process of its
 own, with its own Dock icon, unlike local workspaces, which share one.
+
+To call a computer something else, rename it in **Settings → Remote → Connect to
+others**. Every open window shows the new name at once.
 
 Inside a server workspace, everything that reads files or runs a program does
 so on the other computer:
@@ -299,6 +302,24 @@ once the other computer is back.
 
 What TermHQ can't show, such as an Office document, is what **Download…** is for.
 See [Video, sound and PDF](/docs/editor/#video-sound-and-pdf) for what plays.
+
+## Pasting a picture
+
+Copy a screenshot on this computer and paste it into an agent's terminal in a
+server workspace, as you would paste text. The picture is sent to the other
+computer and its path goes into the prompt, where Claude Code and Codex attach
+it. TermHQ doesn't press <kbd>Enter</kbd>.
+
+- Up to ten pictures go in one paste, and one that is too large to send is made
+  smaller first.
+- If the clipboard also holds text, the text is pasted.
+- Nothing is pasted while the agent is waiting for an answer.
+
+The pictures are kept on the other computer for a week. **Settings → Agents →
+Pictures sent to agents** says how many there are and the room they take, and
+**Clear** removes them. An agent can't open a cleared picture again.
+
+If the other computer runs a TermHQ too old for this, the pane says so.
 
 ## Downloading a file
 
@@ -526,11 +547,12 @@ workspace window, say which kind of trouble it is.
 - **Not inside a server workspace:** SSH connections, moving a pane to another
   workspace, and opening its files in other apps (Reveal in File Explorer, Open
   in IDE, the default app).
-- **Files dragged or pasted from this computer** are refused. Paths dragged
-  from the Files panel still work.
+- **Files dragged or pasted from this computer** are refused, apart from
+  [a picture pasted into a terminal](#pasting-a-picture). Paths dragged from the
+  Files panel still work.
 - **Files go one way.** **Download…** copies a file from the other computer to
-  this one; folders can't be downloaded, and nothing copies a file from this
-  computer to the other yet.
+  this one; folders can't be downloaded, and nothing but a pasted picture goes
+  from this computer to the other yet.
 - **One screen at a time.** There is no shared or view-only mode for a
   workspace.
 - **Windows of other apps.** A program started in a server workspace that opens

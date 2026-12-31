@@ -95,7 +95,8 @@ File Explorer or Finder; see
 
 - **A file in File Explorer or Finder:** choose **TermHQ** from its **Open
   with** menu to open it in the editor. TermHQ never makes itself the default
-  app for anything.
+  app for anything. On Windows, scripts that are meant to run (`.bat`, `.cmd` and
+  `.pyw`) and `.mts` files have it under **Choose another app** instead.
 - **A folder or a drive on Windows:** right-click it, or the empty space inside
   a folder, and choose **Open in TermHQ** for a terminal there. On Windows 11
   it is under **Show more options**. On a Mac, use the folder's **Open With**

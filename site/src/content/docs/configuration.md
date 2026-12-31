@@ -73,7 +73,8 @@ stop TermHQ from opening. It starts with default settings, keeps your file as
 `config.json.broken-2026-09-23T101500Z`, and shows **Your settings file couldn't
 be read** with the error, where the copy went, **Open folder** and **Dismiss**.
 Nothing you had is lost: with TermHQ closed, fix what the error points to and
-put the file back as `config.json`.
+put the file back as `config.json`. Save it as UTF-8: a file in another text
+encoding, such as UTF-16, is kept the same way.
 
 If the file stops parsing while TermHQ is running, the next saved change keeps a
 copy the same way before it writes a fresh file.
@@ -693,6 +694,13 @@ after a restart, agent launchers and Open in IDE:
   (the default) lists them first, **Always** starts each again in the terminal
   it ran in, **Never** does neither. See
   [Agents after a restart](/docs/agents/#agents-after-a-restart).
+- **Continue Claude Code's conversations** — in the same card. **Add** puts three
+  hooks in Claude Code's `settings.json`, beside your own, so it comes back in
+  the conversation it had; **Remove** takes them out. It is not offered in a
+  [server workspace](/docs/remote-workspaces/).
+- **Pictures sent to agents** — shown when there are any: how many pictures were
+  pasted from another computer or sent from a phone, and the room they take.
+  **Clear** removes them; otherwise each goes after a week.
 - **Agent launchers** — the list behind every pane header's ✳ button and every
   “Open in &lt;shell&gt;” agent flyout. Each row shows the digit it answers to
   after <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>, the mark the menu shows for
@@ -827,6 +835,10 @@ and create worktrees. These settings tune its defaults:
 - **Not scanned** — checkouts the scan leaves out, listed under the roots. The
   Worktrees warning's **Stop scanning these** adds them; **Scan again** on a
   row puts one back.
+- **Copy local files into a new worktree** — default on. A new worktree is given
+  the `.env` files Git ignores, or the ignored files a `.worktreeinclude` file in
+  the repository lists. See
+  [A worktree that starts ready](/docs/worktrees/#a-worktree-that-starts-ready).
 
 - **Branch order** — how the branch picker sorts: most recently committed
   first, or alphabetical.

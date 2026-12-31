@@ -104,7 +104,7 @@ With [remote workspaces](/docs/remote-workspaces/), a **Computers** column runs
 down the picker's side: **This PC** (**This Mac** on macOS), each paired
 computer with whether it is **Online**, **Connecting** or **Disconnected** and
 how many workspaces it has, and **All workspaces** at the foot, with the gear
-beside **Computers**. The picker opens on this computer's workspaces.
+beside **Computers**. The picker opens on the computer its window is on.
 <kbd>←</kbd> and <kbd>→</kbd> move to the next computer, and the same keys and
 buttons open, rename, delete and close workspaces there. Computers with the most
 workspaces open or running come first, recent use breaking ties, and

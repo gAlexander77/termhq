@@ -10,6 +10,65 @@ versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Nothing yet.
 
+## 0.4.6 — 2026-12-30
+
+### Added
+
+- **New worktrees start ready to work in.** Your `.env` files are copied in, and
+  a setup command such as `npm ci` runs in the new worktree's terminal. See
+  [Worktrees](/docs/worktrees/#a-worktree-that-starts-ready).
+- **Comment on a diff and send it to an agent.** Select lines, say what should
+  change, and your comments go into the agent's prompt as one message for you to
+  read and send. See [Source control](/docs/source-control/#comment-on-a-diff).
+- **Claude Code can go on with its conversation after a restart or an update.**
+  Turn it on once in **Settings → Agents → Continue Claude Code's
+  conversations**. Codex offers its list of conversations. See
+  [Agents](/docs/agents/#agents-after-a-restart).
+- **Paste a screenshot into an agent on another computer.** It is sent there, and
+  its path goes into the prompt. See
+  [Remote workspaces](/docs/remote-workspaces/#pasting-a-picture).
+- **Clear the pictures agents were sent**, in **Settings → Agents**, once there
+  are any.
+
+### Changed
+
+- **Removing a worktree says what goes with it**: files Git ignores, such as
+  `.env`, and any program still running there. On Windows, a worktree in use is
+  left whole instead of half deleted.
+- **The workspace picker opens on the computer its window is on.**
+- **Renaming a paired computer shows in every open window at once**, and its name
+  sits in the middle of the title bar.
+- **A running agent keeps its icon** on the full-screen map, in the command
+  palette and on a pane you drag.
+
+### Fixed
+
+- **Batch files run again on Windows.** Since 0.4.5, Windows could ask which app
+  to open a `.bat`, `.cmd` or `.pyw` file with, so games and programs that start
+  through one didn't. Updating repairs it.
+- **Ctrl+C stops programs in Command Prompt and PowerShell.**
+- **Codex and Claude Code come back whole** when you return to their terminal,
+  with no missing rows, and scroll to the top again.
+- **A program that was killed no longer breaks its terminal.** The cursor, the
+  mouse and Ctrl+C work again at the next prompt.
+- **Your layout and unsaved files come back** if the process behind your
+  terminals ends unexpectedly.
+- **A settings file TermHQ can't read is always kept**, one in another text
+  encoding included, instead of being replaced.
+- **Discarding a file with brackets in its name** could also revert another file.
+- **Git handles bigger jobs**: thousands of files staged or discarded at once,
+  and checkouts and hooks that take longer than a minute.
+- **A worktree's new branch no longer pushes to the branch it came from.**
+- **Find in a terminal** keeps its highlights on the right words while output
+  arrives, and no longer freezes on very long lines.
+- **A web page keeps its place** while you resize the panes around it, and pages
+  the change doesn't reach stay live.
+- **Workspaces open faster with reduced motion on.**
+- **PowerShell 7 from the Microsoft Store** is in the list of shells, and a WSL
+  that doesn't answer no longer holds up the window.
+- **On a Mac, zooming a window or dragging its corner** no longer shows black
+  edges or makes the window's buttons jump.
+
 ## 0.4.5 — 2026-12-27
 
 ### Added

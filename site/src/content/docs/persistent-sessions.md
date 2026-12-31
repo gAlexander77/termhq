@@ -41,7 +41,9 @@ TermHQ ends it there and then, rather than leaving it running out of sight.
 
 Crash resilience is not a setting you have to find. Whatever else is configured,
 a crash leaves your shells running, because that is the case you would most
-regret losing.
+regret losing. Should the process that holds the shells end instead, they are
+gone, but each window opens its workspace again with its panes, folders and
+unsaved files.
 
 ## Coming back
 
@@ -52,7 +54,9 @@ sounds: a shell that drew its prompt at one width and reappeared at another
 produces mangled output.
 
 Only recent output is kept, not the full history. A pane that comes back emptier
-than you left it is a pane whose program has been very chatty since.
+than you left it is a pane whose program has been very chatty since. A
+full-screen program, such as Codex or Claude Code, is asked to draw its screen
+again, so it comes back whole and scrolls to its own beginning.
 
 The workspace appears in one piece. It stays out of sight while its panes are
 reattached or restarted, then fades in already laid out, sidebar and all — no
