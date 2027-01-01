@@ -135,11 +135,9 @@ expected to happen.
 
 ## Privacy
 
-TermHQ runs locally. Voice transcription happens on your machine. Browser panes
-connect to the sites you open, and coding agents use their own services and
-privacy policies. Speech models and [Open VSX](https://open-vsx.org/) themes
-are optional downloads. You can turn off automatic update checks in
-**Settings → General → Updates**.
+TermHQ runs on your machine and needs no account. By default, it sends a small
+report each time it starts, which you can turn off. Read the
+**[privacy details](PRIVACY.md)** for what is sent and stored.
 
 ## About this repository
 
@@ -148,5 +146,5 @@ and issue reports. The desktop application source is maintained privately.
 
 ## License
 
-Licensing is not final. A license file will be added to this repository. Until
-then, the releases are free to download and use as they are.
+TermHQ is free for personal and commercial use. It is not open source. See the
+[license](LICENSE).
