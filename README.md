@@ -2,111 +2,97 @@
   <img src="site/public/readme-banner.png" alt="TermHQ" width="1080">
 </p>
 
-<p align="center"><strong>The terminal built for coding agents.</strong></p>
+<h1 align="center">The terminal multiplexer for AI coding agents</h1>
 
 <p align="center">
-  <img alt="Windows" src="https://img.shields.io/badge/Windows-0078D4?style=flat-square&logo=windows&logoColor=white">
-  <img alt="macOS — Apple silicon" src="https://img.shields.io/badge/macOS-Apple%20silicon-000000?style=flat-square&logo=apple&logoColor=white">
-  <img alt="Linux — support pending" src="https://img.shields.io/badge/Linux-support%20pending-1a1a1a?style=flat-square&logo=linux&logoColor=white">
-  <img alt="Latest release" src="https://img.shields.io/github/v/release/gAlexander77/termhq?style=flat-square&label=release&color=111111">
+  <a href="https://termhq.dev/download/"><img alt="Windows 10 and 11" src="https://img.shields.io/badge/Windows-0078D4?style=flat-square&logo=windows&logoColor=white"></a>
+  <a href="https://termhq.dev/download/"><img alt="macOS — Apple silicon" src="https://img.shields.io/badge/macOS-Apple%20silicon-000000?style=flat-square&logo=apple&logoColor=white"></a>
+  <a href="https://termhq.dev/docs/under-the-hood/"><img alt="Built with Rust" src="https://img.shields.io/badge/Built_with-Rust-CE422B?style=flat-square&logo=rust&logoColor=white"></a>
+  <a href="https://github.com/gAlexander77/termhq/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/gAlexander77/termhq?style=flat-square&label=release&color=111111"></a>
 </p>
 
----
+Run **Claude Code** and **Codex** side by side in TermHQ. Give each task its own
+Git worktree, preview your app beside the code, and send feedback straight from
+the diff to the agent that wrote it.
 
-Run your coding agents side by side. Keep terminals, an editor, and a live
-browser in one workspace, with shells that keep running after you quit.
+**Close the window and your agents keep working.** Reopen TermHQ to reconnect
+to the same running shells.
 
-[Download TermHQ](https://termhq.dev/download/) ·
-[Get started](https://termhq.dev/docs/getting-started/) ·
-[Documentation](https://termhq.dev/docs/)
-
-Available for **Windows 10/11** and **macOS (Apple silicon)**. **Linux support is
-pending.** Builds are not yet code-signed; read the
-[installation guide](https://termhq.dev/docs/installation/) for the Windows
-SmartScreen and macOS Gatekeeper warnings before your first launch.
-
-## See TermHQ
+<p align="center">
+  <strong><a href="https://termhq.dev/download/">Download TermHQ</a></strong> ·
+  <a href="https://termhq.dev/docs/getting-started/">Get started</a> ·
+  <a href="https://termhq.dev/docs/">Documentation</a> ·
+  <a href="https://github.com/gAlexander77/termhq/releases/latest">Latest release</a> ·
+  <a href="https://termhq.dev/">Website</a>
+</p>
 
 ![TermHQ restores four stashed panes. Claude Code explains a live dashboard while two terminals run benchmarks and log requests.](.github/termhq.gif)
 
-<details>
-<summary>More theme examples: Dracula and Monokai</summary>
+## Run two tasks on the same repo
 
-Dracula and Monokai are examples of VS Code themes installed through TermHQ’s
-integrated marketplace, not the full set of available themes. You can also
-choose other built-in themes or create your own.
-[Explore theming](https://termhq.dev/docs/theming/).
+Say you’re adding a dashboard filter when a bug report comes in about slow
+API requests. Here’s how to work on both at once.
 
-### Dracula · Marketplace
+1. **Give each task its own branch.** Leave Claude Code working on the filter.
+   Create a [Git worktree](https://termhq.dev/docs/worktrees/#create-a-worktree)
+   for the bug fix and launch Codex there. Each branch has its own files.
+2. **See who needs you.** Keep the dashboard open in a
+   [browser pane](https://termhq.dev/docs/browser-panes/) beside your terminals.
+   The [Agents sidebar](https://termhq.dev/docs/agents/#the-agents-sidebar)
+   shows which agents are working, blocked, or done across your workspaces.
+   Click an agent to jump to its pane.
+3. **Review the fix.** Select lines in the Git diff and
+   [add comments](https://termhq.dev/docs/source-control/#comment-on-a-diff).
+   TermHQ puts your feedback, file paths, and line numbers into one prompt.
+   Read it, send it to Codex, then stage the hunks you want to keep.
 
-![TermHQ on Windows with the Dracula VS Code theme installed through its integrated marketplace.](site/src/assets/screenshots/termhq-dracula.png)
+[Watch Claude Code and Codex work side by side](https://termhq.dev/media/clips/agents-in-parallel.mp4) ·
+[Watch a diff review](https://termhq.dev/media/clips/16-review-the-diff.mp4)
 
-### Monokai · Marketplace
+## Pick up where you left off
 
-![TermHQ on Windows with the Monokai VS Code theme installed through its integrated marketplace.](site/src/assets/screenshots/termhq-monokai.png)
+A [Rust background process](https://termhq.dev/docs/under-the-hood/) owns your
+shells. By default, you can quit TermHQ while a test suite runs, reopen it,
+and see the latest output in the same pane. Multiplexing is built in, so you
+can use PowerShell, Command Prompt, Git Bash, WSL, or your Mac’s shell without
+setting up tmux.
 
-</details>
+Restarting your computer or installing a TermHQ update ends running processes.
+Your layout and working directories return with fresh shells.
+[See what survives a restart](https://termhq.dev/docs/persistent-sessions/).
 
-## What TermHQ is
+## Work across panes and machines
 
-TermHQ is a local-first terminal workspace for parallel work. Give each agent
-its own pane, keep your preview beside the code, and review changes without
-leaving the project. Named workspaces keep your projects organized. When a busy
-pane goes quiet, a waiting list in the status bar helps you find it again;
-native notifications get your attention when TermHQ is in the background.
+- **Hand off a review.** Connect agents over [MCP](https://termhq.dev/docs/agent-tools/#handing-off-a-task)
+  so Claude Code can ask Codex to review a change in another pane. By default,
+  you see the task and approve it before TermHQ sends it.
+- **Edit and preview.** Tile the [editor](https://termhq.dev/docs/editor/),
+  a live browser, and terminal panes in one workspace. Stash a busy terminal
+  to make room while its command keeps running.
+- **Connect over [SSH](https://termhq.dev/docs/ssh/).** Open a shell on another
+  machine with your existing OpenSSH keys and config. With
+  [remote workspaces](https://termhq.dev/docs/remote-workspaces/) (local network
+  preview), you can also open your desktop’s workspace from your laptop while
+  the agents and builds run on the desktop.
+- **Dictate a prompt.** Download or import a speech model in **Settings → Voice**
+  to [transcribe speech locally](https://termhq.dev/docs/dictation/).
 
-Use the shells and coding agents you already have installed. TermHQ does not
-bundle agent CLIs or replace their accounts and subscriptions. The built-in
-editor handles edits and reviews alongside your terminals; you can keep using
-your preferred IDE too.
+## Install TermHQ
 
-## Capabilities
+[Download TermHQ](https://termhq.dev/download/) for **Windows 10/11 (x64)** or
+**macOS (Apple silicon)**. Linux support is pending.
 
-- **Tiling panes** — arrange terminals, editors, and browsers in a grid or
-  columns. Resize by dragging boundaries, move panes with the keyboard, focus
-  one fullscreen, or stash a terminal while it keeps running.
-- **Persistent sessions** — close TermHQ and reconnect to running shells with
-  recent output when you return. Each workspace remembers its layout and
-  working directories. No separate terminal multiplexer is needed.
-- **Agent launchers** — start installed tools such as Claude Code, Codex,
-  OpenCode, or Antigravity in a terminal, folder, or worktree. Customize agent
-  commands and flags in Settings.
-- **Browser panes** — keep a live site or local preview beside your terminals,
-  with an address bar and developer tools. See the
-  [browser guide](https://termhq.dev/docs/browser-panes/) for platform differences.
-- **Editor panes** — edit files in tabs, preview Markdown, and recover unsaved
-  text after a crash. Save prompts and external-change warnings help protect
-  your work.
-- **Language assistance** — get completion, diagnostics, navigation, and
-  formatting from language servers you install and configure for your projects.
-- **Source control** — review diffs, stage files or individual hunks, commit,
-  browse history, manage branches and stashes, and sync with your remote.
-  Resolve merge conflicts directly in the editor, or copy a briefing for an agent.
-- **Worktrees** — keep parallel branches in separate working folders. Track
-  checkouts across chosen repositories and open a terminal or agent in the
-  right one.
-- **Local voice dictation** — dictate into a terminal with transcription on
-  your machine. Download or import a speech model in **Settings → Voice** when
-  you want to use it; dictation is optional.
-- **Themes and shortcuts** — choose a built-in theme, install VS Code color
-  and icon themes from Open VSX, and rebind shortcuts to fit your workflow.
-- **Recovery and updates** — undo an accidental terminal close during the
-  brief undo window. Check for app updates in Settings and choose when to
-  install them.
+The Windows installer has no verified publisher certificate. The macOS app has
+an ad-hoc signature and is not notarized by Apple. See the
+[installation guide](https://termhq.dev/docs/installation/) for SmartScreen
+and Gatekeeper instructions.
 
-By default, shells keep running after you close TermHQ. **Restarting your
-computer or installing an app update stops running commands and agents**;
-your layout and working directories return with fresh shells. See
-[persistent sessions](https://termhq.dev/docs/persistent-sessions/) for the
-settings and recovery details.
+Open your project folder and choose an agent from the terminal pane header,
+or type its usual command. TermHQ uses the CLIs and accounts you already have.
+Launchers include Claude Code, Codex, OpenCode, Gemini CLI, and GitHub Copilot CLI.
+[Set up your agents](https://termhq.dev/docs/agents/).
 
-## Get started
-
-1. [Download and install TermHQ](https://termhq.dev/download/) for your platform.
-2. Open a terminal in your project and run your installed coding agent, or use
-   the agent launcher in the pane header.
-3. Add terminals, an editor, or a browser pane alongside it. Organize each
-   project in a named workspace; TermHQ remembers its layout for your return.
+### Keyboard shortcuts
 
 | Action | Windows | macOS |
 |---|---|---|
@@ -115,44 +101,52 @@ settings and recovery details.
 | New editor pane | `Ctrl+Shift+E` | `⌘+Shift+E` |
 | Command palette | `Ctrl+Shift+P` | `⌘+Shift+P` |
 
-If a TermHQ shortcut overlaps with Vim or another terminal program, rebind or
-clear it in **Settings → Shortcuts**, or turn on **Ultra focus** to pass
-shortcuts through. See the
-[keyboard shortcut guide](https://termhq.dev/docs/keyboard-shortcuts/#when-a-terminal-program-wants-the-same-key)
-for the toggle and exceptions.
+You can rebind [keyboard shortcuts](https://termhq.dev/docs/keyboard-shortcuts/)
+or turn on **Ultra focus** to pass shortcuts through to programs like Vim.
 
-## Links
+### Themes
 
-| | |
-|---|---|
-| Website | [termhq.dev](https://termhq.dev) |
-| Documentation | [termhq.dev/docs](https://termhq.dev/docs) |
-| Changelog | [CHANGELOG.md](CHANGELOG.md) |
-| Downloads | [Releases](../../releases) |
+Choose a built-in theme, create your own, or install VS Code color and icon
+themes from Open VSX. [Explore theming](https://termhq.dev/docs/theming/).
 
-## Reporting a problem
+<details>
+<summary>See TermHQ in Dracula and Monokai</summary>
 
-Bug reports and feature requests belong in this repository's
-[Issues](../../issues). Please include your OS and version, the TermHQ
-version, and what you expected to happen.
+#### Dracula · Marketplace
+
+![TermHQ on Windows with the Dracula VS Code theme installed through its integrated marketplace.](site/src/assets/screenshots/termhq-dracula.png)
+
+#### Monokai · Marketplace
+
+![TermHQ on Windows with the Monokai VS Code theme installed through its integrated marketplace.](site/src/assets/screenshots/termhq-monokai.png)
+
+</details>
+
+## Help and feedback
+
+[Report a bug or request a feature](https://github.com/gAlexander77/termhq/issues).
+For bugs, include your OS, TermHQ version, steps to reproduce, and what you
+expected to happen.
+
+[Documentation](https://termhq.dev/docs/) ·
+[Troubleshooting](https://termhq.dev/docs/troubleshooting/) ·
+[Changelog](CHANGELOG.md) ·
+[All releases](https://github.com/gAlexander77/termhq/releases)
 
 ## Privacy
 
-TermHQ runs locally, and voice transcription happens on your machine. Speech
-models are downloaded only when you request them; the app works without one.
-Theme and icon downloads from [Open VSX](https://open-vsx.org/) are also optional.
-
-Local-first does not mean offline-only: browser panes connect to the sites you
-open, and coding agents use their own services and privacy policies. Automatic
-update checks can be turned off in **Settings → General → Updates**.
+TermHQ runs locally. Voice transcription happens on your machine. Browser panes
+connect to the sites you open, and coding agents use their own services and
+privacy policies. Speech models and [Open VSX](https://open-vsx.org/) themes
+are optional downloads. You can turn off automatic update checks in
+**Settings → General → Updates**.
 
 ## About this repository
 
-This is TermHQ's user-facing home: the website, the documentation, the
-changelog, and the releases. The application source is maintained privately and
-is not published here.
+This is the official home for TermHQ releases, documentation, the website,
+and issue reports. The desktop application source is maintained privately.
 
 ## License
 
-Licensing is not final. A license file will be added to this repository; until
+Licensing is not final. A license file will be added to this repository. Until
 then, the releases are free to download and use as they are.
