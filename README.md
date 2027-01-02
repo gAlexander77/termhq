@@ -1,5 +1,5 @@
 <p align="center">
-  <img src=".github/readme-banner.webp" alt="TermHQ" width="1080">
+  <img src=".github/readme-banner.webp" alt="TermHQ, the terminal multiplexer for AI coding agents" width="1080">
 </p>
 
 <h1 align="center">The terminal multiplexer for AI coding agents</h1>
